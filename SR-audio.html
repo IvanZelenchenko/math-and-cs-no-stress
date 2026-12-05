@@ -1,0 +1,1029 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Самостоятельная работа: Звук в цифре</title>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700;800&family=Rubik:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    background: linear-gradient(140deg, #eef4ff 0%, #f9f0ff 50%, #e8fbff 100%);
+    font-family: 'Rubik', sans-serif;
+    color: #1d2b3a;
+    padding: 2rem 1.2rem 6rem;
+    display: flex;
+    justify-content: center;
+    line-height: 1.5;
+  }
+  .wrap { max-width: 920px; width: 100%; }
+  .hidden { display: none !important; }
+
+  /* ===== Шапка ===== */
+  .topbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 0.4rem;
+    flex-wrap: wrap;
+  }
+  .topbar h1 {
+    font-family: 'Montserrat', sans-serif;
+    font-weight: 800;
+    font-size: clamp(1.6rem, 3.6vw, 2.2rem);
+    background: linear-gradient(135deg, #2b3a8c, #1e8f9e);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    line-height: 1.1;
+  }
+  .btn-home {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    background: linear-gradient(135deg, #2fbf71, #1f9e58);
+    color: #fff;
+    padding: 0.65rem 1.3rem;
+    border-radius: 16px;
+    font-size: 0.95rem;
+    font-weight: 700;
+    text-decoration: none;
+    box-shadow: 0 4px 0 #157040;
+    border: 1px solid #6effb0;
+    transition: 0.15s;
+    white-space: nowrap;
+    font-family: 'Rubik', sans-serif;
+  }
+  .btn-home:hover { transform: translateY(-1px); box-shadow: 0 5px 0 #157040; }
+  .btn-home:active { transform: translateY(3px); box-shadow: 0 1px 0 #157040; }
+  .subtitle {
+    color: #4a5f78;
+    font-size: 1rem;
+    margin-bottom: 1.4rem;
+    font-weight: 500;
+  }
+
+  /* ===== Авторизация ===== */
+  .auth-box {
+    background: #ffffffdd;
+    backdrop-filter: blur(8px);
+    border-radius: 28px;
+    padding: 2.5rem 2rem;
+    border: 1px solid #cfe2ff;
+    box-shadow: 0 20px 40px -16px rgba(20, 60, 120, 0.3);
+    max-width: 500px;
+    margin: 0 auto;
+  }
+  .auth-box h2 {
+    color: #173a5e;
+    margin-bottom: 1rem;
+    font-family: 'Montserrat', sans-serif;
+    text-align: center;
+  }
+  .auth-box > p {
+    color: #4a5f78;
+    margin-bottom: 1.5rem;
+    text-align: center;
+  }
+  .auth-hint {
+    background: #f0f6ff;
+    padding: 10px;
+    border-radius: 12px;
+    margin-bottom: 20px;
+    font-size: 0.9rem;
+    color: #3a5f8a;
+    text-align: center;
+  }
+  .auth-row { margin-bottom: 1.2rem; text-align: left; }
+  .auth-row label {
+    display: block;
+    font-weight: 600;
+    margin-bottom: 0.3rem;
+    color: #173a5e;
+  }
+  .auth-row input {
+    width: 100%;
+    padding: 0.8rem 1rem;
+    border-radius: 14px;
+    border: 2px solid #bcd4f0;
+    font-size: 1.05rem;
+    font-family: 'Rubik', sans-serif;
+    background: #fff;
+  }
+  .auth-row input:focus {
+    outline: none;
+    border-color: #4a90e2;
+    box-shadow: 0 0 0 3px #4a90e233;
+  }
+  .auth-error {
+    color: #d9544d;
+    font-weight: 600;
+    margin-bottom: 1rem;
+    min-height: 1.2rem;
+    display: none;
+    text-align: center;
+  }
+  .auth-error.show { display: block; }
+  .btn-start {
+    width: 100%;
+    padding: 1rem;
+    border-radius: 16px;
+    font-size: 1.15rem;
+    background: linear-gradient(135deg, #2fbf71, #1f9e58);
+    color: #fff;
+    border: none;
+    font-weight: 700;
+    font-family: 'Rubik', sans-serif;
+    cursor: pointer;
+    box-shadow: 0 6px 0 #157040;
+    transition: 0.1s;
+    margin-bottom: 1rem;
+  }
+  .btn-start:hover { transform: translateY(-1px); box-shadow: 0 7px 0 #157040; }
+  .btn-start:active { transform: translateY(3px); box-shadow: 0 3px 0 #157040; }
+  .btn-start:disabled { background: #b8c4d0; box-shadow: 0 6px 0 #8a98a6; cursor: not-allowed; }
+  .btn-home-btm {
+    display: block;
+    width: 100%;
+    text-align: center;
+    text-decoration: none;
+    padding: 0.8rem;
+    border-radius: 16px;
+    font-size: 1rem;
+    background: linear-gradient(135deg, #8899aa, #667788);
+    color: #fff;
+    font-weight: 600;
+    box-shadow: 0 5px 0 #445566;
+    transition: 0.1s;
+  }
+  .btn-home-btm:active { transform: translateY(3px); box-shadow: 0 2px 0 #445566; }
+
+  /* ===== Критерии ===== */
+  .criteria {
+    background: #ffffffdd;
+    backdrop-filter: blur(8px);
+    border-radius: 20px;
+    padding: 1.1rem 1.5rem;
+    margin-bottom: 1.4rem;
+    border: 1px solid #cfe2ff;
+    box-shadow: 0 10px 24px -12px rgba(20, 60, 120, 0.2);
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px 26px;
+    align-items: center;
+  }
+  .criteria .crit-title {
+    font-weight: 700;
+    color: #173a5e;
+    font-size: 1rem;
+    width: 100%;
+    margin-bottom: 0.2rem;
+  }
+  .crit-item {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-weight: 500;
+    font-size: 0.95rem;
+  }
+  .crit-mark {
+    font-weight: 800;
+    font-size: 1.05rem;
+    color: #fff;
+    padding: 0.15rem 0.7rem;
+    border-radius: 30px;
+  }
+  .mark5 { background: #2fbf71; }
+  .mark4 { background: #4a90e2; }
+  .mark3 { background: #f2a03d; }
+  .mark2 { background: #d9544d; }
+
+  /* ===== Таймер ===== */
+  .timer-bar {
+    position: sticky;
+    top: 10px;
+    z-index: 50;
+    background: #ffffffec;
+    backdrop-filter: blur(8px);
+    border-radius: 20px;
+    padding: 0.8rem 1.6rem;
+    margin-bottom: 1.4rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    border: 1px solid #cfe2ff;
+    box-shadow: 0 8px 20px -10px rgba(20, 60, 120, 0.3);
+    flex-wrap: wrap;
+  }
+  .timer-label { font-weight: 600; color: #173a5e; }
+  .timer-value {
+    font-family: 'Montserrat', monospace;
+    font-weight: 800;
+    font-size: 1.5rem;
+    color: #1d4e7a;
+    min-width: 90px;
+    text-align: right;
+  }
+  .timer-value.warn { color: #d9544d; animation: pulse 1s infinite; }
+  @keyframes pulse { 0%,100% { opacity: 1; } 50% { opacity: 0.55; } }
+
+  /* ===== Шпаргалка ===== */
+  .cheat {
+    background: #ffffffdd;
+    backdrop-filter: blur(8px);
+    border-radius: 18px;
+    padding: 1rem 1.4rem;
+    margin-bottom: 1.2rem;
+    border: 1px solid #cfe2ff;
+    font-size: 0.94rem;
+    color: #2c3e50;
+    line-height: 1.9;
+  }
+  .formula {
+    display: inline-block;
+    background: #eef6ff;
+    color: #0b4a7a;
+    font-family: 'Montserrat', monospace;
+    font-weight: 800;
+    border-radius: 10px;
+    padding: 0.15rem 0.7rem;
+    margin: 0 3px;
+    font-size: 0.95rem;
+  }
+  .formula sup { font-size: 0.7rem; }
+
+  /* ===== Задания ===== */
+  .q-card {
+    background: #ffffffdd;
+    backdrop-filter: blur(8px);
+    border-radius: 22px;
+    padding: 1.4rem 1.6rem;
+    margin-bottom: 1.2rem;
+    border: 1px solid #cfe2ff;
+    box-shadow: 0 12px 26px -14px rgba(20, 60, 120, 0.25);
+    position: relative;
+    overflow: hidden;
+  }
+  .q-card::before {
+    content: "";
+    position: absolute;
+    top: 0; left: 0;
+    width: 100%; height: 4px;
+  }
+  .q-card.type-theory::before { background: linear-gradient(90deg, #ec4899, #f472b6); }
+  .q-card.type-prob::before { background: linear-gradient(90deg, #0ea5e9, #22c1a4); }
+
+  .q-head {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    margin-bottom: 0.9rem;
+  }
+  .q-num {
+    font-family: 'Montserrat', sans-serif;
+    font-weight: 800;
+    font-size: 1rem;
+    color: #fff;
+    background: linear-gradient(135deg, #4a90e2, #3a6fd8);
+    min-width: 38px;
+    height: 38px;
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 4px 0 #2a4f9e;
+    flex-shrink: 0;
+  }
+  .q-title {
+    font-weight: 500;
+    font-size: 1.02rem;
+    color: #173a5e;
+    padding-top: 6px;
+    line-height: 1.55;
+  }
+  .q-title b { color: #0b4a7a; }
+  .q-title sup { font-size: 0.7rem; }
+
+  .tag {
+    display: inline-block;
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 0.5px;
+    padding: 0.2rem 0.7rem;
+    border-radius: 20px;
+    color: #fff;
+    text-transform: uppercase;
+    margin-bottom: 0.5rem;
+  }
+  .tag-theory { background: linear-gradient(90deg, #ec4899, #be185d); }
+  .tag-prob { background: linear-gradient(90deg, #0ea5e9, #0369a1); }
+
+  .q-text {
+    font-size: 1rem;
+    color: #2c3e50;
+    line-height: 1.6;
+    margin-bottom: 0.9rem;
+  }
+
+  .opt {
+    display: block;
+    width: 100%;
+    text-align: left;
+    background: #f9fcff;
+    border: 2px solid #dce8f5;
+    border-radius: 12px;
+    padding: 0.75rem 1.1rem;
+    margin-top: 8px;
+    cursor: pointer;
+    font-size: 0.97rem;
+    font-family: 'Rubik', sans-serif;
+    color: #173a5e;
+    transition: 0.15s;
+  }
+  .opt:hover:not(:disabled) { border-color: #4a90e2; background: #f0f7ff; }
+  .opt.right { background: #e3f9ec; border-color: #86efac; color: #15623b; font-weight: 600; }
+  .opt.wrong { background: #ffefec; border-color: #fca5a5; color: #8a2c1c; font-weight: 600; }
+  .opt:disabled { cursor: default; opacity: 0.95; }
+
+  .input-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    align-items: center;
+    margin-top: 0.6rem;
+  }
+  .unit { color: #4a5f78; font-size: 0.95rem; font-weight: 500; }
+  input[type="text"] {
+    width: 140px;
+    padding: 0.65rem 1rem;
+    border: 2px solid #bcd4f0;
+    border-radius: 12px;
+    font-size: 1rem;
+    font-family: 'Rubik', sans-serif;
+    outline: none;
+    background: #fff;
+    transition: 0.15s;
+  }
+  input[type="text"]:focus { border-color: #4a90e2; box-shadow: 0 0 0 3px #4a90e233; }
+  input[type="text"]:disabled { background: #f4f2fa; color: #555; }
+
+  .btn-primary {
+    background: linear-gradient(135deg, #2fbf71, #1f9e58);
+    color: #fff;
+    border: none;
+    border-radius: 14px;
+    padding: 0.7rem 1.3rem;
+    font-size: 0.95rem;
+    font-weight: 700;
+    font-family: 'Rubik', sans-serif;
+    cursor: pointer;
+    box-shadow: 0 4px 0 #157040;
+    transition: 0.1s;
+  }
+  .btn-primary:hover:not(:disabled) { transform: translateY(-1px); box-shadow: 0 5px 0 #157040; }
+  .btn-primary:active:not(:disabled) { transform: translateY(2px); box-shadow: 0 2px 0 #157040; }
+  .btn-primary:disabled { opacity: 0.5; cursor: default; }
+
+  /* ===== Кнопка «Завершить» ===== */
+  .btn-check {
+    font-family: 'Rubik', sans-serif;
+    font-weight: 700;
+    font-size: 1.15rem;
+    padding: 0.9rem 2rem;
+    border: none;
+    border-radius: 18px;
+    background: linear-gradient(135deg, #2fbf71, #1f9e58);
+    color: #fff;
+    cursor: pointer;
+    box-shadow: 0 6px 0 #157040;
+    transition: 0.1s;
+    display: block;
+    width: 100%;
+    margin-top: 1.4rem;
+  }
+  .btn-check:hover:not(:disabled) { transform: translateY(-1px); box-shadow: 0 7px 0 #157040; }
+  .btn-check:active:not(:disabled) { transform: translateY(3px); box-shadow: 0 3px 0 #157040; }
+  .btn-check:disabled { background: #b8c4d0; box-shadow: 0 6px 0 #8a98a6; cursor: not-allowed; }
+
+  /* ===== Результат ===== */
+  .result-box {
+    margin-top: 1.6rem;
+    background: #ffffffdd;
+    backdrop-filter: blur(8px);
+    border-radius: 28px;
+    padding: 2rem 2rem;
+    border: 2px solid #cfe2ff;
+    box-shadow: 0 20px 40px -16px rgba(20, 60, 120, 0.3);
+    display: none;
+    text-align: center;
+  }
+  .result-box.show { display: block; animation: fadeIn 0.4s ease-out; }
+  @keyframes fadeIn {
+    from { opacity: 0; transform: translateY(10px); }
+    to { opacity: 1; transform: none; }
+  }
+  .result-title {
+    font-family: 'Montserrat', sans-serif;
+    font-weight: 800;
+    font-size: 1.5rem;
+    margin-bottom: 0.6rem;
+    color: #173a5e;
+  }
+  .result-mark {
+    display: inline-block;
+    font-family: 'Montserrat', sans-serif;
+    font-weight: 800;
+    font-size: 3rem;
+    padding: 0.3rem 1.6rem;
+    border-radius: 28px;
+    color: #fff;
+    margin: 0.6rem 0;
+    box-shadow: 0 10px 0 rgba(0,0,0,0.12);
+  }
+  .result-summary {
+    font-size: 1.05rem;
+    margin: 0.6rem 0 1.2rem;
+    color: #2c3e50;
+    text-align: center;
+  }
+  .review { text-align: left; margin-top: 1rem; }
+  .review-title {
+    font-weight: 700;
+    color: #173a5e;
+    margin-bottom: 0.8rem;
+    font-size: 1.05rem;
+  }
+  .rv {
+    background: #fff5f3;
+    border-left: 5px solid #e0644d;
+    border-radius: 14px;
+    padding: 0.9rem 1.2rem;
+    margin-bottom: 10px;
+    font-size: 0.95rem;
+    line-height: 1.7;
+  }
+  .rv .num {
+    font-weight: 700;
+    color: #8a2c1c;
+    margin-bottom: 4px;
+  }
+  .rv .ans {
+    margin-top: 6px;
+    padding: 6px 10px;
+    background: #e3f9ec;
+    border-radius: 8px;
+    color: #15623b;
+    font-weight: 600;
+  }
+  .rv .exp {
+    margin-top: 6px;
+    padding: 8px 12px;
+    background: #fff9e5;
+    border-radius: 8px;
+    color: #6b4408;
+    font-size: 0.9rem;
+    line-height: 1.7;
+  }
+  .rv .exp b { color: #92400e; }
+  .allgood {
+    background: #e3f9ec;
+    border-left: 5px solid #2fbf71;
+    border-radius: 14px;
+    padding: 1rem 1.2rem;
+    color: #15623b;
+    font-weight: 600;
+    font-size: 1rem;
+  }
+  .save-status {
+    margin-top: 1rem;
+    font-size: 0.92rem;
+    color: #4a5f78;
+    padding: 0.6rem 1rem;
+    border-radius: 12px;
+    background: #f5f3fb;
+    text-align: center;
+  }
+  .save-status.ok { background: #e3f9ec; color: #15623b; }
+  .save-status.err { background: #ffefec; color: #8a2c1c; }
+  .result-actions {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+    justify-content: center;
+    margin-top: 1.2rem;
+  }
+  .result-actions .btn-home { display: inline-flex; }
+  .result-actions .btn-restart {
+    display: inline-block;
+    padding: 0.9rem 1.8rem;
+    border-radius: 18px;
+    font-family: 'Rubik', sans-serif;
+    font-weight: 700;
+    font-size: 1rem;
+    background: linear-gradient(135deg, #8899aa, #667788);
+    color: #fff;
+    border: none;
+    cursor: pointer;
+    box-shadow: 0 5px 0 #445566;
+    transition: 0.1s;
+    text-decoration: none;
+  }
+  .result-actions .btn-restart:active { transform: translateY(3px); box-shadow: 0 2px 0 #445566; }
+
+  @media (max-width: 700px) {
+    body { padding: 1.2rem 0.7rem 5rem; }
+    .q-card { padding: 1.15rem 1.1rem; }
+    .criteria { padding: 1rem 1.1rem; }
+    .result-box { padding: 1.3rem 1.1rem; }
+    input[type="text"] { width: 120px; }
+    .btn-home .btn-home-txt { display: none; }
+    .btn-home { padding: 0.6rem 0.9rem; }
+    .btn-home::before { content: '🏠'; font-size: 1.1rem; }
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <!-- ===== Шапка ===== -->
+  <div class="topbar">
+    <h1>🔊 Самостоятельная работа</h1>
+    <a href="index.html" class="btn-home" title="На главную">
+      <span class="btn-home-txt">На главную</span>
+      <span aria-hidden="true">🏠</span>
+    </a>
+  </div>
+  <p class="subtitle">Тема «Звук в цифре» · 5 заданий (2 теории + 3 расчётных) · 15 минут</p>
+
+  <!-- ===== ЭКРАН АВТОРИЗАЦИИ ===== -->
+  <div id="authScreen" class="auth-box">
+    <h2>📝 Вход в работу</h2>
+    <p>Введите ФИО и класс, как в журнале.<br>Работа доступна только зарегистрированным ученикам.</p>
+    <div class="auth-hint">
+      Пример: <b>Иванов Иван</b> и класс <b>7А</b>
+    </div>
+    <div class="auth-row">
+      <label>ФИО (как в журнале)</label>
+      <input type="text" id="inpFIO" placeholder="Иванов Иван" autocomplete="off">
+    </div>
+    <div class="auth-row">
+      <label>Класс</label>
+      <input type="text" id="inpKlass" placeholder="7А" autocomplete="off">
+    </div>
+    <div class="auth-error" id="authError"></div>
+    <button class="btn-start" id="btnStart" onclick="checkStudent()">Проверить и начать</button>
+    <a href="index.html" class="btn-home-btm">🏠 Вернуться на главную</a>
+  </div>
+
+  <!-- ===== ЭКРАН ТЕСТА ===== -->
+  <div id="quizScreen" class="hidden">
+    <div class="criteria">
+      <div class="crit-title">📊 Критерии оценивания (из 5 заданий):</div>
+      <div class="crit-item"><span class="crit-mark mark5">5</span> 5 верных</div>
+      <div class="crit-item"><span class="crit-mark mark4">4</span> 4 верных</div>
+      <div class="crit-item"><span class="crit-mark mark3">3</span> 3 верных</div>
+      <div class="crit-item"><span class="crit-mark mark2">2</span> 0–2 верных</div>
+    </div>
+
+    <div class="timer-bar">
+      <span class="timer-label">⏱️ Осталось времени:</span>
+      <span class="timer-value" id="timer">15:00</span>
+    </div>
+
+    <div class="cheat">
+      <b>📌 Шпаргалка:</b>
+      <span class="formula">I = k · ν · i · t</span> — объём файла,
+      <span class="formula">N = 2<sup>i</sup></span> — уровни громкости,
+      1 байт = 8 бит, 1 Кбайт = 1024 байта, 1 Мбайт = 1024 Кбайта. Моно k = 1, стерео k = 2.
+    </div>
+
+    <div id="quiz"></div>
+
+    <button class="btn-check" id="checkBtn" onclick="confirmFinish()">Завершить работу</button>
+
+    <div class="result-box" id="resultBox">
+      <div class="result-title">📋 Результат</div>
+      <div id="resultMark" class="result-mark"></div>
+      <div class="result-summary" id="resultSummary"></div>
+      <div id="reviewContainer"></div>
+      <div class="save-status" id="saveStatus">⏳ Сохраняем результат…</div>
+      <div class="result-actions">
+        <button class="btn-restart" onclick="restartWork()">🔄 Пройти заново</button>
+        <a href="index.html" class="btn-home">
+          <span class="btn-home-txt">На главную</span>
+          <span aria-hidden="true">🏠</span>
+        </a>
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<script>
+const BACKEND_URL = 'https://script.google.com/macros/s/AKfycbxR6Q33g8B7s6O5FZzqB23AcfXQIw9gmo2S2tiDd7wpyyG2tp9-OtiyU6w0MhXz6NQJww/exec';
+const $ = id => document.getElementById(id);
+
+let studentName = '';
+let studentClass = '';
+let items = [];
+let answered = 0;
+let correct = 0;
+let finished = false;
+let quizStarted = false;
+let timeLeft = 15 * 60;
+let timerInterval = null;
+
+/* ============================================================
+   УТИЛИТЫ
+============================================================ */
+function rnd(a, b) { return Math.floor(Math.random() * (b - a + 1)) + a; }
+function pick(a) { return a[Math.floor(Math.random() * a.length)]; }
+function shuffle(a) { return a.slice().sort(() => Math.random() - 0.5); }
+function parseNum(s) { return parseFloat(String(s).replace(',', '.')); }
+function close(u, c) {
+  const n = parseNum(u);
+  if (isNaN(n)) return false;
+  return Math.abs(n - c) <= Math.max(0.15, Math.abs(c) * 0.02);
+}
+function fmt(n) { return n.toLocaleString('ru-RU'); }
+
+/* ============================================================
+   АВТОРИЗАЦИЯ
+============================================================ */
+async function checkStudent() {
+  const fio = $('inpFIO').value.trim();
+  const klass = $('inpKlass').value.trim().toUpperCase();
+  const err = $('authError');
+  err.classList.remove('show');
+
+  if (fio.length < 5) {
+    err.textContent = 'Введите имя и фамилию полностью.';
+    err.classList.add('show');
+    return;
+  }
+  if (klass.length < 1) {
+    err.textContent = 'Введите ваш класс (например, 7А).';
+    err.classList.add('show');
+    return;
+  }
+
+  const btn = $('btnStart');
+  btn.disabled = true;
+  btn.textContent = 'Проверяем...';
+
+  let data;
+  try {
+    const resp = await fetch(
+      `${BACKEND_URL}?action=checkStudent&fio=${encodeURIComponent(fio)}&klass=${encodeURIComponent(klass)}`
+    );
+    data = await resp.json();
+  } catch (e) {
+    err.textContent = 'Ошибка сети. Попробуйте позже.';
+    err.classList.add('show');
+    btn.disabled = false;
+    btn.textContent = 'Проверить и начать';
+    return;
+  }
+
+  if (!data || !data.found) {
+    err.textContent = 'Ученик не найден в списке этого класса. Обратитесь к учителю.';
+    err.classList.add('show');
+    btn.disabled = false;
+    btn.textContent = 'Проверить и начать';
+    return;
+  }
+
+  studentName = fio;
+  studentClass = klass;
+  quizStarted = true;
+  $('authScreen').classList.add('hidden');
+  $('quizScreen').classList.remove('hidden');
+  startQuiz();
+}
+
+/* ============================================================
+   ТЕОРИЯ
+============================================================ */
+const THEORY = [
+  { q: 'Что делает АЦП?', o: ['Переводит аналоговый сигнал в цифровой', 'Переводит цифровой сигнал в аналоговый', 'Усиливает громкость звука', 'Сжимает аудиофайл'], r: 0, w: 'АЦП — аналого-цифровой преобразователь: измеряет сигнал много раз в секунду и записывает уровни числами.' },
+  { q: 'Что делает ЦАП?', o: ['Переводит цифровой сигнал в аналоговый', 'Переводит аналоговый сигнал в цифровой', 'Удаляет шумы из записи', 'Увеличивает частоту дискретизации'], r: 0, w: 'ЦАП — цифро-аналоговый преобразователь: из потока чисел восстанавливает плавный сигнал для колонок.' },
+  { q: 'Аналоговый сигнал — это сигнал, который…', o: ['принимает бесконечное множество значений и меняется непрерывно', 'принимает конечное число значений и меняется скачкообразно', 'хранится в виде нулей и единиц', 'существует только в компьютере'], r: 0, w: 'Аналоговый — непрерывный (виниловая пластинка). Цифровой — конечный набор значений, «ступеньки».' },
+  { q: 'Дискретизация звука — это…', o: ['измерение громкости через равные промежутки времени', 'округление звука до целых секунд', 'уменьшение громкости файла', 'перевод звука в текст'], r: 0, w: 'Волна измеряется через равные интервалы — чем чаще измерения, тем точнее запись.' },
+  { q: 'Какова частота дискретизации у Audio CD?', o: ['44 100 Гц', '8 000 Гц', '1 000 Гц', '192 000 Гц'], r: 0, w: 'Стандарт CD — 44 100 Гц (44,1 кГц): по правилу Найквиста хватает для частот до 20 000 Гц.' },
+  { q: 'Глубина кодирования — это…', o: ['количество бит на одно измерение громкости', 'длительность записи в секундах', 'количество каналов', 'громкость звука в децибелах'], r: 0, w: 'Глубина i — сколько бит тратится на один отсчёт. От неё зависит N = 2^i.' },
+  { q: 'Почему MP3-файл намного меньше WAV той же записи?', o: ['используется сжатие с потерями — убираются неразличимые ухом звуки', 'в MP3 звук тише', 'в MP3 меньше каналов', 'MP3 хранит только ноты'], r: 0, w: 'MP3 — сжатие с потерями. FLAC сжимает без потерь, WAV — без сжатия.' },
+  { q: 'Сколько каналов в формате 5.1?', o: ['6', '5', '2', '8'], r: 0, w: '5 основных каналов плюс канал сабвуфера — всего 6. Квадро — 4, 7.1 — 8.' },
+  { q: 'При глубине 8 бит число уровней громкости равно…', o: ['256', '16', '65 536', '8'], r: 0, w: 'N = 2^8 = 256 уровней. При 16 битах было бы 2^16 = 65 536.' },
+  { q: 'Какой параметр НЕ входит в формулу I = k · ν · i · t?', o: ['разрешение экрана', 'число каналов', 'частота дискретизации', 'время звучания'], r: 0, w: 'Разрешение экрана — параметр графики. В звуковой формуле участвуют k, ν, i и t.' },
+  { q: 'Если частоту дискретизации увеличить в 2 раза, объём файла…', o: ['увеличится в 2 раза', 'не изменится', 'уменьшится в 2 раза', 'увеличится в 4 раза'], r: 0, w: 'Частота ν входит в формулу множителем: удвоили — объём вырос вдвое.' },
+  { q: 'По правилу Найквиста частота дискретизации должна быть…', o: ['минимум вдвое выше верхней частоты звука', 'равной длительности записи', 'вдвое меньше частоты звука', 'как можно ниже'], r: 0, w: 'Слышим до 20 000 Гц, значит нужно минимум 40 000 измерений в секунду — отсюда 44 100 Гц у CD.' }
+];
+
+/* ============================================================
+   ГЕНЕРАТОРЫ РАСЧЁТНЫХ ЗАДАЧ
+============================================================ */
+function genVol() {
+  const k = pick([1, 2]), nu = pick([8000, 16000, 22050, 32000, 44100, 48000]), i = pick([8, 16]), t = pick([5, 10, 15, 20, 30, 45, 60]);
+  const bits = k * nu * i * t, bytes = bits / 8, kb = bytes / 1024, mb = kb / 1024;
+  let unit, ans;
+  if (mb >= 1) { unit = 'Мбайт'; ans = Math.round(mb * 100) / 100; }
+  else { unit = 'Кбайт'; ans = Math.round(kb * 10) / 10; }
+  return {
+    q: (k === 1 ? 'Моноаудиозапись' : 'Стереозапись') + ' длительностью <b>' + t + '</b> с оцифрована с частотой <b>' + fmt(nu) + '</b> Гц и глубиной кодирования <b>' + i + '</b> бит. Каков объём файла?',
+    unit, ans,
+    exp: '1) Биты: I = k · ν · i · t = ' + k + ' · ' + fmt(nu) + ' · ' + i + ' · ' + t + ' = ' + fmt(bits) + ' бит.<br>2) Байты: ' + fmt(bits) + ' ÷ 8 = ' + fmt(bytes) + ' байт.<br>3) ' + unit + ': ' + fmt(bytes) + ' ÷ 1024 = ' + fmt(kb) + ' Кбайт' + (unit === 'Мбайт' ? ', ещё ÷ 1024 = ' + fmt(mb) + ' Мбайт' : '') + '.<br>Типичная ошибка — забыть умножить на каналы k.'
+  };
+}
+function genLevels() {
+  if (Math.random() < 0.5) {
+    const i = pick([1, 2, 3, 4, 5, 6, 7, 8, 10, 12, 16]);
+    return { q: 'Глубина кодирования звука — <b>' + i + '</b> бит. Сколько уровней громкости различает компьютер?', unit: 'уровней', ans: Math.pow(2, i), exp: 'N = 2<sup>i</sup> = 2<sup>' + i + '</sup> = <b>' + Math.pow(2, i) + '</b> уровней.' };
+  }
+  const i = pick([2, 3, 4, 5, 6, 7, 8, 10, 12, 16]);
+  return { q: 'В записи различается <b>' + fmt(Math.pow(2, i)) + '</b> уровней громкости. Чему равна глубина кодирования?', unit: 'бит', ans: i, exp: fmt(Math.pow(2, i)) + ' — это степень двойки: 2<sup>' + i + '</sup>, значит i = <b>' + i + ' бит</b>. Перебирай степени двойки: 2, 4, 8, 16, 32…' };
+}
+function genInverse() {
+  const k = pick([1, 2]), nu = pick([8000, 16000, 22050, 44100, 48000]), i = pick([8, 16]), t = pick([10, 20, 30, 60]);
+  const bits = k * nu * i * t, bytes = bits / 8;
+  const unk = pick(['t', 'nu', 'i', 'k']);
+  const b = 'объём файла — <b>' + fmt(bytes) + '</b> байт', nm = k === 1 ? 'моно' : 'стерео';
+  if (unk === 't') return { q: 'Объём ' + nm + 'записи (ν = ' + fmt(nu) + ' Гц, i = ' + i + ' бит) — ' + b + '. Сколько секунд длится запись?', unit: 'с', ans: t, exp: 'Объём в битах: ' + fmt(bytes) + ' × 8 = ' + fmt(bits) + ' бит. t = I ÷ (k · ν · i) = ' + fmt(bits) + ' ÷ (' + k + ' · ' + fmt(nu) + ' · ' + i + ') = <b>' + t + ' с</b>.' };
+  if (unk === 'nu') return { q: 'Объём ' + nm + 'записи длительностью ' + t + ' с и глубиной ' + i + ' бит — ' + b + '. Какова частота дискретизации?', unit: 'Гц', ans: nu, exp: 'Объём в битах: ' + fmt(bits) + ' бит. ν = I ÷ (k · i · t) = ' + fmt(bits) + ' ÷ (' + k + ' · ' + i + ' · ' + t + ') = <b>' + fmt(nu) + ' Гц</b>.' };
+  if (unk === 'i') return { q: 'Объём ' + nm + 'записи длительностью ' + t + ' с с частотой ' + fmt(nu) + ' Гц — ' + b + '. Какова глубина кодирования?', unit: 'бит', ans: i, exp: 'Объём в битах: ' + fmt(bits) + ' бит. i = I ÷ (k · ν · t) = ' + fmt(bits) + ' ÷ (' + k + ' · ' + fmt(nu) + ' · ' + t + ') = <b>' + i + ' бит</b>.' };
+  return { q: 'Запись длительностью ' + t + ' с оцифрована с частотой ' + fmt(nu) + ' Гц и глубиной ' + i + ' бит. Объём файла — ' + b + '. Сколько каналов в записи?', unit: 'канал(ов)', ans: k, exp: 'Объём в битах: ' + fmt(bits) + ' бит. k = I ÷ (ν · i · t) = ' + fmt(bits) + ' ÷ (' + fmt(nu) + ' · ' + i + ' · ' + t + ') = <b>' + k + '</b>. ' + k + ' — это ' + (k === 1 ? 'моно' : 'стерео') + '.' };
+}
+function genUnits() {
+  const kind = rnd(1, 5);
+  if (kind === 1) { const b = rnd(2, 128); return { q: 'Сколько <b>байт</b> в ' + b + ' битах?', unit: 'байт', ans: b / 8, exp: b + ' ÷ 8 = <b>' + b / 8 + ' байт</b> (1 байт = 8 бит).' }; }
+  if (kind === 2) { const kb = rnd(1, 64); return { q: 'Сколько <b>Кбайт</b> в ' + fmt(kb * 1024) + ' байтах?', unit: 'Кбайт', ans: kb, exp: fmt(kb * 1024) + ' ÷ 1024 = <b>' + kb + ' Кбайт</b>.' }; }
+  if (kind === 3) { const mb = rnd(1, 32); return { q: 'Сколько <b>Мбайт</b> в ' + fmt(mb * 1024) + ' Кбайтах?', unit: 'Мбайт', ans: mb, exp: fmt(mb * 1024) + ' ÷ 1024 = <b>' + mb + ' Мбайт</b>.' }; }
+  if (kind === 4) { const mb = rnd(1, 32); return { q: 'Сколько <b>Кбайт</b> в ' + mb + ' Мбайтах?', unit: 'Кбайт', ans: mb * 1024, exp: mb + ' × 1024 = <b>' + fmt(mb * 1024) + ' Кбайт</b>.' }; }
+  const b = rnd(2, 128); return { q: 'Сколько <b>бит</b> в ' + b + ' байтах?', unit: 'бит', ans: b * 8, exp: b + ' × 8 = <b>' + b * 8 + ' бит</b>.' };
+}
+function genDict() {
+  const k = pick([1, 2]), nu = pick([8000, 16000, 44100]), i = pick([8, 16]), mb = pick([1, 2, 4, 8, 16, 32, 64]);
+  const t = Math.round(mb * 1048576 * 8 / (k * nu * i) * 10) / 10;
+  return { q: 'Диктофон имеет свободную память <b>' + mb + '</b> Мбайт. Сколько секунд звука (' + (k === 1 ? 'моно' : 'стерео') + ', ν = ' + fmt(nu) + ' Гц, глубина ' + i + ' бит) на него поместится? Ответ округли до десятых.', unit: 'с', ans: t, exp: '1) Память в байтах: ' + mb + ' × 1024 × 1024 = ' + fmt(mb * 1048576) + ' байт.<br>2) В битах: × 8 = ' + fmt(Math.round(mb * 1048576 * 8)) + ' бит.<br>3) t = I ÷ (k · ν · i) = ' + fmt(Math.round(mb * 1048576 * 8)) + ' ÷ (' + k + ' · ' + fmt(nu) + ' · ' + i + ') ≈ <b>' + t + ' с</b>.' };
+}
+function genCompare() {
+  let k1, nu1, i1, x1, k2, nu2, i2, x2;
+  do {
+    k1 = pick([1, 2]); nu1 = pick([8000, 22050, 44100]); i1 = pick([8, 16]); x1 = pick([30, 60, 120]);
+    k2 = pick([1, 2]); nu2 = pick([8000, 22050, 44100]); i2 = pick([8, 16]); x2 = pick([30, 60, 120]);
+  } while (k1 * nu1 * i1 * x1 === k2 * nu2 * i2 * x2);
+  const big = Math.random() < 0.5, A = [k1, nu1, i1, x1], B = [k2, nu2, i2, x2], bA = k1 * nu1 * i1 * x1, bB = k2 * nu2 * i2 * x2;
+  const r = big ? bA / bB : bB / bA, ans = Math.round(r * 10) / 10, nm = k => k === 1 ? 'моно' : 'стерео';
+  return { q: 'Запись A (' + nm(A[0]) + ', ' + fmt(A[1]) + ' Гц, ' + A[2] + ' бит, ' + A[3] + ' с) и запись B (' + nm(B[0]) + ', ' + fmt(B[1]) + ' Гц, ' + B[2] + ' бит, ' + B[3] + ' с). Во сколько раз ' + (big ? 'запись A больше записи B' : 'запись B меньше записи A') + '? Ответ округли до десятых.', unit: 'раз(а)', ans, exp: '1) I<sub>A</sub> = ' + A[0] + ' · ' + fmt(A[1]) + ' · ' + A[2] + ' · ' + A[3] + ' = ' + fmt(bA) + ' бит.<br>2) I<sub>B</sub> = ' + B[0] + ' · ' + fmt(B[1]) + ' · ' + B[2] + ' · ' + B[3] + ' = ' + fmt(bB) + ' бит.<br>3) Отношение: ' + (big ? fmt(bA) + ' ÷ ' + fmt(bB) : fmt(bB) + ' ÷ ' + fmt(bA)) + ' ≈ <b>' + ans + '</b>.' };
+}
+const PROBGEN = [genVol, genLevels, genInverse, genUnits, genDict, genCompare];
+
+/* ============================================================
+   СБОРКА И РЕНДЕР
+============================================================ */
+function startQuiz() {
+  answered = 0;
+  correct = 0;
+  finished = false;
+  items = [];
+  shuffle(THEORY).slice(0, 2).forEach(x => items.push({ type: 'theory', data: x, ok: null, chosen: null }));
+  shuffle(PROBGEN).slice(0, 3).forEach(g => items.push({ type: 'prob', data: g(), ok: null }));
+
+  renderQuiz();
+  startTimer();
+}
+
+function renderQuiz() {
+  const quiz = $('quiz');
+  quiz.innerHTML = '';
+
+  items.forEach((it, idx) => {
+    const card = document.createElement('div');
+    card.className = 'q-card ' + (it.type === 'theory' ? 'type-theory' : 'type-prob');
+
+    if (it.type === 'theory') {
+      card.innerHTML =
+        '<span class="tag tag-theory">Задание ' + (idx + 1) + ' · Теория</span>' +
+        '<div class="q-head"><div class="q-num">' + (idx + 1) + '</div><div class="q-title">Выбери один ответ</div></div>' +
+        '<p class="q-text">' + it.data.q + '</p>' +
+        '<div id="opts' + idx + '"></div>';
+    } else {
+      card.innerHTML =
+        '<span class="tag tag-prob">Задание ' + (idx + 1) + ' · Расчёт</span>' +
+        '<div class="q-head"><div class="q-num">' + (idx + 1) + '</div><div class="q-title">Вычисли и запиши ответ</div></div>' +
+        '<p class="q-text">' + it.data.q + '</p>' +
+        '<div class="input-row">' +
+          '<input type="text" id="in' + idx + '" placeholder="Ответ" autocomplete="off">' +
+          '<span class="unit">' + it.data.unit + '</span>' +
+          '<button class="btn-primary" id="btn' + idx + '" onclick="checkProb(' + idx + ')">Проверить</button>' +
+        '</div>';
+    }
+    quiz.appendChild(card);
+    if (it.type === 'theory') renderOptions(idx);
+  });
+
+  $('resultBox').classList.remove('show');
+}
+
+function renderOptions(idx) {
+  const it = items[idx];
+  const box = $('opts' + idx);
+  box.innerHTML = '';
+  shuffle([0, 1, 2, 3]).forEach(o => {
+    const b = document.createElement('button');
+    b.className = 'opt';
+    b.type = 'button';
+    b.textContent = it.data.o[o];
+    b.onclick = () => {
+      if (it.ok !== null) return;
+      for (const el of box.children) el.disabled = true;
+      it.chosen = o;
+      it.ok = (o === it.data.r);
+      if (it.ok) correct++;
+      done();
+    };
+    box.appendChild(b);
+  });
+}
+
+function checkProb(idx) {
+  const it = items[idx];
+  if (it.ok !== null) return;
+  it.ok = close($('in' + idx).value, it.data.ans);
+  if (it.ok) correct++;
+  $('in' + idx).disabled = true;
+  $('btn' + idx).disabled = true;
+  done();
+}
+
+function done() {
+  answered++;
+  if (answered === 5) finish();
+}
+
+/* ============================================================
+   ТАЙМЕР
+============================================================ */
+function startTimer() {
+  timeLeft = 15 * 60;
+  updateTimerDisplay();
+  if (timerInterval) clearInterval(timerInterval);
+  timerInterval = setInterval(() => {
+    if (finished) return;
+    timeLeft--;
+    updateTimerDisplay();
+    if (timeLeft <= 0) {
+      clearInterval(timerInterval);
+      finish(true);
+    }
+  }, 1000);
+}
+
+function updateTimerDisplay() {
+  const m = Math.floor(timeLeft / 60);
+  const s = timeLeft % 60;
+  const el = $('timer');
+  el.textContent = String(m).padStart(2, '0') + ':' + String(s).padStart(2, '0');
+  if (timeLeft <= 60) el.classList.add('warn');
+  else el.classList.remove('warn');
+}
+
+/* ============================================================
+   КНОПКА «ЗАВЕРШИТЬ»
+============================================================ */
+function confirmFinish() {
+  if (answered < 5) {
+    if (!confirm('Вы ответили не на все задания (' + answered + ' из 5). Завершить работу? Незаполненные задания будут засчитаны как ошибки.')) {
+      return;
+    }
+  }
+  finish(false);
+}
+
+/* ============================================================
+   ФИНАЛ: оценка, разбор, сохранение
+============================================================ */
+async function finish(auto = false) {
+  if (finished) return;
+  finished = true;
+  clearInterval(timerInterval);
+
+  // Отмечаем незаполненные как ошибки
+  items.forEach(it => { if (it.ok === null) it.ok = false; });
+
+  const checkBtn = $('checkBtn');
+  if (checkBtn) {
+    checkBtn.disabled = true;
+    checkBtn.textContent = 'Работа завершена';
+  }
+
+  let markText = '2', markClass = 'mark2';
+  if (correct === 5) { markText = '5'; markClass = 'mark5'; }
+  else if (correct === 4) { markText = '4'; markClass = 'mark4'; }
+  else if (correct === 3) { markText = '3'; markClass = 'mark3'; }
+
+  const resultBox = $('resultBox');
+  resultBox.classList.add('show');
+  const markEl = $('resultMark');
+  markEl.textContent = '«' + markText + '»';
+  markEl.className = 'result-mark ' + markClass;
+
+  $('resultSummary').innerHTML =
+    'Правильно выполнено: <b>' + correct + ' из 5</b> заданий.' +
+    (auto ? '<br><span style="color:#d9544d;font-weight:600;">⏰ Время вышло — работа завершена автоматически.</span>' : '');
+
+  // Разбор
+  const rc = $('reviewContainer');
+  rc.innerHTML = '';
+  const wrong = items.map((it, i) => ({ it, i })).filter(x => x.it.ok === false);
+  if (wrong.length === 0) {
+    rc.innerHTML = '<div class="allgood">✅ Ни одной ошибки — разбирать нечего!</div>';
+  } else {
+    const h = document.createElement('div');
+    h.className = 'review-title';
+    h.textContent = '❌ Разбор нерешённых заданий (' + wrong.length + ' из 5):';
+    rc.appendChild(h);
+    wrong.forEach(x => {
+      const it = x.it;
+      const d = document.createElement('div');
+      d.className = 'rv';
+      let ansHtml;
+      if (it.type === 'theory') {
+        const chosenText = it.chosen !== null ? it.data.o[it.chosen] : '— (нет ответа)';
+        ansHtml = '<div class="ans">Правильный ответ: <b>' + it.data.o[it.data.r] + '</b>. Ты выбрал: «' + chosenText + '».</div>';
+      } else {
+        ansHtml = '<div class="ans">Правильный ответ: <b>' + it.data.ans + ' ' + it.data.unit + '</b>.</div>';
+      }
+      d.innerHTML = '<div class="num">Задание ' + (x.i + 1) + (it.type === 'theory' ? ' (теория)' : ' (расчёт)') + '</div>' +
+        '<div>' + it.data.q + '</div>' +
+        ansHtml +
+        '<div class="exp"><b>Как решать:</b><br>' + it.data.exp + '</div>';
+      rc.appendChild(d);
+    });
+  }
+
+  // Сохранение в Google-таблицу
+  const statusEl = $('saveStatus');
+  const date = new Date().toLocaleString('ru-RU');
+  try {
+    const resp = await fetch(BACKEND_URL, {
+      method: 'POST',
+      headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+      body: JSON.stringify({
+        action: 'addResult',
+        fio: studentName,
+        klass: studentClass,
+        topic: 'Самостоятельная работа: Звук в цифре',
+        grade: markText,
+        datetime: date,
+        correct: correct,
+        total: 5
+      })
+    });
+    const data = await resp.json();
+    if (data && data.ok) {
+      statusEl.className = 'save-status ok';
+      statusEl.textContent = '✅ Результат сохранён в бортжурнал.';
+    } else {
+      statusEl.className = 'save-status err';
+      statusEl.textContent = '⚠️ Результат не сохранён на сервере. Сообщите учителю.';
+    }
+  } catch (e) {
+    statusEl.className = 'save-status err';
+    statusEl.textContent = '⚠️ Ошибка сети — результат не сохранён. Сообщите учителю.';
+  }
+
+  resultBox.scrollIntoView({ behavior: 'smooth', block: 'start' });
+}
+
+/* ============================================================
+   ПЕРЕЗАПУСК
+============================================================ */
+function restartWork() {
+  if (!confirm('Пройти работу заново? Текущий результат останется в таблице, вы создадите новую попытку.')) return;
+  finished = false;
+  answered = 0;
+  correct = 0;
+  clearInterval(timerInterval);
+  startQuiz();
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+/* ============================================================
+   ENTER на авторизации
+============================================================ */
+$('inpKlass').addEventListener('keydown', e => {
+  if (e.key === 'Enter') checkStudent();
+});
+
+/* Предупреждение о незавершённой работе */
+window.addEventListener('beforeunload', e => {
+  if (quizStarted && !finished) {
+    e.preventDefault();
+    e.returnValue = '';
+  }
+});
+</script>
+</body>
+</html>
