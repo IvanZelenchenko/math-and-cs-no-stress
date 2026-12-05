@@ -1,0 +1,677 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Звук в цифре · Справочник</title>
+<style>
+  :root{
+    --rose:#e11d48; --pink:#ec4899; --violet:#8b5cf6; --blue:#2563eb;
+    --green:#16a34a; --amber:#d97706; --teal:#0d9488;
+    --ink:#1e293b; --muted:#64748b; --card:#ffffff; --line:#e2e8f0;
+  }
+  *{box-sizing:border-box; margin:0; padding:0;}
+  body{
+    font-family:'Segoe UI', Arial, sans-serif; color:var(--ink);
+    background:linear-gradient(135deg,#ffe4ec 0%,#ede9fe 35%,#dcfce7 70%,#cffafe 100%);
+    background-attachment:fixed; line-height:1.55; padding-bottom:60px;
+  }
+  .wrap{max-width:960px; margin:0 auto; padding:0 18px;}
+
+  /* ---------- Шапка ---------- */
+  header{
+    position:relative;
+    text-align:center; padding:44px 16px 30px;
+  }
+  header h1{
+    font-size:2.4em; font-weight:800;
+    background:linear-gradient(90deg,var(--rose),var(--violet),var(--blue));
+    -webkit-background-clip:text; background-clip:text; color:transparent;
+  }
+  header p{color:var(--muted); margin-top:8px; font-size:1.05em;}
+
+  /* ---------- Кнопка «На главную» ---------- */
+  .btn-home{
+    position:absolute;
+    top:20px;
+    right:18px;
+    display:inline-flex;
+    align-items:center;
+    gap:6px;
+    background:linear-gradient(135deg,#2fbf71,#1f9e58);
+    color:#fff;
+    padding:0.65rem 1.3rem;
+    border-radius:16px;
+    font-size:0.95rem;
+    font-weight:700;
+    text-decoration:none;
+    box-shadow:0 4px 0 #157040;
+    border:1px solid #6effb0;
+    transition:0.15s;
+    white-space:nowrap;
+    z-index:10;
+    font-family:'Segoe UI', Arial, sans-serif;
+  }
+  .btn-home:hover{transform:translateY(-1px); box-shadow:0 5px 0 #157040;}
+  .btn-home:active{transform:translateY(3px); box-shadow:0 1px 0 #157040;}
+  .btn-home:focus-visible{outline:3px solid #be80e6; outline-offset:2px;}
+
+  .card{
+    background:var(--card); border-radius:20px; padding:28px 30px; margin-top:26px;
+    box-shadow:0 8px 28px rgba(139,92,246,.10); border:1px solid #ffffff88;
+  }
+  .badge{
+    display:inline-block; padding:5px 14px; border-radius:999px; font-size:.8em;
+    font-weight:700; letter-spacing:.5px; color:#fff; text-transform:uppercase;
+  }
+  .b-blue{background:linear-gradient(90deg,#3b82f6,#6366f1);}
+  .b-pink{background:linear-gradient(90deg,#ec4899,#f472b6);}
+  .b-green{background:linear-gradient(90deg,#16a34a,#4ade80);}
+  .b-amber{background:linear-gradient(90deg,#d97706,#fbbf24);}
+  .b-violet{background:linear-gradient(90deg,#8b5cf6,#a78bfa);}
+  .b-teal{background:linear-gradient(90deg,#0d9488,#2dd4bf);}
+  .card h2{font-size:1.5em; margin:10px 0 12px;}
+  .card p{margin:8px 0;}
+  .hl{color:var(--violet); font-weight:700;}
+  .formula{
+    background:linear-gradient(90deg,#fef3c7,#fde68a);
+    border-radius:14px; padding:14px 20px; font-size:1.4em; font-weight:800;
+    text-align:center; margin:14px 0; color:#92400e;
+  }
+  .note{
+    background:#f0f9ff; border-left:4px solid var(--blue); border-radius:0 12px 12px 0;
+    padding:12px 16px; margin:12px 0; font-size:.95em;
+  }
+  .note.green{background:#f0fdf4; border-color:var(--green);}
+  .note.pink{background:#fdf2f8; border-color:var(--pink);}
+  .note.amber{background:#fffbeb; border-color:var(--amber);}
+  .steps{display:flex; gap:14px; flex-wrap:wrap; margin-top:14px;}
+  .step{flex:1 1 200px; border-radius:16px; padding:16px; color:#fff;}
+  .step h3{margin-bottom:6px; font-size:1.05em;}
+  .step .num{font-size:1.6em; font-weight:800; opacity:.85;}
+  .s1{background:linear-gradient(135deg,#3b82f6,#6366f1);}
+  .s2{background:linear-gradient(135deg,#a855f7,#ec4899);}
+  .s3{background:linear-gradient(135deg,#10b981,#0d9488);}
+  canvas{width:100%; height:auto; border-radius:14px; background:#f8fafc; border:1px solid var(--line); margin-top:14px; display:block;}
+  .slider-row{margin:18px 0 6px;}
+  .slider-row label{font-weight:700; display:flex; justify-content:space-between; align-items:center;}
+  .slider-val{font-size:1.05em; padding:3px 12px; border-radius:8px; color:#fff;}
+  input[type=range]{width:100%; height:26px; accent-color:var(--violet); cursor:pointer; margin-top:6px;}
+  table{width:100%; border-collapse:collapse; margin:14px 0; font-size:.95em;}
+  th{background:linear-gradient(90deg,#8b5cf6,#ec4899); color:#fff; padding:10px 12px; text-align:left;}
+  td{padding:10px 12px; border-bottom:1px solid var(--line); background:#fff;}
+  tr:nth-child(even) td{background:#faf5ff;}
+  .chips{display:flex; gap:10px; flex-wrap:wrap; margin:14px 0;}
+  .chip{
+    padding:10px 18px; border-radius:999px; border:2px solid var(--line);
+    background:#fff; cursor:pointer; font-weight:700; transition:.15s;
+  }
+  .chip:hover{transform:translateY(-2px);}
+  .chip.active{background:linear-gradient(90deg,var(--violet),var(--pink)); color:#fff; border-color:transparent;}
+  .ch-cards{display:flex; gap:14px; flex-wrap:wrap; margin-top:14px;}
+  .ch-card{flex:1 1 240px; border-radius:16px; padding:16px 18px; color:#fff;}
+  .ch-card h3{margin-bottom:6px;}
+  .ch-mono{background:linear-gradient(135deg,#0ea5e9,#2563eb);}
+  .ch-stereo{background:linear-gradient(135deg,#ec4899,#a855f7);}
+  .ch-surround{background:linear-gradient(135deg,#f59e0b,#ef4444);}
+  .calc-grid{display:grid; grid-template-columns:repeat(auto-fit,minmax(220px,1fr)); gap:18px; margin-top:16px;}
+  .results{display:grid; grid-template-columns:repeat(auto-fit,minmax(180px,1fr)); gap:14px; margin-top:18px;}
+  .res{border-radius:16px; padding:16px; color:#fff; text-align:center;}
+  .res .big{font-size:1.5em; font-weight:800; display:block; margin-top:4px;}
+  .r1{background:linear-gradient(135deg,#8b5cf6,#6366f1);}
+  .r2{background:linear-gradient(135deg,#ec4899,#f43f5e);}
+  .r3{background:linear-gradient(135deg,#0d9488,#10b981);}
+  .r4{background:linear-gradient(135deg,#d97706,#f59e0b);}
+  /* СПОСОБЫ ПРЕДСТАВЛЕНИЯ */
+  .ways{display:flex; gap:18px; flex-wrap:wrap; margin-top:16px;}
+  .way{flex:1 1 300px; border-radius:18px; padding:20px; color:#fff;}
+  .way h3{text-align:center; font-size:1.2em; margin-bottom:8px;}
+  .way-analog{background:linear-gradient(135deg,#ef4444,#f97316);}
+  .way-digital{background:linear-gradient(135deg,#16a34a,#84cc16);}
+  .way .box{background:#ffffff22; border-radius:12px; padding:10px 14px; margin-top:10px; font-size:.95em;}
+  .way svg{width:100%; height:110px; background:#ffffff33; border-radius:10px; margin-top:10px;}
+  /* ОЦИФРОВКА */
+  .chain{display:flex; align-items:stretch; gap:8px; flex-wrap:wrap; justify-content:center; margin-top:18px;}
+  .chain-node{
+    flex:1 1 110px; min-width:110px; text-align:center; border-radius:14px;
+    padding:14px 8px; color:#fff; font-weight:700; position:relative;
+  }
+  .chain-node .em{font-size:1.8em; display:block; margin-bottom:6px;}
+  .chain-node .sig{display:block; font-size:.75em; font-weight:400; margin-top:6px; opacity:.95;}
+  .cn-1{background:linear-gradient(135deg,#f59e0b,#f97316);}
+  .cn-2{background:linear-gradient(135deg,#0ea5e9,#3b82f6);}
+  .cn-3{background:linear-gradient(135deg,#8b5cf6,#a855f7);}
+  .cn-4{background:linear-gradient(135deg,#ec4899,#f43f5e);}
+  .cn-5{background:linear-gradient(135deg,#0d9488,#14b8a6);}
+  .chain-arrow{align-self:center; font-size:1.5em; color:var(--muted); font-weight:800;}
+  .adc-cards{display:flex; gap:14px; flex-wrap:wrap; margin-top:16px;}
+  .adc-card{flex:1 1 280px; border-radius:16px; padding:16px 18px; color:#fff;}
+  .adc-in{background:linear-gradient(135deg,#6366f1,#8b5cf6);}
+  .adc-out{background:linear-gradient(135deg,#f43f5e,#ec4899);}
+  /* ПЛЕЕР */
+  .player-box{
+    background:linear-gradient(135deg,#312e81,#6d28d9); border-radius:18px;
+    padding:22px; margin-top:18px; color:#fff;
+  }
+  .player-box .slider-row label{color:#fff;}
+  .player-box input[type=range]{accent-color:#f472b6;}
+  .player-box .slider-val{background:#ffffff33;}
+  .pbtn{
+    border:none; border-radius:12px; padding:13px 24px; font-size:1.05em; font-weight:800;
+    cursor:pointer; transition:.15s; margin:6px 8px 0 0; color:#fff;
+  }
+  .pbtn:hover{transform:translateY(-2px); box-shadow:0 6px 16px rgba(0,0,0,.25);}
+  .btn-play{background:linear-gradient(90deg,#10b981,#34d399);}
+  .btn-orig{background:linear-gradient(90deg,#3b82f6,#60a5fa);}
+  .pstatus{
+    margin-top:14px; background:#ffffff22; border-radius:12px; padding:12px 16px; font-size:.95em;
+  }
+  .kbd{
+    display:inline-block; background:#ffffff2e; padding:2px 10px; border-radius:8px;
+    font-family:Consolas,monospace; font-size:.9em;
+  }
+  /* ФОРМАТЫ */
+  .fmt{border-radius:18px; padding:20px 22px; margin-top:16px; color:#fff;}
+  .fmt h3{font-size:1.25em;}
+  .fmt .ext{display:inline-block; background:#ffffff33; padding:2px 12px; border-radius:8px; font-family:Consolas,monospace; margin-left:8px; font-size:.85em;}
+  .fmt p{margin:7px 0; font-size:.97em;}
+  .fmt .row{margin-top:6px;}
+  .f1{background:linear-gradient(135deg,#0ea5e9,#2563eb);}
+  .f2{background:linear-gradient(135deg,#16a34a,#84cc16);}
+  .f3{background:linear-gradient(135deg,#f59e0b,#f97316);}
+  .f4{background:linear-gradient(135deg,#ec4899,#a855f7);}
+  .f5{background:linear-gradient(135deg,#8b5cf6,#6366f1);}
+  .f6{background:linear-gradient(135deg,#0d9488,#14b8a6);}
+  .mem{
+    background:linear-gradient(90deg,#fef9c3,#fef08a); border-radius:14px;
+    padding:16px 20px; margin-top:18px; color:#713f12; font-size:.98em;
+  }
+  .solution li{margin:8px 0;}
+  footer{text-align:center; color:var(--muted); margin-top:50px; font-size:.9em;}
+
+  /* ---------- Адаптив ---------- */
+  @media (max-width:700px){
+    .btn-home{
+      position:static;
+      display:inline-flex;
+      margin:0 auto 12px;
+    }
+    header{padding-top:20px;}
+    header h1{font-size:1.8em;}
+  }
+  @media (max-width:400px){
+    .btn-home{padding:0.55rem 0.9rem; font-size:0.88rem;}
+    .btn-home .btn-home-txt{display:none;}
+    .btn-home::before{content:'🏠'; font-size:1.1rem;}
+  }
+  @media (max-width:640px){ .card{padding:20px 18px;} }
+</style>
+</head>
+<body>
+<header class="wrap">
+  <a href="index.html" class="btn-home" title="На главную">
+    <span class="btn-home-txt">На главную</span>
+    <span aria-hidden="true">🏠</span>
+  </a>
+  <h1>🔊 Звук в цифре</h1>
+  <p>Как компьютер хранит аудио: аналоговый и дискретный звук, оцифровка, дискретизация, глубина кодирования, канальность и объём файла</p>
+</header>
+
+<div class="wrap">
+
+  <!-- 1. От волны к числам -->
+  <div class="card">
+    <span class="badge b-blue">🎵 Как это работает</span>
+    <h2>От звуковой волны к числам</h2>
+    <p>Звук — это волна давления в воздухе. Компьютер не может хранить её «непрерывно», поэтому измеряет громкость волны много раз в секунду и записывает каждое измерение числом. Этот процесс называется <span class="hl">оцифровкой</span>.</p>
+    <div class="steps">
+      <div class="step s1"><span class="num">1</span><h3>Измеряем</h3>Через равные промежутки времени микрофон замеряет громкость — это <b>дискретизация по времени</b>.</div>
+      <div class="step s2"><span class="num">2</span><h3>Округляем</h3>Каждое измерение записываем ближайшим доступным числом — это <b>квантование по уровню</b>.</div>
+      <div class="step s3"><span class="num">3</span><h3>Кодируем</h3>Числа превращаем в нули и единицы — получаем аудиофайл, который можно хранить и передавать.</div>
+    </div>
+  </div>
+
+  <!-- 2. СПОСОБЫ ПРЕДСТАВЛЕНИЯ ЗВУКА -->
+  <div class="card">
+    <span class="badge b-amber">📚 Теория со слайда</span>
+    <h2>Способы представления звука</h2>
+    <p>Один и тот же звук можно зафиксировать двумя принципиально разными способами — сравним их.</p>
+    <div class="ways">
+      <div class="way way-analog">
+        <h3>🎙️ Аналоговый</h3>
+        <p>Физическая величина принимает <b>бесконечное</b> множество значений, причём они изменяются <b>непрерывно</b> — без единого «скачка».</p>
+        <svg viewBox="0 0 300 110">
+          <line x1="10" y1="55" x2="290" y2="55" stroke="#fff" stroke-width="1.5" opacity=".6"/>
+          <line x1="30" y1="8" x2="30" y2="102" stroke="#fff" stroke-width="1.5" opacity=".6"/>
+          <path d="M30 55 C 60 5, 90 5, 120 55 S 180 105, 210 55 S 270 5, 290 30" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round"/>
+          <text x="250" y="98" fill="#fff" font-size="10" text-anchor="end">время →</text>
+        </svg>
+        <div class="box"><b>Пример — виниловая пластинка:</b> звуковая дорожка изгибается непрерывно, повторяя форму волны.</div>
+      </div>
+      <div class="way way-digital">
+        <h3>💾 Дискретный (цифровой)</h3>
+        <p>Физическая величина принимает <b>конечное</b> множество значений, причём они изменяются <b>скачкообразно</b>.</p>
+        <svg viewBox="0 0 300 110">
+          <line x1="10" y1="55" x2="290" y2="55" stroke="#fff" stroke-width="1.5" opacity=".6"/>
+          <line x1="30" y1="8" x2="30" y2="102" stroke="#fff" stroke-width="1.5" opacity=".6"/>
+          <path d="M30 40 h15 v-22 h15 v44 h15 v-15 h15 v22 h15 v-36 h15 v28 h15 v-20 h15 v40 h15 v-14 h15 v-28 h15 v42 h15 v-30 h15 v18 h15 v-24 h15 v34 h15 v-16 h15 v-10 h15 v28 h15 v-38 h15 v24 h15 v-14 h15 v18 h15" fill="none" stroke="#fff" stroke-width="2.5"/>
+          <text x="250" y="98" fill="#fff" font-size="10" text-anchor="end">время →</text>
+        </svg>
+        <div class="box"><b>Пример — аудиокомпакт-диск:</b> дорожка хранит участки с разной отражающей способностью — нули и единицы.</div>
+      </div>
+    </div>
+    <div class="note amber">💡 Чтобы цифровая запись напоминала живой звук, «ступеньки» должны быть очень мелкими: измерений — десятки тысяч в секунду, уровней громкости — десятки тысяч.</div>
+  </div>
+
+  <!-- 3. ОЦИФРОВКА ЗВУКА -->
+  <div class="card">
+    <span class="badge b-pink">🔄 Путь звука</span>
+    <h2>Оцифровка звука</h2>
+    <p>Чтобы записать звук в компьютер, а потом снова услышать его, сигнал проходит цепочку преобразований:</p>
+    <div class="chain">
+      <div class="chain-node cn-1"><span class="em">🎤</span>Звуковой сигнал<span class="sig">волна в воздухе</span></div>
+      <div class="chain-arrow">→</div>
+      <div class="chain-node cn-2"><span class="em">🎙️</span>Микрофон<span class="sig">электрический аналоговый сигнал</span></div>
+      <div class="chain-arrow">→</div>
+      <div class="chain-node cn-3"><span class="em">⚡</span>АЦП<span class="sig">электрический цифровой сигнал</span></div>
+      <div class="chain-arrow">→</div>
+      <div class="chain-node cn-2"><span class="em">💻</span>Компьютер<span class="sig">хранит и обрабатывает файл</span></div>
+      <div class="chain-arrow">→</div>
+      <div class="chain-node cn-4"><span class="em">🔁</span>ЦАП<span class="sig">электрический аналоговый сигнал</span></div>
+      <div class="chain-arrow">→</div>
+      <div class="chain-node cn-5"><span class="em">🔊</span>Акустическая система<span class="sig">звуковой сигнал</span></div>
+    </div>
+    <div class="adc-cards">
+      <div class="adc-card adc-in">
+        <h3>⚡ АЦП — аналого-цифровой преобразователь</h3>
+        <p style="font-size:.95em;">Переводит непрерывный аналоговый сигнал в числа: измеряет напряжение много раз в секунду (дискретизация) и округляет до разрешённых уровней (квантование). Именно здесь работает наша формула I = k·ν·i·t.</p>
+      </div>
+      <div class="adc-card adc-out">
+        <h3>🔁 ЦАП — цифро-аналоговый преобразователь</h3>
+        <p style="font-size:.95em;">Делает обратное: из потока чисел восстанавливает плавный аналоговый сигнал, который колонки превращают обратно в колебания воздуха. Без ЦАП файл остался бы «немым» набором нулей и единиц.</p>
+      </div>
+    </div>
+    <div class="note pink">🎯 Запомни: при <b>записи</b> звук идёт «в цифру» (АЦП), при <b>воспроизведении</b> — «из цифры» (ЦАП). Качество на каждом шаге определяется частотой ν и глубиной i.</div>
+  </div>
+
+  <!-- 4. Частота -->
+  <div class="card">
+    <span class="badge b-blue">⏱️ Ползунок 1</span>
+    <h2>Частота дискретизации</h2>
+    <p>Сколько раз в секунду мы измеряем громкость. Измеряется в <span class="hl">Герцах</span> (Гц) и килогерцах (1 кГц = 1000 Гц). Чем чаще измерения — тем точнее записывается быстрая смена звука.</p>
+    <div class="note">💡 Слышимая человеком частота звука — до 20 000 Гц, поэтому по правилу Найквиста достаточно измерять чаще 40 000 раз в секунду.</div>
+    <div class="slider-row">
+      <label>Частота дискретизации <span class="slider-val" style="background:var(--blue)" id="freqLabel1">8 000 Гц</span></label>
+      <input type="range" id="freqSlider1" min="1000" max="48000" step="1000" value="8000">
+    </div>
+    <canvas id="canvas1" width="860" height="230"></canvas>
+    <p id="qualLabel" style="font-weight:700; color:var(--blue);">Качество: телефонное (голос)</p>
+    <p><b>Синяя волна</b> — оригинальный звук. <b>Оранжевые точки</b> — измерения, которые сохранит компьютер, а тонкая оранжевая линия — как волна будет выглядеть после восстановления. Двигай ползунок: при низкой частоте точки редкие и форма теряется, при высокой — повторяется почти точно.</p>
+  </div>
+
+  <!-- 5. Глубина -->
+  <div class="card">
+    <span class="badge b-violet">🎚️ Ползунок 2</span>
+    <h2>Глубина кодирования</h2>
+    <p>Сколько <span class="hl">бит</span> тратится на запись одного измерения громкости. От глубины зависит, сколько разных уровней громкости различает компьютер:</p>
+    <div class="formula">N = 2<sup>i</sup></div>
+    <p><b>N</b> — количество уровней громкости, <b>i</b> — глубина кодирования (бит на измерение).</p>
+    <div class="note green">📌 Пример: при глубине 16 бит количество уровней громкости равно N = 2<sup>16</sup> = 65 536.</div>
+    <div class="slider-row">
+      <label>Глубина кодирования <span class="slider-val" style="background:var(--violet)" id="bitLabel2">3 бита</span></label>
+      <input type="range" id="bitSlider2" min="1" max="16" step="1" value="3">
+    </div>
+    <canvas id="canvas2" width="860" height="230"></canvas>
+    <p id="levelsLabel" style="font-weight:700; color:var(--violet);">Уровней громкости: 8</p>
+    <p><b>Зелёные горизонтальные полосы</b> — разрешённые уровни громкости. При малой глубине полос мало, и ступеньки «срезают» волну — это искажение звука. При большой глубине уровней сотни и тысячи, ступеньки неразличимы.</p>
+  </div>
+
+  <!-- 6. Канальность -->
+  <div class="card">
+    <span class="badge b-pink">🎛️ Ползунок 3</span>
+    <h2>Канальность: моно, стерео и дальше</h2>
+    <p>Звук можно записывать не одной дорожкой, а несколькими сразу — по одной на каждый динамик. Каждая дорожка — это <span class="hl">канал</span>, и каждая хранит свои данные отдельно. Поэтому число каналов <b>k</b> напрямую умножает объём файла.</p>
+    <table>
+      <tr><th>Название</th><th>Каналов k</th><th>Где используется</th></tr>
+      <tr><td><b>Моно</b></td><td>1</td><td>Запись голоса, диктофон, телефонная связь</td></tr>
+      <tr><td><b>Стерео</b></td><td>2</td><td>Музыка, фильмы, обычные наушники — левое и правое ухо</td></tr>
+      <tr><td><b>Квадро</b></td><td>4</td><td>Кинотеатры и домашние системы звука «по кругу»</td></tr>
+      <tr><td><b>5.1</b></td><td>6</td><td>Кинотеатральный формат: 5 основных каналов + канал сабвуфера</td></tr>
+      <tr><td><b>7.1</b></td><td>8</td><td>Продвинутые домашние кинотеатры и игры</td></tr>
+    </table>
+    <div class="note pink">🎧 <b>Зачем нужны каналы:</b> они создают <b>объёмный звук</b> — мы слышим, откуда идёт звук (слева, справа, сзади). В стерео левый и правый канал могут различаться, и это даёт эффект присутствия. В моно оба уха слышат одно и то же — звук «плоский».</div>
+    <p style="margin-top:14px; font-weight:700;">Выбери конфигурацию каналов:</p>
+    <div class="chips" id="chChips">
+      <button class="chip" data-k="1">Моно · 1</button>
+      <button class="chip active" data-k="2">Стерео · 2</button>
+      <button class="chip" data-k="4">Квадро · 4</button>
+      <button class="chip" data-k="6">5.1 · 6</button>
+      <button class="chip" data-k="8">7.1 · 8</button>
+    </div>
+    <div class="ch-cards">
+      <div class="ch-card ch-mono"><h3>🎙️ Моно (1 канал)</h3>Один микрофон — один поток данных. Самый экономный формат: файл в 2 раза меньше стерео той же длины.</div>
+      <div class="ch-card ch-stereo"><h3>🎧 Стерео (2 канала)</h3>Два независимых потока: разные инструменты в левых и правых наушниках. Стандарт музыки.</div>
+      <div class="ch-card ch-surround"><h3>🎬 Квадро и объёмные (4+)</h3>Звук «окружает» слушателя со всех сторон — эффект как в кинотеатре. Файл растёт в разы.</div>
+    </div>
+  </div>
+
+  <!-- 7. Калькулятор -->
+  <div class="card">
+    <span class="badge b-violet">🧮 Главный расчёт</span>
+    <h2>Объём звукового файла</h2>
+    <div class="formula">I = k · ν · i · t</div>
+    <p><b>I</b> — размер (объём) звукового файла ·
+       <b>k</b> — количество каналов (1 — моно, 2 — стерео) ·
+       <b>ν</b> — частота дискретизации (в Герцах) ·
+       <b>i</b> — глубина кодирования (в битах) ·
+       <b>t</b> — время звучания (в секундах)</p>
+    <div class="calc-grid">
+      <div class="slider-row"><label>Частота ν <span class="slider-val" style="background:var(--blue)" id="cfLabel">8 000 Гц</span></label><input type="range" id="cf" min="4000" max="48000" step="1000" value="8000"></div>
+      <div class="slider-row"><label>Глубина i <span class="slider-val" style="background:var(--violet)" id="cbLabel">16 бит</span></label><input type="range" id="cb" min="8" max="24" step="8" value="16"></div>
+      <div class="slider-row"><label>Время t <span class="slider-val" style="background:var(--green)" id="ctLabel">10 с</span></label><input type="range" id="ct" min="1" max="60" step="1" value="10"></div>
+      <div class="slider-row"><label>Каналы k <span class="slider-val" style="background:var(--pink)" id="ckLabel">2 (стерео)</span></label><input type="range" id="ck" min="1" max="8" step="1" value="2"></div>
+    </div>
+    <div class="results">
+      <div class="res r1"><span>Размер файла</span><span class="big" id="outI">—</span></div>
+      <div class="res r2"><span>Скорость потока</span><span class="big" id="outKbps">—</span></div>
+      <div class="res r3"><span>Сравнение с CD</span><span class="big" id="outCd">—</span></div>
+    </div>
+    <div class="note" id="formulaNote" style="margin-top:14px;"></div>
+  </div>
+
+  <!-- 8. Слушай разницу -->
+  <div class="card">
+    <span class="badge b-green">🎧 Лаборатория</span>
+    <h2>Слушай разницу!</h2>
+    <p>Настрой параметры оцифровки ползунками и нажми «Слушать мелодию». Одна и та же мелодия будет звучать по-разному: при низкой частоте — глухо и «телефонно», при малой глубине — с шипением и скрежетом, в моно — «плоско», без объёма.</p>
+    <div class="player-box">
+      <div class="slider-row"><label>Частота дискретизации <span class="slider-val" id="pfLabel">8 000 Гц</span></label><input type="range" id="pf" min="4000" max="48000" step="1000" value="8000"></div>
+      <div class="slider-row"><label>Глубина кодирования <span class="slider-val" id="pbLabel">8 бит</span></label><input type="range" id="pb" min="4" max="16" step="1" value="8"></div>
+      <p style="font-weight:700; margin-top:10px;">Канальность:</p>
+      <div class="chips" id="pChips">
+        <button class="chip active" data-k="1" style="border-color:#ffffff66; color:#fff; background:transparent;">Моно · 1</button>
+        <button class="chip" data-k="2" style="border-color:#ffffff66; color:#fff; background:transparent;">Стерео · 2</button>
+      </div>
+      <button class="pbtn btn-play" id="playBtn">▶ Слушать мелодию (с моей настройкой)</button>
+      <button class="pbtn btn-orig" id="origBtn">▶ Оригинал: 48 кГц · 16 бит · стерео</button>
+      <button class="pbtn" id="stopBtn" style="background:#ffffff33;">■ Стоп</button>
+      <div class="pstatus" id="pstatus">Настрой параметры и нажми «Слушать мелодию». Начни с 4 000 Гц и 4 бит — разница будет разительной!</div>
+    </div>
+    <div class="note green">🔬 Что слушать: поставь <b>4 000 Гц и 4 бита</b> — мелодия станет глухой и «песчаной», как по старому телефону. Подними частоту до 48 000 — появится звонкость. Добавь биты — уйдут шипение и скрежет. Включи стерео — звук «раскроется» между ушами.</div>
+  </div>
+
+  <!-- 9. Задача -->
+  <div class="card">
+    <span class="badge b-teal">📝 Практика</span>
+    <h2>Разбор типичной задачи</h2>
+    <h3>Задача</h3>
+    <p>Стереозапись (k = 2) длительностью 10 секунд оцифрована с частотой 8 000 Гц и глубиной 16 бит. Каков объём файла?</p>
+    <p style="font-weight:700; margin-top:10px;">Решение по шагам:</p>
+    <ol class="solution">
+      <li>Объём в битах: I = k · ν · i · t = 2 · 8 000 · 16 · 10 = 2 560 000 бит.</li>
+      <li>Переводим в байты: 2 560 000 ÷ 8 = 320 000 байт.</li>
+      <li>Переводим в килобайты (1 Кбайт = 1024 байта): 320 000 ÷ 1024 ≈ 312,5 Кбайт.</li>
+    </ol>
+    <div class="note amber">⚠️ Не забывай про двойной перевод: сначала биты → байты (÷ 8), потом байты → Кбайты (÷ 1024). Самая частая ошибка — забыть умножить на число каналов k.</div>
+  </div>
+
+  <!-- 10. Форматы -->
+  <div class="card">
+    <span class="badge b-teal">📁 Форматы</span>
+    <h2>Форматы аудиофайлов</h2>
+    <p>Формат — это «упаковка», в которой записанные нули и единицы хранятся на диске. Форматы делятся на три группы: <b>без сжатия</b> (PCM), <b>со сжатием без потерь</b> и <b>со сжатием с потерями</b>. Наша формула I = k·ν·i·t считает именно «сырой» объём без сжатия — реальный MP3-файл той же записи может весить в 10 раз меньше.</p>
+
+    <div class="fmt f1"><h3>WAV<span class="ext">.wav</span></h3>
+      <p>Хранит звук без сжатия — ровно столько данных, сколько насчитала формула I = k·ν·i·t. То, что получается «на выходе» оцифровки.</p>
+      <p class="row"><b>Где используется:</b> студийная запись, монтаж звука, профессиональная обработка, звук в играх.</p>
+      <p class="row">✅ <b>Плюсы:</b> идеальное качество, простое устройство, открывается везде, мгновенная обработка.</p>
+      <p class="row">❌ <b>Минусы:</b> огромный размер — минута стерео-CD-качества занимает около 10 Мбайт.</p>
+    </div>
+    <div class="fmt f2"><h3>FLAC<span class="ext">.flac</span></h3>
+      <p>Сжатие <b>без потерь</b>: при воспроизведении звук восстанавливается побитно точно таким, каким был в WAV, но файл на 30–60% меньше.</p>
+      <p class="row"><b>Где используется:</b> музыкальные архивы, меломаны, стриминг Hi-Fi качества.</p>
+      <p class="row">✅ <b>Плюсы:</b> качество не теряется вовсе, файл меньше WAV.</p>
+      <p class="row">❌ <b>Минусы:</b> всё равно крупнее «с потерями», поддерживается не всеми старыми плеерами.</p>
+    </div>
+    <div class="fmt f3"><h3>MP3<span class="ext">.mp3</span></h3>
+      <p>Самый известный формат <b>со сжатием с потерями</b>. Кодек убирает звуки, которые человеческое ухо почти не различает, — файл становится в 10 и более раз меньше.</p>
+      <p class="row"><b>Где используется:</b> музыка на телефонах и плеерах, подкасты, обмен треками, онлайн-радио.</p>
+      <p class="row">✅ <b>Плюсы:</b> крошечный размер, играет на любом устройстве с 1990-х.</p>
+      <p class="row">❌ <b>Минусы:</b> часть звука удаляется безвозвратно; на низком битрейте слышны «смазанные» высокие частоты.</p>
+    </div>
+    <div class="fmt f4"><h3>AAC<span class="ext">.m4a .aac</span></h3>
+      <p>Преемник MP3: <b>сжатие с потерями</b> нового поколения. При том же размере даёт заметно лучшее качество — особенно на низких битрейтах.</p>
+      <p class="row"><b>Где используется:</b> Apple Music и iPhone, YouTube, потоковая музыка, звонки в мессенджерах.</p>
+      <p class="row">✅ <b>Плюсы:</b> лучше качество при том же размере, чем у MP3.</p>
+      <p class="row">❌ <b>Минусы:</b> потери качества, чуть хуже совместимость со старой техникой.</p>
+    </div>
+    <div class="fmt f5"><h3>OGG<span class="ext">.ogg</span></h3>
+      <p>Открытый бесплатный формат со сжатием с потерями (кодек Vorbis). Конкурент MP3: качество выше, а платить за лицензию не нужно.</p>
+      <p class="row"><b>Где используется:</b> Spotify, ВКонтакте, звук в играх (Unity, Unreal), открытые проекты.</p>
+      <p class="row">✅ <b>Плюсы:</b> бесплатный и открытый, хорошее качество при малом размере.</p>
+      <p class="row">❌ <b>Минусы:</b> некоторые устройства и плееры его не поддерживают.</p>
+    </div>
+    <div class="fmt f6"><h3>MIDI<span class="ext">.mid</span></h3>
+      <p>Особый случай: хранит <b>не звук, а ноты</b> — «какую клавишу, когда и с какой силой нажать». Звук синтезирует сам компьютер.</p>
+      <p class="row"><b>Где используется:</b> музыкальные клавиатуры и синтезаторы, рингтоны, обучающие программы, звук 8-битных игр.</p>
+      <p class="row">✅ <b>Плюсы:</b> сверхмалый размер — целая мелодия может весить десятки килобайт; легко редактировать ноты.</p>
+      <p class="row">❌ <b>Минусы:</b> звучание зависит от синтезатора; живой голос и звуки природы так записать нельзя.</p>
+    </div>
+    <div class="mem">🧠 <b>Как запомнить:</b> WAV — «как записали, так и храним» (огромно и идеально), FLAC — «сжали, но всё вернётся» (компромисс), MP3/AAC/OGG — «выбросили то, что не услышим» (мало места, потери), MIDI — «храним ноты, а не звук» (крошечно, но не для голоса).</div>
+  </div>
+
+  <footer>Справочник «Звук в цифре» · Информатика, 6–7 класс</footer>
+</div>
+
+<script>
+function $(id){return document.getElementById(id);}
+function fmt(n){return n.toLocaleString('ru-RU');}
+
+/* ---------- КАНАЛЬНЫЕ КНОПКИ ---------- */
+var calcK=2;
+document.querySelectorAll('#chChips .chip').forEach(function(ch){
+  ch.addEventListener('click',function(){
+    document.querySelectorAll('#chChips .chip').forEach(function(c){c.classList.remove('active');});
+    ch.classList.add('active');
+    calcK=parseInt(ch.dataset.k);
+    calc();
+  });
+});
+
+/* ---------- КАНВАС 1: ЧАСТОТА ---------- */
+function drawCanvas1(){
+  var c=$('canvas1'),ctx=c.getContext('2d');
+  var W=c.width,H=c.height,mid=H/2,A=H*0.38;
+  ctx.clearRect(0,0,W,H);
+  ctx.strokeStyle='#e2e8f0';ctx.lineWidth=1;
+  for(var g=0;g<5;g++){ctx.beginPath();ctx.moveTo(0,mid*(g/4*2-1)+mid-mid);ctx.moveTo(0,g*H/4);ctx.lineTo(W,g*H/4);ctx.stroke();}
+  var f=parseInt($('freqSlider1').value);
+  var cycles=3;
+  // оригинальная синусоида
+  ctx.strokeStyle='#2563eb';ctx.lineWidth=3;ctx.beginPath();
+  for(var x=0;x<=W;x++){
+    var t=x/W*cycles, y=mid-A*Math.sin(2*Math.PI*t);
+    if(x===0)ctx.moveTo(x,y);else ctx.lineTo(x,y);
+  }
+  ctx.stroke();
+  // выборки: доля от 48 кГц
+  var dens=Math.max(4,Math.round(f/48000*150));
+  var held=[]; 
+  ctx.strokeStyle='#fb923c';ctx.lineWidth=2;ctx.beginPath();
+  for(var i=0;i<dens;i++){
+    var fx=Math.round(i/(dens-1)*W);
+    var tt=fx/W*cycles;
+    var q=mid-A*Math.sin(2*Math.PI*tt);
+    if(i===0)ctx.moveTo(fx,q);else ctx.lineTo(fx,q);
+    ctx.lineTo(fx+ (W/(dens-1)), q);
+    held.push([fx,q]);
+  }
+  ctx.stroke();
+  ctx.fillStyle='#f97316';
+  held.forEach(function(p){
+    ctx.beginPath();ctx.arc(p[0],p[1],5,0,Math.PI*2);ctx.fill();
+    ctx.strokeStyle='#fff';ctx.lineWidth=1.5;ctx.stroke();
+  });
+  // подписи
+  ctx.fillStyle='#64748b';ctx.font='13px Segoe UI';
+  ctx.fillText('время →', W-70, H-8);
+  $('freqLabel1').textContent=fmt(f)+' Гц';
+  var ql;
+  if(f<8000)ql='очень грубое — голос с искажениями, «робот»';
+  else if(f<16000)ql='телефонное (голос)';
+  else if(f<32000)ql='хорошее — подкасты, FM-радио';
+  else if(f<42000)ql='студийное — почти CD';
+  else ql='CD и выше — музыка, кино';
+  $('qualLabel').textContent='Качество: '+ql;
+}
+$('freqSlider1').addEventListener('input',drawCanvas1);
+
+/* ---------- КАНВАС 2: ГЛУБИНА ---------- */
+function drawCanvas2(){
+  var c=$('canvas2'),ctx=c.getContext('2d');
+  var W=c.width,H=c.height,mid=H/2,A=H*0.38;
+  ctx.clearRect(0,0,W,H);
+  var bits=parseInt($('bitSlider2').value);
+  var L=Math.pow(2,bits);
+  var showL=Math.min(L,33);
+  // уровни
+  ctx.strokeStyle='#16a34a';
+  for(var k=0;k<showL;k++){
+    var y=mid-A+ (2*A)*(k/(showL-1));
+    ctx.globalAlpha=k===0||k===showL-1?0.9:0.35;
+    ctx.lineWidth=1;ctx.beginPath();ctx.moveTo(0,y);ctx.lineTo(W,y);ctx.stroke();
+  }
+  ctx.globalAlpha=1;
+  // оригинал
+  ctx.strokeStyle='#8b5cf6';ctx.lineWidth=2;ctx.setLineDash([6,5]);ctx.beginPath();
+  var cycles=3;
+  for(var x=0;x<=W;x++){
+    var t=x/W*cycles,y=mid-A*Math.sin(2*Math.PI*t);
+    if(x===0)ctx.moveTo(x,y);else ctx.lineTo(x,y);
+  }
+  ctx.stroke();ctx.setLineDash([]);
+  // квантованная лестница
+  ctx.strokeStyle='#16a34a';ctx.lineWidth=3;ctx.beginPath();
+  for(var x2=0;x2<=W;x2+=2){
+    var t2=x2/W*cycles;
+    var s=Math.sin(2*Math.PI*t2);
+    var q=Math.round(s*(showL-1))/(showL-1);
+    var yq=mid-A*q;
+    if(x2===0)ctx.moveTo(x2,yq);else ctx.lineTo(x2,yq);
+  }
+  ctx.stroke();
+  $('bitLabel2').textContent=bits+' '+(bits>=2&&bits<=4?'бита':'бит');
+  $('levelsLabel').textContent='Уровней громкости: '+fmt(L)+(bits>5?' (на графике показаны условно)':'');
+}
+$('bitSlider2').addEventListener('input',drawCanvas2);
+
+/* ---------- КАЛЬКУЛЯТОР ---------- */
+function calc(){
+  var f=parseInt($('cf').value), b=parseInt($('cb').value), t=parseInt($('ct').value);
+  var k=calcK;
+  $('cfLabel').textContent=fmt(f)+' Гц';
+  $('cbLabel').textContent=b+' бит';
+  $('ctLabel').textContent=t+' с';
+  $('ckLabel').textContent=k+(k===1?' (моно)':k===2?' (стерео)':'');
+  var bitsI=k*f*b*t;
+  var bytes=bitsI/8;
+  var kb=bytes/1024, mb=kb/1024;
+  var sizeStr = mb>=1? fmt(Math.round(mb*100)/100)+' Мбайт' : fmt(Math.round(kb*10)/10)+' Кбайт';
+  $('outI').textContent=sizeStr;
+  var kbps=bitsI/t/1000;
+  $('outKbps').textContent=fmt(Math.round(kbps))+' кбит/с';
+  $('outCd').textContent=(kbps/1411).toFixed(1)+' × CD';
+  $('formulaNote').innerHTML='📝 Подстановка: I = '+k+' · '+fmt(f)+' · '+b+' · '+t+' = <b>'+fmt(bitsI)+' бит</b> = '+fmt(bytes)+' байт ≈ '+sizeStr+'.';
+}
+['cf','cb','ct'].forEach(function(id){$(id).addEventListener('input',calc);});
+
+/* ---------- ПЛЕЕР МЕЛОДИИ ---------- */
+var NOTES=[
+  [392.00,.35],[523.25,.35],[659.25,.35],[783.99,.50],
+  [659.25,.35],[523.25,.35],[392.00,.70],
+  [523.25,.35],[659.25,.35],[783.99,.35],[1046.50,.50],
+  [783.99,.35],[659.25,.35],[523.25,.70]
+];
+var TOTAL=NOTES.reduce(function(s,n){return s+n[1];},0);
+var audioCtx=null,srcNode=null,pK=1;
+
+document.querySelectorAll('#pChips .chip').forEach(function(ch){
+  ch.addEventListener('click',function(){
+    document.querySelectorAll('#pChips .chip').forEach(function(c){c.classList.remove('active');});
+    ch.classList.add('active');
+    pK=parseInt(ch.dataset.k);
+    updatePStatus();
+  });
+});
+function sampleAt(t){
+  if(t<0||t>=TOTAL)return 0;
+  var acc=0;
+  for(var i=0;i<NOTES.length;i++){
+    var f=NOTES[i][0],d=NOTES[i][1];
+    if(t<acc+d){
+      var local=t-acc;
+      var env=Math.min(1,local*25)*Math.min(1,(d-local)*10);
+      return f? Math.sin(2*Math.PI*f*local)*0.85*env : 0;
+    }
+    acc+=d;
+  }
+  return 0;
+}
+function buildBuffer(rate,bits,channels){
+  if(!audioCtx)audioCtx=new (window.AudioContext||window.webkitAudioContext)();
+  var sr=audioCtx.sampleRate;
+  var len=Math.ceil((TOTAL+0.15)*sr);
+  var buf=audioCtx.createBuffer(2,len,sr);
+  var L=bits>=31?1e9:Math.pow(2,bits);
+  var step=2/L;
+  function q(x){var v=Math.round(x/step)*step;return Math.max(-1,Math.min(1,v));}
+  var left=buf.getChannelData(0),right=buf.getChannelData(1);
+  for(var i=0;i<len;i++){
+    var t=i/sr;
+    var k=Math.floor(t*rate);       // нулевой порядок удержания: держим последний сэмпл
+    var ts=k/rate;
+    var lv=q(sampleAt(ts));
+    left[i]=lv*0.5;
+    right[i]=(channels>=2? q(sampleAt(ts-0.12))*0.5 : lv*0.5);
+  }
+  return buf;
+}
+function stopPlay(){
+  if(srcNode){try{srcNode.stop();}catch(e){} srcNode=null;}
+}
+function playClip(rate,bits,channels,btnLabel){
+  stopPlay();
+  if(audioCtx&&audioCtx.state==='suspended')audioCtx.resume();
+  var buf=buildBuffer(rate,bits,channels);
+  srcNode=audioCtx.createBufferSource();
+  srcNode.buffer=buf;
+  var g=audioCtx.createGain();g.gain.value=0.9;
+  srcNode.connect(g);g.connect(audioCtx.destination);
+  srcNode.start();
+  $('pstatus').innerHTML='▶ Играет: <span class="kbd">'+btnLabel+'</span> — объём такого клипа: <b>'+clipSize(rate,bits,channels)+'</b>';
+}
+function clipSize(rate,bits,channels){
+  var bytes=rate*bits*channels*TOTAL/8;
+  var kb=bytes/1024;
+  return kb>1024? (kb/1024).toFixed(2).replace('.',',')+' Мбайт' : Math.round(kb)+' Кбайт';
+}
+function updatePStatus(){
+  var f=parseInt($('pf').value),b=parseInt($('pb').value);
+  $('pfLabel').textContent=fmt(f)+' Гц';
+  $('pbLabel').textContent=b+' бит';
+  $('pstatus').innerHTML='Твоя настройка: <span class="kbd">'+fmt(f)+' Гц · '+b+' бит · '+(pK===1?'моно':'стерео')+'</span> — объём клипа: <b>'+clipSize(f,b,pK)+'</b>. Нажми «Слушать».';
+}
+$('pf').addEventListener('input',updatePStatus);
+$('pb').addEventListener('input',updatePStatus);
+$('playBtn').addEventListener('click',function(){
+  var f=parseInt($('pf').value),b=parseInt($('pb').value);
+  playClip(f,b,pK,fmt(f)+' Гц · '+b+' бит · '+(pK===1?'моно':'стерео'));
+});
+$('origBtn').addEventListener('click',function(){playClip(48000,16,2,'48 000 Гц · 16 бит · стерео');});
+$('stopBtn').addEventListener('click',stopPlay);
+
+/* инициализация */
+drawCanvas1();drawCanvas2();calc();updatePStatus();
+</script>
+</body>
+</html>
