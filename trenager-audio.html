@@ -1,0 +1,880 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Звук в цифре · Тренажёр</title>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700;800&family=Rubik:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  [hidden] { display: none !important; }
+
+  body {
+    background: linear-gradient(140deg, #eef4ff 0%, #fdf0ff 50%, #e8fbff 100%);
+    font-family: 'Rubik', sans-serif;
+    color: #1d2b3a;
+    padding: 2rem 1.2rem 6rem;
+    display: flex;
+    justify-content: center;
+    line-height: 1.5;
+  }
+  .wrap { max-width: 920px; width: 100%; }
+
+  /* ===== Шапка ===== */
+  .topbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 0.4rem;
+    flex-wrap: wrap;
+  }
+  .topbar h1 {
+    font-family: 'Montserrat', sans-serif;
+    font-weight: 800;
+    font-size: clamp(1.6rem, 3.6vw, 2.2rem);
+    background: linear-gradient(135deg, #2b3a8c, #1e8f9e);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    line-height: 1.1;
+  }
+  .btn-home {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    background: linear-gradient(135deg, #2fbf71, #1f9e58);
+    color: #fff;
+    padding: 0.65rem 1.3rem;
+    border-radius: 16px;
+    font-size: 0.95rem;
+    font-weight: 700;
+    text-decoration: none;
+    box-shadow: 0 4px 0 #157040;
+    border: 1px solid #6effb0;
+    transition: 0.15s;
+    white-space: nowrap;
+    font-family: 'Rubik', sans-serif;
+  }
+  .btn-home:hover { transform: translateY(-1px); box-shadow: 0 5px 0 #157040; }
+  .btn-home:active { transform: translateY(3px); box-shadow: 0 1px 0 #157040; }
+  .subtitle {
+    color: #4a5f78;
+    font-size: 1rem;
+    margin-bottom: 1.4rem;
+    font-weight: 500;
+  }
+
+  /* ===== Счётчики ===== */
+  .score-bar {
+    display: flex;
+    gap: 10px;
+    justify-content: center;
+    flex-wrap: wrap;
+    margin-bottom: 1.4rem;
+  }
+  .score-chip {
+    background: linear-gradient(135deg, #4a90e2, #2a5f9e);
+    color: #fff;
+    padding: 0.55rem 1.2rem;
+    border-radius: 20px;
+    font-weight: 700;
+    font-size: 0.95rem;
+    box-shadow: 0 4px 0 #1e4578;
+  }
+  .score-chip.solved {
+    background: linear-gradient(135deg, #2fbf71, #1f9e58);
+    box-shadow: 0 4px 0 #157040;
+  }
+
+  /* ===== Шпаргалка ===== */
+  .cheat {
+    background: #ffffffdd;
+    backdrop-filter: blur(10px);
+    border-radius: 20px;
+    padding: 1.1rem 1.5rem;
+    border: 1px solid #cfe2ff;
+    box-shadow: 0 10px 24px -12px rgba(20, 60, 120, 0.2);
+    margin-bottom: 1.4rem;
+    font-size: 0.96rem;
+    color: #2c3e50;
+    line-height: 1.9;
+  }
+  .formula-pill {
+    display: inline-block;
+    background: #eef6ff;
+    color: #0b4a7a;
+    font-family: 'Montserrat', monospace;
+    font-weight: 800;
+    border-radius: 10px;
+    padding: 0.15rem 0.7rem;
+    margin: 0 3px;
+    font-size: 0.95rem;
+  }
+  .formula-pill sup { font-size: 0.75rem; }
+
+  /* ===== Карточки ===== */
+  .card {
+    background: #ffffffdd;
+    backdrop-filter: blur(10px);
+    border-radius: 26px;
+    padding: 1.6rem 1.8rem;
+    border: 1px solid #cfe2ff;
+    box-shadow: 0 14px 30px -14px rgba(20, 60, 120, 0.25);
+    position: relative;
+    overflow: hidden;
+    margin-bottom: 1.4rem;
+  }
+  .card::before {
+    content: "";
+    position: absolute;
+    top: 0; left: 0;
+    width: 100%; height: 5px;
+  }
+  .card.c1::before { background: linear-gradient(90deg, #fbc2eb, #f472b6); }
+  .card.c2::before { background: linear-gradient(90deg, #b06ab3, #8b5cf6); }
+  .card.c3::before { background: linear-gradient(90deg, #a1c4fd, #4a90e2); }
+  .card.c4::before { background: linear-gradient(90deg, #fccb90, #f2a03d); }
+  .card.c5::before { background: linear-gradient(90deg, #84fab0, #2fbf71); }
+  .card.c6::before { background: linear-gradient(90deg, #fbc2eb, #ec4899); }
+  .card.c7::before { background: linear-gradient(90deg, #a1c4fd, #6366f1); }
+
+  .sec-head {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding-bottom: 0.8rem;
+    border-bottom: 2px dashed #cdd9e5;
+    margin-bottom: 1rem;
+  }
+  .sec-badge {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 42px; height: 42px;
+    border-radius: 14px;
+    color: #fff;
+    font-family: 'Montserrat', sans-serif;
+    font-weight: 800;
+    font-size: 1.1rem;
+    box-shadow: 0 4px 0 rgba(0, 0, 0, 0.15);
+    flex-shrink: 0;
+  }
+  .b1 { background: linear-gradient(135deg, #ec4899, #be185d); }
+  .b2 { background: linear-gradient(135deg, #8b5cf6, #6d28d9); }
+  .b3 { background: linear-gradient(135deg, #0ea5e9, #0369a1); }
+  .b4 { background: linear-gradient(135deg, #f59e0b, #b45309); }
+  .b5 { background: linear-gradient(135deg, #2fbf71, #15803d); }
+  .b6 { background: linear-gradient(135deg, #ec4899, #be185d); }
+  .b7 { background: linear-gradient(135deg, #6366f1, #4338ca); }
+
+  .sec-title {
+    font-family: 'Montserrat', sans-serif;
+    font-weight: 800;
+    font-size: 1.15rem;
+    color: #173a5e;
+    line-height: 1.2;
+  }
+  .sec-title small {
+    display: block;
+    font-family: 'Rubik', sans-serif;
+    font-size: 0.83rem;
+    font-weight: 500;
+    color: #6b7f95;
+    margin-top: 2px;
+  }
+
+  .q {
+    font-size: 1rem;
+    color: #2c3e50;
+    line-height: 1.55;
+    margin-bottom: 0.4rem;
+  }
+  .q b { color: #0b4a7a; }
+  .q sup { font-size: 0.7rem; }
+
+  .row {
+    display: flex;
+    gap: 10px;
+    align-items: center;
+    flex-wrap: wrap;
+    margin-top: 0.8rem;
+  }
+  input[type="text"] {
+    width: 130px;
+    padding: 0.65rem 1rem;
+    border: 2px solid #bcd4f0;
+    border-radius: 12px;
+    font-size: 1rem;
+    font-family: 'Rubik', sans-serif;
+    outline: none;
+    background: #fff;
+    transition: 0.15s;
+  }
+  input[type="text"]:focus {
+    border-color: #4a90e2;
+    box-shadow: 0 0 0 3px #4a90e233;
+  }
+  .unit { color: #4a5f78; font-size: 0.95rem; font-weight: 500; }
+
+  /* ===== Кнопки ===== */
+  .btn-primary {
+    background: linear-gradient(135deg, #2fbf71, #1f9e58);
+    color: #fff;
+    border: none;
+    border-radius: 14px;
+    padding: 0.75rem 1.4rem;
+    font-size: 0.95rem;
+    font-weight: 700;
+    font-family: 'Rubik', sans-serif;
+    cursor: pointer;
+    box-shadow: 0 4px 0 #157040;
+    transition: 0.1s;
+  }
+  .btn-primary:hover { transform: translateY(-1px); box-shadow: 0 5px 0 #157040; }
+  .btn-primary:active { transform: translateY(2px); box-shadow: 0 2px 0 #157040; }
+
+  .btn-secondary {
+    background: linear-gradient(135deg, #8899aa, #667788);
+    color: #fff;
+    border: none;
+    border-radius: 14px;
+    padding: 0.75rem 1.4rem;
+    font-size: 0.95rem;
+    font-weight: 700;
+    font-family: 'Rubik', sans-serif;
+    cursor: pointer;
+    box-shadow: 0 4px 0 #445566;
+    transition: 0.1s;
+  }
+  .btn-secondary:hover { transform: translateY(-1px); box-shadow: 0 5px 0 #445566; }
+  .btn-secondary:active { transform: translateY(2px); box-shadow: 0 2px 0 #445566; }
+
+  /* ===== Feedback ===== */
+  .fb {
+    margin-top: 0.9rem;
+    padding: 0.9rem 1.1rem;
+    border-radius: 14px;
+    font-size: 0.97rem;
+    line-height: 1.55;
+    display: none;
+  }
+  .fb.ok {
+    display: block;
+    background: #e3f9ec;
+    border-left: 5px solid #2fbf71;
+    color: #15623b;
+    animation: fadeIn 0.25s ease-out;
+  }
+  .fb.bad {
+    display: block;
+    background: #ffefec;
+    border-left: 5px solid #e0644d;
+    color: #8a2c1c;
+    animation: fadeIn 0.25s ease-out;
+  }
+  @keyframes fadeIn {
+    from { opacity: 0; transform: translateY(-4px); }
+    to { opacity: 1; transform: none; }
+  }
+
+  .hint {
+    margin-top: 0.9rem;
+    padding: 0.9rem 1.1rem;
+    border-radius: 14px;
+    background: #fff6e5;
+    border-left: 5px solid #f2a03d;
+    color: #6b4408;
+    font-size: 0.94rem;
+    line-height: 1.7;
+    display: none;
+  }
+  .hint.show { display: block; animation: fadeIn 0.25s ease-out; }
+  .hint b { color: #92400e; }
+
+  .note {
+    font-size: 0.86rem;
+    color: #6b7f95;
+    margin-top: 0.9rem;
+    padding: 0.55rem 0.9rem;
+    background: #f5f3fb;
+    border-radius: 10px;
+    font-style: italic;
+  }
+
+  /* ===== Опции теста ===== */
+  .opt {
+    display: block;
+    width: 100%;
+    text-align: left;
+    background: #f9fcff;
+    border: 2px solid #dce8f5;
+    border-radius: 12px;
+    padding: 0.75rem 1.1rem;
+    margin-top: 8px;
+    cursor: pointer;
+    font-size: 0.97rem;
+    font-family: 'Rubik', sans-serif;
+    color: #173a5e;
+    transition: 0.15s;
+  }
+  .opt:hover:not(:disabled) { border-color: #4a90e2; background: #f0f7ff; }
+  .opt.right {
+    background: #e3f9ec;
+    border-color: #86efac;
+    color: #15623b;
+    font-weight: 600;
+  }
+  .opt.wrong {
+    background: #ffefec;
+    border-color: #fca5a5;
+    color: #8a2c1c;
+    font-weight: 600;
+  }
+  .opt:disabled { cursor: default; }
+
+  .why {
+    margin-top: 0.9rem;
+    padding: 0.9rem 1.1rem;
+    border-radius: 14px;
+    background: #eef6ff;
+    border-left: 5px solid #4a90e2;
+    color: #173a5e;
+    font-size: 0.94rem;
+    line-height: 1.7;
+    display: none;
+  }
+  .why.show { display: block; animation: fadeIn 0.25s ease-out; }
+
+  /* ===== Адаптив ===== */
+  @media (max-width: 700px) {
+    body { padding: 1.2rem 0.7rem 5rem; }
+    .card { padding: 1.3rem 1.15rem; }
+    input[type="text"] { width: 110px; }
+    .btn-home .btn-home-txt { display: none; }
+    .btn-home { padding: 0.6rem 0.9rem; }
+    .btn-home::before { content: '🏠'; font-size: 1.1rem; }
+    .btn-primary, .btn-secondary { padding: 0.65rem 1.1rem; font-size: 0.9rem; }
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <!-- ===== Шапка ===== -->
+  <div class="topbar">
+    <h1>🔊 Звук в цифре · тренажёр</h1>
+    <a href="index.html" class="btn-home" title="На главную">
+      <span class="btn-home-txt">На главную</span>
+      <span aria-hidden="true">🏠</span>
+    </a>
+  </div>
+  <p class="subtitle">Автоматические задачи по оцифровке звука · Информатика 7 класс</p>
+
+  <!-- ===== Счётчики ===== -->
+  <div class="score-bar">
+    <span class="score-chip solved" id="sc">✅ Решено верно: 0</span>
+    <span class="score-chip" id="tr">🎯 Попыток: 0</span>
+  </div>
+
+  <!-- ===== Шпаргалка ===== -->
+  <div class="cheat">
+    <b>📌 Шпаргалка:</b>
+    <span class="formula-pill">I = k · ν · i · t</span> — объём файла,
+    <span class="formula-pill">N = 2<sup>i</sup></span> — уровни громкости,
+    1 байт = 8 бит, 1 Кбайт = 1024 байта, 1 Мбайт = 1024 Кбайта.
+  </div>
+
+  <!-- ===== Блок 1 ===== -->
+  <div class="card c1">
+    <div class="sec-head">
+      <div class="sec-badge b1">1</div>
+      <div class="sec-title">
+        Объём записи
+        <small>Сколько весит запись?</small>
+      </div>
+    </div>
+    <p class="q" id="q1"></p>
+    <div class="row">
+      <input id="in1" type="text" placeholder="Ответ" autocomplete="off">
+      <span class="unit" id="u1"></span>
+      <button class="btn-primary" onclick="chk1()">Проверить</button>
+      <button class="btn-secondary" onclick="gen1()">Другая задача</button>
+    </div>
+    <div class="fb" id="fb1"></div>
+    <div class="hint" id="hint1"></div>
+    <p class="note">Не забудь умножить на число каналов k: в стерео дорожек две!</p>
+  </div>
+
+  <!-- ===== Блок 2 ===== -->
+  <div class="card c2">
+    <div class="sec-head">
+      <div class="sec-badge b2">2</div>
+      <div class="sec-title">
+        Уровни громкости
+        <small>Глубина кодирования и уровни</small>
+      </div>
+    </div>
+    <p class="q" id="q2"></p>
+    <div class="row">
+      <input id="in2" type="text" placeholder="Ответ" autocomplete="off">
+      <span class="unit" id="u2"></span>
+      <button class="btn-primary" onclick="chk2()">Проверить</button>
+      <button class="btn-secondary" onclick="gen2()">Другая задача</button>
+    </div>
+    <div class="fb" id="fb2"></div>
+    <div class="hint" id="hint2"></div>
+    <p class="note">Формула N = 2<sup>i</sup>. Если дано N — ищи степень двойки.</p>
+  </div>
+
+  <!-- ===== Блок 3 ===== -->
+  <div class="card c3">
+    <div class="sec-head">
+      <div class="sec-badge b3">3</div>
+      <div class="sec-title">
+        Обратная задача
+        <small>Найди неизвестное</small>
+      </div>
+    </div>
+    <p class="q" id="q3"></p>
+    <div class="row">
+      <input id="in3" type="text" placeholder="Ответ" autocomplete="off">
+      <span class="unit" id="u3"></span>
+      <button class="btn-primary" onclick="chk3()">Проверить</button>
+      <button class="btn-secondary" onclick="gen3()">Другая задача</button>
+    </div>
+    <div class="fb" id="fb3"></div>
+    <div class="hint" id="hint3"></div>
+    <p class="note">Выражай нужную величину из формулы I = k · ν · i · t.</p>
+  </div>
+
+  <!-- ===== Блок 4 ===== -->
+  <div class="card c4">
+    <div class="sec-head">
+      <div class="sec-badge b4">4</div>
+      <div class="sec-title">
+        Сравнение
+        <small>Во сколько раз больше?</small>
+      </div>
+    </div>
+    <p class="q" id="q4"></p>
+    <div class="row">
+      <input id="in4" type="text" placeholder="Ответ" autocomplete="off">
+      <span class="unit">раз(а)</span>
+      <button class="btn-primary" onclick="chk4()">Проверить</button>
+      <button class="btn-secondary" onclick="gen4()">Другая задача</button>
+    </div>
+    <div class="fb" id="fb4"></div>
+    <div class="hint" id="hint4"></div>
+    <p class="note">Посчитай объём обеих записей по формуле и раздели первый на второй.</p>
+  </div>
+
+  <!-- ===== Блок 5 ===== -->
+  <div class="card c5">
+    <div class="sec-head">
+      <div class="sec-badge b5">5</div>
+      <div class="sec-title">
+        Перевод единиц
+        <small>Биты ↔ байты ↔ Кбайты ↔ Мбайты</small>
+      </div>
+    </div>
+    <p class="q" id="q5"></p>
+    <div class="row">
+      <input id="in5" type="text" placeholder="Ответ" autocomplete="off">
+      <span class="unit" id="u5"></span>
+      <button class="btn-primary" onclick="chk5()">Проверить</button>
+      <button class="btn-secondary" onclick="gen5()">Другая задача</button>
+    </div>
+    <div class="fb" id="fb5"></div>
+    <div class="hint" id="hint5"></div>
+    <p class="note">8 бит = 1 байт; между соседними единицами множитель 1024.</p>
+  </div>
+
+  <!-- ===== Блок 6 ===== -->
+  <div class="card c6">
+    <div class="sec-head">
+      <div class="sec-badge b6">6</div>
+      <div class="sec-title">
+        Теория
+        <small>Выбери верный ответ</small>
+      </div>
+    </div>
+    <p class="q" id="q6"></p>
+    <div id="opts6"></div>
+    <div class="why" id="why6"></div>
+    <div class="row" style="margin-top:1rem;">
+      <button class="btn-secondary" onclick="gen6()">Другой вопрос</button>
+    </div>
+    <p class="note">Нажми на вариант — после ответа появится объяснение «почему так».</p>
+  </div>
+
+  <!-- ===== Блок 7 ===== -->
+  <div class="card c7">
+    <div class="sec-head">
+      <div class="sec-badge b7">7</div>
+      <div class="sec-title">
+        Память диктофона
+        <small>Сколько поместится?</small>
+      </div>
+    </div>
+    <p class="q" id="q7"></p>
+    <div class="row">
+      <input id="in7" type="text" placeholder="Ответ" autocomplete="off">
+      <span class="unit">секунд</span>
+      <button class="btn-primary" onclick="chk7()">Проверить</button>
+      <button class="btn-secondary" onclick="gen7()">Другая задача</button>
+    </div>
+    <div class="fb" id="fb7"></div>
+    <div class="hint" id="hint7"></div>
+    <p class="note">Сначала переведи память в байты, потом вырази время из формулы.</p>
+  </div>
+
+</div>
+
+<script>
+const $ = id => document.getElementById(id);
+let solved = 0, tries = 0;
+
+function upd() {
+  $('sc').textContent = '✅ Решено верно: ' + solved;
+  $('tr').textContent = '🎯 Попыток: ' + tries;
+}
+function rnd(a, b) { return Math.floor(Math.random() * (b - a + 1)) + a; }
+function pick(a) { return a[Math.floor(Math.random() * a.length)]; }
+function parse(s) { return parseFloat(String(s).replace(',', '.')); }
+function close(u, c) {
+  const n = parse(u);
+  if (isNaN(n)) return false;
+  return Math.abs(n - c) <= Math.max(0.15, Math.abs(c) * 0.02);
+}
+function good(b, txt) {
+  const f = $('fb' + b);
+  f.className = 'fb ok';
+  f.innerHTML = '✅ <b>Верно!</b> ' + txt;
+  solved++;
+  upd();
+}
+function bad(b, txt) {
+  const f = $('fb' + b);
+  f.className = 'fb bad';
+  f.innerHTML = '❌ Не совсем. Смотри подсказку ниже 👇' + (txt ? '<br>' + txt : '');
+  upd();
+  $('hint' + b).classList.add('show');
+}
+function reset(b) {
+  $('fb' + b).className = 'fb';
+  $('hint' + b).classList.remove('show');
+}
+
+/* ---------- Блок 1: объём записи ---------- */
+let t1 = {};
+function gen1() {
+  const k = pick([1, 2]);
+  const nu = pick([8000, 16000, 22050, 32000, 44100, 48000]);
+  const i = pick([8, 16]);
+  const tt = pick([5, 10, 15, 20, 30, 45, 60]);
+  const bits = k * nu * i * tt;
+  const bytes = bits / 8;
+  const kb = bytes / 1024;
+  const mb = kb / 1024;
+  let unit, ans;
+  if (mb >= 1) { unit = 'Мбайт'; ans = Math.round(mb * 100) / 100; }
+  else if (kb >= 1) { unit = 'Кбайт'; ans = Math.round(kb * 10) / 10; }
+  else { unit = 'байт'; ans = bytes; }
+  t1 = { ans, unit };
+  $('q1').innerHTML = (k === 1 ? 'Моноаудиозапись' : 'Стереозапись') +
+    ' длительностью <b>' + tt + '</b> с оцифрована с частотой <b>' + nu +
+    '</b> Гц и глубиной кодирования <b>' + i + '</b> бит. Каков объём полученного файла?';
+  $('u1').textContent = unit;
+  $('in1').value = '';
+  reset(1);
+  $('hint1').innerHTML = '<b>Как решать:</b><br>' +
+    '1) Объём в битах: I = k · ν · i · t = ' + k + ' · ' + nu + ' · ' + i + ' · ' + tt + ' = ' + bits + ' бит.<br>' +
+    '2) Переводим в байты: ' + bits + ' ÷ 8 = ' + bytes + ' байт.<br>' +
+    '3) Переводим в Кбайты: ' + bytes + ' ÷ 1024 = ' + kb + ' Кбайт.<br>' +
+    '4) Ответ: <b>' + ans + ' ' + unit + '</b>.';
+}
+function chk1() {
+  tries++; upd();
+  if (close($('in1').value, t1.ans)) good(1, 'Ответ: ' + t1.ans + ' ' + t1.unit + '.');
+  else bad(1);
+}
+
+/* ---------- Блок 2: уровни громкости ---------- */
+let t2 = {};
+function gen2() {
+  const mode = rnd(1, 2);
+  if (mode === 1) {
+    const i = pick([1, 2, 3, 4, 5, 6, 7, 8, 10, 12, 16]);
+    t2 = { ask: 'N', i, ans: Math.pow(2, i) };
+    $('q2').innerHTML = 'Глубина кодирования звука — <b>' + i + '</b> бит. Сколько уровней громкости различает компьютер?';
+    $('u2').textContent = 'уровней';
+  } else {
+    const i = pick([2, 3, 4, 5, 6, 7, 8, 10, 12, 16]);
+    t2 = { ask: 'i', i, ans: i };
+    $('q2').innerHTML = 'В записи различается <b>' + Math.pow(2, i) + '</b> уровней громкости. Чему равна глубина кодирования?';
+    $('u2').textContent = 'бит';
+  }
+  $('in2').value = '';
+  reset(2);
+  $('hint2').innerHTML = '<b>Как решать:</b> N = 2<sup>i</sup>. ' +
+    (t2.ask === 'N'
+      ? 'При i = ' + t2.i + ' уровней N = 2<sup>' + t2.i + '</sup> = ' + t2.ans + '.'
+      : 'Число ' + Math.pow(2, t2.i) + ' — это степень двойки: 2<sup>' + t2.i + '</sup>, значит i = ' + t2.ans + ' бит.');
+}
+function chk2() {
+  tries++; upd();
+  if (close($('in2').value, t2.ans)) good(2, 'Ответ: ' + t2.ans + '.');
+  else bad(2);
+}
+
+/* ---------- Блок 3: обратная задача ---------- */
+let t3 = {};
+function gen3() {
+  const k = pick([1, 2]);
+  const nu = pick([8000, 16000, 22050, 44100, 48000]);
+  const i = pick([8, 16]);
+  const tt = pick([10, 20, 30, 60]);
+  const bits = k * nu * i * tt;
+  const bytes = bits / 8;
+  const unk = pick(['t', 'nu', 'i', 'k']);
+  let q, ans, unit, h;
+  const b = 'объём файла — <b>' + bytes.toLocaleString('ru-RU') + '</b> байт';
+  if (unk === 't') {
+    q = 'Объём ' + (k === 1 ? 'моно' : 'стерео') + 'записи (ν = ' + nu + ' Гц, i = ' + i + ' бит) — ' + b + '. Сколько секунд длится запись?';
+    ans = tt; unit = 'секунд';
+    h = 't = I ÷ (k · ν · i) = ' + bytes + ' × 8 ÷ (' + k + ' · ' + nu + ' · ' + i + ') = ' + tt + ' с.';
+  }
+  if (unk === 'nu') {
+    q = 'Объём ' + (k === 1 ? 'моно' : 'стерео') + 'записи длительностью ' + tt + ' с и глубиной ' + i + ' бит — ' + b + '. Какова частота дискретизации?';
+    ans = nu; unit = 'Гц';
+    h = 'ν = I ÷ (k · i · t) = ' + bytes + ' × 8 ÷ (' + k + ' · ' + i + ' · ' + tt + ') = ' + nu + ' Гц.';
+  }
+  if (unk === 'i') {
+    q = 'Объём ' + (k === 1 ? 'моно' : 'стерео') + 'записи длительностью ' + tt + ' с с частотой ' + nu + ' Гц — ' + b + '. Какова глубина кодирования?';
+    ans = i; unit = 'бит';
+    h = 'i = I ÷ (k · ν · t) = ' + bytes + ' × 8 ÷ (' + k + ' · ' + nu + ' · ' + tt + ') = ' + i + ' бит.';
+  }
+  if (unk === 'k') {
+    q = 'Запись длительностью ' + tt + ' с оцифрована с частотой ' + nu + ' Гц и глубиной ' + i + ' бит. Объём файла — ' + b + '. Сколько каналов в записи?';
+    ans = k; unit = 'канал(ов)';
+    h = 'k = I ÷ (ν · i · t) = ' + bytes + ' × 8 ÷ (' + nu + ' · ' + i + ' · ' + tt + ') = ' + k + '. ' + k + ' — это ' + (k === 1 ? 'моно' : 'стерео') + '.';
+  }
+  t3 = { ans };
+  $('u3').textContent = unit;
+  $('q3').innerHTML = q;
+  $('in3').value = '';
+  reset(3);
+  $('hint3').innerHTML = '<b>Как решать:</b> сначала переведи объём в биты: ' + bytes + ' × 8 = ' + bits + ' бит. Затем из формулы I = k · ν · i · t выражай нужное: ' + h;
+}
+function chk3() {
+  tries++; upd();
+  if (close($('in3').value, t3.ans)) good(3, 'Ответ: ' + t3.ans + '.');
+  else bad(3);
+}
+
+/* ---------- Блок 4: во сколько раз ---------- */
+let t4 = {};
+function gen4() {
+  let k1, nu1, i1, x1, k2, nu2, i2, x2;
+  do {
+    k1 = pick([1, 2]); nu1 = pick([8000, 22050, 44100]); i1 = pick([8, 16]); x1 = pick([30, 60, 120]);
+    k2 = pick([1, 2]); nu2 = pick([8000, 22050, 44100]); i2 = pick([8, 16]); x2 = pick([30, 60, 120]);
+  } while (k1 * nu1 * i1 * x1 === k2 * nu2 * i2 * x2);
+  const big = Math.random() < 0.5;
+  const A = [k1, nu1, i1, x1], B = [k2, nu2, i2, x2];
+  const bitsA = k1 * nu1 * i1 * x1, bitsB = k2 * nu2 * i2 * x2;
+  const ratio = big ? bitsA / bitsB : bitsB / bitsA;
+  const ans = Math.round(ratio * 10) / 10;
+  t4 = { ans, big, A, B, bitsA, bitsB };
+  const nm = k => k === 1 ? 'моно' : 'стерео';
+  $('q4').innerHTML = 'Запись A (' + nm(A[0]) + ', ' + A[1] + ' Гц, ' + A[2] + ' бит, ' + A[3] + ' с) и запись B (' +
+    nm(B[0]) + ', ' + B[1] + ' Гц, ' + B[2] + ' бит, ' + B[3] + ' с). Во сколько раз ' +
+    (big ? 'запись A больше записи B' : 'запись B меньше записи A') +
+    '? Ответ округли до десятых.';
+  $('in4').value = '';
+  reset(4);
+  $('hint4').innerHTML = '<b>Как решать:</b><br>' +
+    '1) I<sub>A</sub> = ' + A[0] + ' · ' + A[1] + ' · ' + A[2] + ' · ' + A[3] + ' = ' + bitsA.toLocaleString('ru-RU') + ' бит.<br>' +
+    '2) I<sub>B</sub> = ' + B[0] + ' · ' + B[1] + ' · ' + B[2] + ' · ' + B[3] + ' = ' + bitsB.toLocaleString('ru-RU') + ' бит.<br>' +
+    '3) Отношение: ' + (big
+      ? bitsA.toLocaleString('ru-RU') + ' ÷ ' + bitsB.toLocaleString('ru-RU') + ' ≈ ' + ans
+      : bitsB.toLocaleString('ru-RU') + ' ÷ ' + bitsA.toLocaleString('ru-RU') + ' ≈ ' + ans) + '.<br>' +
+    '4) Ответ: <b>в ' + ans + ' раз(а)</b>.';
+}
+function chk4() {
+  tries++; upd();
+  if (close($('in4').value, t4.ans)) good(4, 'В ' + t4.ans + ' раз(а).');
+  else bad(4);
+}
+
+/* ---------- Блок 5: перевод единиц ---------- */
+let t5 = {};
+function gen5() {
+  const kind = rnd(1, 5);
+  let q, ans, unit, h;
+  if (kind === 1) {
+    const b = rnd(2, 128);
+    q = 'Сколько <b>байт</b> в ' + b + ' битах?';
+    ans = b / 8; unit = 'байт';
+    h = b + ' ÷ 8 = ' + ans + ' байт (1 байт = 8 бит).';
+  }
+  if (kind === 2) {
+    const kb = rnd(1, 64);
+    q = 'Сколько <b>Кбайт</b> в ' + (kb * 1024).toLocaleString('ru-RU') + ' байтах?';
+    ans = kb; unit = 'Кбайт';
+    h = (kb * 1024).toLocaleString('ru-RU') + ' ÷ 1024 = ' + ans + ' Кбайт.';
+  }
+  if (kind === 3) {
+    const mb = rnd(1, 32);
+    q = 'Сколько <b>Мбайт</b> в ' + (mb * 1024).toLocaleString('ru-RU') + ' Кбайтах?';
+    ans = mb; unit = 'Мбайт';
+    h = (mb * 1024).toLocaleString('ru-RU') + ' ÷ 1024 = ' + ans + ' Мбайт.';
+  }
+  if (kind === 4) {
+    const mb = rnd(1, 32);
+    q = 'Сколько <b>Кбайт</b> в ' + mb + ' Мбайтах?';
+    ans = mb * 1024; unit = 'Кбайт';
+    h = mb + ' × 1024 = ' + (mb * 1024).toLocaleString('ru-RU') + ' Кбайт.';
+  }
+  if (kind === 5) {
+    const b = rnd(2, 128);
+    q = 'Сколько <b>бит</b> в ' + b + ' байтах?';
+    ans = b * 8; unit = 'бит';
+    h = b + ' × 8 = ' + ans + ' бит (1 байт = 8 бит).';
+  }
+  t5 = { ans };
+  $('u5').textContent = unit;
+  $('q5').innerHTML = q;
+  $('in5').value = '';
+  reset(5);
+  $('hint5').innerHTML = '<b>Как решать:</b> ' + h;
+}
+function chk5() {
+  tries++; upd();
+  if (close($('in5').value, t5.ans)) good(5, 'Ответ: ' + t5.ans + '.');
+  else bad(5);
+}
+
+/* ---------- Блок 6: теория ---------- */
+const QUEST = [
+  { q: 'Что делает АЦП?',
+    o: ['Переводит аналоговый сигнал в цифровой', 'Переводит цифровой сигнал в аналоговый', 'Усиливает громкость звука', 'Сжимает аудиофайл'],
+    r: 0, w: 'АЦП — аналого-цифровой преобразователь: он измеряет сигнал много раз в секунду и записывает уровни числами.' },
+  { q: 'Что делает ЦАП?',
+    o: ['Переводит цифровой сигнал в аналоговый', 'Переводит аналоговый сигнал в цифровой', 'Удаляет шумы из записи', 'Увеличивает частоту дискретизации'],
+    r: 0, w: 'ЦАП — цифро-аналоговый преобразователь: из потока чисел он восстанавливает плавный сигнал для колонок.' },
+  { q: 'Аналоговый сигнал — это сигнал, который…',
+    o: ['принимает бесконечное множество значений и меняется непрерывно', 'принимает конечное число значений и меняется скачкообразно', 'хранится в виде нулей и единиц', 'существует только в компьютере'],
+    r: 0, w: 'Аналоговый — непрерывный (виниловая пластинка). Цифровой — конечный набор значений, «ступеньки».' },
+  { q: 'Дискретизация звука — это…',
+    o: ['измерение громкости через равные промежутки времени', 'округление звука до целых секунд', 'уменьшение громкости файла', 'перевод звука в текст'],
+    r: 0, w: 'При дискретизации волна измеряется через равные интервалы — чем чаще, тем точнее запись.' },
+  { q: 'Какова частота дискретизации у Audio CD?',
+    o: ['44 100 Гц', '8 000 Гц', '1 000 Гц', '192 000 Гц'],
+    r: 0, w: 'Стандарт CD — 44 100 Гц (или 44,1 кГц). По правилу Найквиста этого хватает для частот до 20 000 Гц.' },
+  { q: 'Глубина кодирования — это…',
+    o: ['количество бит на одно измерение громкости', 'длительность записи в секундах', 'количество каналов', 'громкость звука в децибелах'],
+    r: 0, w: 'Глубина i — сколько бит тратится на один отсчёт. От неё зависит число уровней громкости N = 2^i.' },
+  { q: 'При глубине 8 бит число уровней громкости равно…',
+    o: ['256', '16', '65 536', '8'],
+    r: 0, w: 'N = 2^8 = 256 уровней. При 16 битах было бы 2^16 = 65 536.' },
+  { q: 'Объём звукового файла вычисляется по формуле…',
+    o: ['I = k · ν · i · t', 'I = k + ν + i + t', 'I = ν · i', 'N = 2^i'],
+    r: 0, w: 'I = k · ν · i · t: каналы × частота × глубина × время. N = 2^i — это про уровни громкости.' },
+  { q: 'Сколько каналов в стереозаписи?',
+    o: ['2', '1', '4', '6'],
+    r: 0, w: 'Стерео — 2 канала (левый и правый). Моно — 1, квадро — 4, 5.1 — 6.' },
+  { q: 'Сколько каналов в формате 5.1?',
+    o: ['6', '5', '2', '8'],
+    r: 0, w: '5 основных каналов плюс 1 канал сабвуфера — всего 6.' },
+  { q: 'Почему MP3-файл намного меньше WAV той же записи?',
+    o: ['используется сжатие с потерями — убираются неразличимые ухом звуки', 'в MP3 звук тише', 'в MP3 меньше каналов', 'MP3 хранит только ноты'],
+    r: 0, w: 'MP3 — сжатие с потерями: кодек выбрасывает то, что ухо почти не слышит. WAV хранит всё без сжатия.' },
+  { q: 'Что верно про формат FLAC?',
+    o: ['сжатие без потерь: при воспроизведении звук восстанавливается точно', 'это формат нот для синтезаторов', 'он всегда в 10 раз меньше MP3', 'это формат видео'],
+    r: 0, w: 'FLAC сжимает WAV на 30–60%, но при воспроизведении звук возвращается бит в бит.' },
+  { q: 'Что хранит файл MIDI?',
+    o: ['ноты и команды для синтезатора, а не сам звук', 'запись живого оркестра', 'сжатый MP3-поток', 'изображения спектрограмм'],
+    r: 0, w: 'MIDI — это «партитура»: какая нота, какой инструмент, когда играть. Поэтому файл весит килобайты.' },
+  { q: 'По правилу Найквиста частота дискретизации должна быть…',
+    o: ['минимум вдвое выше верхней частоты звука', 'равной длительности записи', 'вдвое меньше частоты звука', 'как можно ниже'],
+    r: 0, w: 'Человек слышит до 20 000 Гц, поэтому нужно минимум 40 000 измерений в секунду — отсюда 44 100 Гц у CD.' },
+  { q: 'Какой параметр НЕ входит в формулу объёма I = k · ν · i · t?',
+    o: ['разрешение экрана', 'число каналов', 'частота дискретизации', 'время звучания'],
+    r: 0, w: 'Разрешение экрана — параметр графики. В звуковой формуле участвуют k, ν, i и t.' },
+  { q: 'Если частоту дискретизации увеличить в 2 раза (остальное то же), объём файла…',
+    o: ['увеличится в 2 раза', 'не изменится', 'уменьшится в 2 раза', 'увеличится в 4 раза'],
+    r: 0, w: 'Частота ν входит в формулу множителем: увеличили её вдвое — объём вырос вдвое.' }
+];
+
+let t6 = {};
+function gen6() {
+  const q = QUEST[rnd(0, QUEST.length - 1)];
+  const idx = [0, 1, 2, 3].sort(() => Math.random() - 0.5);
+  t6 = { r: q.r, w: q.w, done: false };
+  $('q6').innerHTML = q.q;
+  const box = $('opts6');
+  box.innerHTML = '';
+  const why = $('why6');
+  why.className = 'why';
+  why.innerHTML = '';
+
+  idx.forEach(ii => {
+    const b = document.createElement('button');
+    b.className = 'opt';
+    b.type = 'button';
+    b.textContent = q.o[ii];
+    b.onclick = () => {
+      if (t6.done) return;
+      t6.done = true;
+      if (ii === q.r) {
+        b.classList.add('right');
+        tries++; solved++; upd();
+      } else {
+        b.classList.add('wrong');
+        for (const el of box.children) {
+          if (el.textContent === q.o[q.r]) el.classList.add('right');
+        }
+      }
+      for (const el of box.children) el.disabled = true;
+      why.innerHTML = '💡 ' + q.w;
+      why.classList.add('show');
+    };
+    box.appendChild(b);
+  });
+}
+
+/* ---------- Блок 7: память диктофона ---------- */
+let t7 = {};
+function gen7() {
+  const k = pick([1, 2]);
+  const nu = pick([8000, 16000, 44100]);
+  const i = pick([8, 16]);
+  const mb = pick([1, 2, 4, 8, 16, 32, 64]);
+  const t = mb * 1024 * 1024 * 8 / (k * nu * i);
+  const ans = Math.round(t * 10) / 10;
+  t7 = { ans };
+  const nm = k === 1 ? 'моно' : 'стерео';
+  $('q7').innerHTML = 'Диктофон имеет свободную память <b>' + mb + '</b> Мбайт. Сколько секунд звука (' +
+    nm + ', ν = ' + nu + ' Гц, глубина ' + i + ' бит) на него поместится? Ответ округли до десятых.';
+  $('in7').value = '';
+  reset(7);
+  $('hint7').innerHTML = '<b>Как решать:</b><br>' +
+    '1) Память в байтах: ' + mb + ' × 1024 × 1024 = ' + (mb * 1048576).toLocaleString('ru-RU') + ' байт.<br>' +
+    '2) В битах: × 8 = ' + Math.round(mb * 1048576 * 8).toLocaleString('ru-RU') + ' бит.<br>' +
+    '3) Из I = k · ν · i · t: t = I ÷ (k · ν · i) = ' + Math.round(mb * 1048576 * 8).toLocaleString('ru-RU') +
+    ' ÷ (' + k + ' · ' + nu + ' · ' + i + ') ≈ ' + ans + ' с.<br>' +
+    '4) Ответ: <b>' + ans + ' секунд</b> (это ' + (Math.round(ans / 60 * 10) / 10) + ' мин).';
+}
+function chk7() {
+  tries++; upd();
+  if (close($('in7').value, t7.ans)) good(7, 'Ответ: ' + t7.ans + ' секунд.');
+  else bad(7);
+}
+
+/* ===== Запуск ===== */
+gen1(); gen2(); gen3(); gen4(); gen5(); gen6(); gen7();
+</script>
+</body>
+</html>
