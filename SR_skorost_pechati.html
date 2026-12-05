@@ -1,283 +1,362 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="ru">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#121633">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Экзамен печати · Монетная орбита</title>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;800&family=Rubik:wght@400;500;700&display=swap" rel="stylesheet">
 <style>
-:root{--navy:#171b37;--purple:#6750c5;--line:#dcdce6;--cream:#f5f4fa;--ink:#21243f;--mint:#adf4cf}
-*{box-sizing:border-box}
-[hidden]{display:none!important}
-body{margin:0;background:var(--cream);color:var(--ink);font:16px/1.48 system-ui,Arial,sans-serif}
-header{background:var(--navy);color:white}
-header>div,main{width:min(1100px,100%);margin:auto;padding:0 22px}
-header>div{display:flex;align-items:center;gap:12px;min-height:62px}
-header strong{letter-spacing:.12em;font-size:13px}
-.brand{color:#b4a2ff;font-size:26px}
-.user-info{margin-left:auto;background:#31304c;color:#ffe295;padding:5px 13px;border-radius:20px;font-weight:750;font-size:13px;white-space:nowrap}
-.btn-home{display:inline-flex;align-items:center;gap:6px;background:linear-gradient(135deg,#2fbf71,#1f9e58);color:#fff;padding:8px 16px;border-radius:20px;font-size:13px;font-weight:750;text-decoration:none;white-space:nowrap;box-shadow:0 3px 0 #157040;border:1px solid #6effb0;transition:.15s;margin-left:8px}
-.btn-home:hover{transform:translateY(-1px);box-shadow:0 4px 0 #157040;filter:none}
-.btn-home:active{transform:translateY(2px);box-shadow:0 1px 0 #157040}
-.btn-home:focus-visible{outline:3px solid #be80e6;outline-offset:2px}
-main{padding-bottom:35px}
-nav{display:flex;gap:4px;margin:14px 0;flex-wrap:wrap}
-nav button,nav a{border:0;background:transparent;border-radius:9px;padding:9px 13px;font-weight:650;color:inherit;text-decoration:none;cursor:pointer;font:inherit;font-weight:650}
-nav button.on,nav a.on{background:#e5dff9;color:#4d3791}
-button:hover{filter:brightness(.96)}
-button:focus-visible,select:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px solid #be80e6;outline-offset:2px}
-h1,h2,h3,p{margin:0}
-h1{font-size:clamp(28px,4vw,48px);letter-spacing:-.05em;line-height:1.1}
-h2{font-size:22px;letter-spacing:-.03em;margin-bottom:12px}
-h3{font-size:18px;letter-spacing:-.02em;margin-bottom:8px}
-.hero{position:relative;overflow:hidden;color:white;background:#1f2448;border-radius:22px;min-height:180px;display:flex;align-items:center;padding:26px 32px}
-.hero:before{content:'';position:absolute;inset:0;background:linear-gradient(90deg,#20213d 33%,transparent 72%)}
-.hero>div{position:relative}
-.hero p{max-width:520px;margin-top:8px;color:#e0ddf4}
-.eyebrow{font-size:11px;font-weight:800;letter-spacing:.16em;text-transform:uppercase;color:#7965b0}
-.hero .eyebrow{color:#c9baff;margin-bottom:8px}
-.panel{background:white;border:1px solid var(--line);padding:22px;border-radius:18px;margin-bottom:15px}
-.desc{margin:9px 0 16px;color:#5c6078}
-.muted,small{color:#676982}
-label{font-size:14px;font-weight:700;display:block;margin:12px 0 5px}
-select,input,textarea{width:100%;background:#fcfbff;border:1px solid #bdbacd;border-radius:9px;padding:9px;color:var(--ink);font:inherit}
-.primary,.secondary{border:0;border-radius:10px;font-weight:750;padding:11px 17px;font:inherit;cursor:pointer}
-.primary{background:var(--purple);color:white}
-.secondary{background:#edeaf6;color:#443a63}
-.ghost{background:transparent;border:0;font:inherit;color:#5a5872;cursor:pointer;padding:9px 13px;border-radius:9px;font-weight:650}
-.wide{width:100%;margin-top:16px}
-.grid-2{display:grid;grid-template-columns:1.7fr 1fr;gap:16px}
-.layout{display:grid;grid-template-columns:minmax(0,1.7fr) minmax(280px,1fr);gap:16px;margin-top:16px}
-/* auth */
-.auth-wrap{display:flex;justify-content:center;align-items:flex-start;padding:40px 16px}
-.auth-panel{max-width:460px;width:100%;background:white;border:1px solid var(--line);border-radius:22px;padding:32px;box-shadow:0 20px 40px -20px rgba(20,30,70,.25)}
-.auth-panel h1{font-size:32px;margin-bottom:6px}
-.auth-panel .desc{margin-bottom:20px}
-/* rules */
-.rule-row{display:flex;align-items:center;gap:10px;padding:8px 0;border-bottom:1px dashed #e5e3ee;font-size:15px}
-.rule-row:last-child{border-bottom:0}
-.rule-grade{display:inline-flex;align-items:center;justify-content:center;min-width:46px;padding:4px 10px;border-radius:8px;font-weight:800;font-family:'Montserrat',system-ui;font-size:14px;color:#fff}
-.g5{background:linear-gradient(135deg,#2fbf71,#1f9e58)}
-.g4{background:linear-gradient(135deg,#4a90e2,#3a6fd8)}
-.g3{background:linear-gradient(135deg,#f2a03d,#d97a12)}
-.g2{background:linear-gradient(135deg,#e05a4b,#b53f30)}
-.hint-line{font-size:13px;color:#675377;margin-top:8px;padding:8px 12px;background:#f5f3fb;border-left:3px solid #ab95d9;border-radius:5px}
-/* exam */
-.lines{font:600 clamp(20px,2.6vw,26px)/1.65 ui-monospace,monospace;letter-spacing:.025em;overflow-wrap:anywhere;white-space:pre-wrap;min-height:96px;padding:16px;background:#f9f8fc;border:1px solid #e2dfec;border-radius:14px;margin-top:12px}
-.cursor{background:#beedce;border-bottom:3px solid #347551}
-.track{height:8px;border-radius:6px;background:#e3dfed;overflow:hidden;margin:16px 0}
-.track i{display:block;height:100%;background:linear-gradient(90deg,#8666cc,#6750c5);transition:width .2s}
-.meters{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:13px 0}
-.meter{padding:10px;background:#f5f3fb;border-radius:10px}
-.meter b{display:block;font-size:23px;color:#21243f}
-.meter small{font-size:12px}
-.exam-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}
-.hint{color:#675377;margin:10px 0 0;font-size:14px;min-height:22px}
-.hint.err{color:#b54638;font-weight:650}
-#entry{font:600 20px ui-monospace,monospace;padding:12px 16px;margin-top:12px;border:2px solid #d8d4e8;background:#fff}
-#entry:focus{border-color:#6750c5;box-shadow:0 0 0 3px rgba(103,80,197,.15);outline:none}
-.exam-timer{font:800 28px/1 ui-monospace,monospace;color:#21243f;letter-spacing:.04em}
-/* result */
-.big-grade{display:inline-flex;align-items:center;justify-content:center;width:120px;height:120px;border-radius:50%;font:800 48px/1 system-ui;color:#fff;box-shadow:0 10px 25px -10px rgba(0,0,0,.3);margin:16px 0}
-.result-head{display:flex;align-items:center;gap:24px;flex-wrap:wrap}
-.result-stats{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;flex:1;min-width:240px}
-.result-stats .stat{padding:12px 16px;background:#f5f3fb;border-radius:10px}
-.result-stats .stat b{display:block;font-size:22px;color:#21243f}
-.result-stats .stat small{font-size:12px;color:#676982}
-.range-row{padding:6px 0;font-size:14px;display:flex;align-items:center;gap:8px}
-/* journal */
-table{width:100%;border-collapse:collapse;text-align:left;font-size:14px}
-th,td{padding:9px;border-bottom:1px solid var(--line);white-space:nowrap}
-th{color:#68637f;font-weight:700}
-.history{overflow:auto}
-footer{font-size:12px;color:#6c6c80;margin:14px 0;text-align:right}
-@media(max-width:820px){
-  .layout{grid-template-columns:1fr}
-  .grid-2{grid-template-columns:1fr}
-  .hero{padding:20px;min-height:150px}
-  .hero p{font-size:14px}
-  .panel{padding:16px}
-  .meters{grid-template-columns:repeat(2,1fr)}
-  .meter b{font-size:19px}
-  header>div,main{padding-inline:12px}
-  .user-info{display:none}
-  .big-grade{width:90px;height:90px;font-size:36px}
-  nav button,nav a{padding:8px 10px;font-size:14px}
-}
-@media(max-width:560px){
-  .btn-home{padding:8px 10px;margin-left:6px}
-  .btn-home .btn-home-txt{display:none}
-  .btn-home::before{content:'🏠';font-size:15px;line-height:1}
-}
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    background: linear-gradient(140deg, #eef4ff 0%, #f9f0ff 50%, #e8fbff 100%);
+    font-family: 'Rubik', sans-serif;
+    color: #1d2b3a;
+    padding: 2rem 1.2rem 6rem;
+    display: flex;
+    justify-content: center;
+    line-height: 1.5;
+  }
+  .wrap { max-width: 980px; width: 100%; }
+
+  /* -------- Шапка с кнопкой На главную -------- */
+  .topbar {
+    display: flex; justify-content: space-between; align-items: center;
+    gap: 10px; margin-bottom: 1.4rem; flex-wrap: wrap;
+  }
+  .topbar h1 {
+    font-family: 'Montserrat', sans-serif; font-weight: 800; font-size: 2rem;
+    background: linear-gradient(135deg, #2b3a8c, #2a8f9e);
+    -webkit-background-clip: text; background-clip: text; color: transparent;
+  }
+  .btn-home-top {
+    display: inline-flex; align-items: center; gap: 6px;
+    background: linear-gradient(135deg, #2fbf71, #1f9e58);
+    color: #fff; padding: 0.6rem 1.2rem; border-radius: 16px;
+    font-size: 0.95rem; font-weight: 700; text-decoration: none;
+    box-shadow: 0 4px 0 #157040; border: 1px solid #6effb0;
+    transition: 0.15s; white-space: nowrap;
+  }
+  .btn-home-top:hover { transform: translateY(-1px); box-shadow: 0 5px 0 #157040; }
+  .btn-home-top:active { transform: translateY(3px); box-shadow: 0 1px 0 #157040; }
+
+  /* -------- Авторизация -------- */
+  .auth-box {
+    background: #ffffffdd; backdrop-filter: blur(8px);
+    border-radius: 28px; padding: 2.5rem 2rem;
+    border: 1px solid #cfe2ff;
+    box-shadow: 0 20px 40px -16px rgba(20, 60, 120, 0.3);
+    max-width: 500px; margin: 0 auto;
+  }
+  .auth-box h2 {
+    color: #173a5e; margin-bottom: 1rem;
+    font-family: 'Montserrat', sans-serif; text-align: center;
+  }
+  .auth-box p { color: #4a5f78; margin-bottom: 1.5rem; text-align: center; }
+  .auth-row { margin-bottom: 1.2rem; text-align: left; }
+  .auth-row label { display: block; font-weight: 600; margin-bottom: 0.3rem; color: #173a5e; }
+  .auth-row input {
+    width: 100%; padding: 0.8rem 1rem; border-radius: 14px;
+    border: 2px solid #bcd4f0; font-size: 1.05rem; font-family: 'Rubik', sans-serif;
+  }
+  .auth-row input:focus { outline: none; border-color: #4a90e2; box-shadow: 0 0 0 3px #4a90e233; }
+  .auth-error {
+    color: #d9544d; font-weight: 600; margin-bottom: 1rem;
+    min-height: 1.2rem; display: none; text-align: center;
+  }
+  .auth-error.show { display: block; }
+  .btn-start {
+    width: 100%; padding: 1rem; border-radius: 16px; font-size: 1.2rem;
+    background: linear-gradient(135deg, #2fbf71, #1f9e58); color: white;
+    border: none; font-weight: 700; font-family: 'Rubik', sans-serif;
+    cursor: pointer; box-shadow: 0 6px 0 #157040; transition: 0.1s;
+    margin-bottom: 1rem;
+  }
+  .btn-start:hover { transform: translateY(-1px); box-shadow: 0 7px 0 #157040; }
+  .btn-start:active { transform: translateY(3px); box-shadow: 0 3px 0 #157040; }
+  .btn-start:disabled { background: #b8c4d0; box-shadow: 0 6px 0 #8a98a6; cursor: not-allowed; }
+  .btn-home {
+    display: block; width: 100%; text-align: center; text-decoration: none;
+    padding: 0.8rem; border-radius: 16px; font-size: 1rem;
+    background: linear-gradient(135deg, #8899aa, #667788); color: white;
+    font-weight: 600; box-shadow: 0 5px 0 #445566; transition: 0.1s;
+  }
+  .btn-home:active { transform: translateY(3px); box-shadow: 0 2px 0 #445566; }
+  .auth-hint {
+    background: #f0f6ff; padding: 10px; border-radius: 12px;
+    margin-bottom: 20px; font-size: 0.9rem; color: #3a5f8a; text-align: center;
+  }
+
+  /* -------- Карточки регламента -------- */
+  .info-card {
+    background: #ffffffdd; backdrop-filter: blur(8px); border-radius: 24px;
+    padding: 1.4rem 1.8rem; border: 1px solid #cfe2ff;
+    box-shadow: 0 10px 24px -12px rgba(20, 60, 120, 0.2);
+    margin-bottom: 1.4rem;
+  }
+  .info-card h3 {
+    color: #173a5e; font-family: 'Montserrat', sans-serif;
+    font-weight: 700; font-size: 1.15rem; margin-bottom: 0.8rem;
+  }
+  .crit-list { display: flex; flex-direction: column; gap: 8px; }
+  .crit-row {
+    display: flex; align-items: center; gap: 10px;
+    padding: 0.5rem 0; border-bottom: 1px dashed #e5e3ee;
+    font-size: 0.98rem;
+  }
+  .crit-row:last-child { border-bottom: 0; }
+  .crit-mark {
+    font-weight: 800; color: #fff; padding: 0.2rem 0.8rem;
+    border-radius: 20px; min-width: 44px; text-align: center;
+  }
+  .mark5 { background: linear-gradient(135deg,#2fbf71,#1f9e58); }
+  .mark4 { background: linear-gradient(135deg,#4a90e2,#3a6fd8); }
+  .mark3 { background: linear-gradient(135deg,#f2a03d,#d97a12); }
+  .mark2 { background: linear-gradient(135deg,#e05a4b,#b53f30); }
+
+  .cfg-row {
+    display: flex; align-items: center; justify-content: space-between;
+    gap: 14px; padding: 0.7rem 0; flex-wrap: wrap;
+  }
+  .cfg-row label { font-weight: 600; color: #173a5e; font-size: 1rem; }
+  .cfg-row select {
+    padding: 0.6rem 1rem; border-radius: 12px; border: 2px solid #bcd4f0;
+    font-family: 'Rubik', sans-serif; font-size: 1rem; background: #fff;
+    min-width: 160px;
+  }
+
+  /* -------- Экзамен -------- */
+  .timer-bar {
+    position: sticky; top: 10px; z-index: 50;
+    background: #ffffffec; backdrop-filter: blur(8px);
+    border-radius: 20px; padding: 0.8rem 1.6rem; margin-bottom: 1.4rem;
+    display: flex; justify-content: space-between; align-items: center;
+    gap: 10px; border: 1px solid #cfe2ff;
+    box-shadow: 0 8px 20px -10px rgba(20, 60, 120, 0.3); flex-wrap: wrap;
+  }
+  .timer-label { font-weight: 600; color: #173a5e; }
+  .timer-value {
+    font-family: 'Montserrat', monospace; font-weight: 800;
+    font-size: 1.5rem; color: #1d4e7a; min-width: 90px; text-align: right;
+  }
+  .timer-value.warn { color: #d9544d; animation: pulse 1s infinite; }
+  @keyframes pulse { 0%,100% { opacity: 1; } 50% { opacity: 0.55; } }
+
+  .progress-track {
+    height: 8px; border-radius: 6px; background: #e3dfed;
+    overflow: hidden; margin-bottom: 1.4rem;
+  }
+  .progress-track i {
+    display: block; height: 100%;
+    background: linear-gradient(90deg, #8666cc, #6750c5);
+    transition: width 0.2s;
+  }
+
+  .exam-lines {
+    font: 600 clamp(20px, 2.6vw, 26px)/1.65 ui-monospace, monospace;
+    letter-spacing: 0.025em; overflow-wrap: anywhere; white-space: pre-wrap;
+    min-height: 96px; padding: 18px 20px; background: #f9f8fc;
+    border: 2px solid #e2dfec; border-radius: 16px; margin-bottom: 12px;
+  }
+  .cursor { background: #beedce; border-bottom: 3px solid #347551; }
+  .exam-input {
+    width: 100%; font: 600 20px ui-monospace, monospace;
+    padding: 12px 16px; border: 2px solid #d8d4e8; background: #fff;
+    border-radius: 14px; font-family: 'Rubik', sans-serif;
+  }
+  .exam-input:focus {
+    border-color: #6750c5; box-shadow: 0 0 0 3px rgba(103,80,197,.15);
+    outline: none;
+  }
+  .exam-hint {
+    color: #675377; margin: 10px 0 0; font-size: 0.95rem; min-height: 22px;
+  }
+  .exam-hint.err { color: #b54638; font-weight: 650; }
+
+  .meters {
+    display: grid; grid-template-columns: repeat(4, 1fr);
+    gap: 8px; margin: 14px 0;
+  }
+  .meter { padding: 10px; background: #f5f3fb; border-radius: 10px; }
+  .meter b { display: block; font-size: 22px; color: #21243f; }
+  .meter small { font-size: 12px; color: #676982; }
+
+  .exam-actions { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 14px; }
+  .btn-secondary {
+    background: #edeaf6; color: #443a63; border: 0; border-radius: 14px;
+    font-weight: 700; padding: 0.8rem 1.4rem; font: inherit; font-family: 'Rubik', sans-serif;
+    font-weight: 700; cursor: pointer; box-shadow: 0 4px 0 #b8b0d0;
+    transition: 0.1s;
+  }
+  .btn-secondary:hover { transform: translateY(-1px); box-shadow: 0 5px 0 #b8b0d0; }
+  .btn-secondary:active { transform: translateY(2px); box-shadow: 0 2px 0 #b8b0d0; }
+
+  /* -------- Результат -------- */
+  .result-box {
+    background: #ffffffdd; backdrop-filter: blur(8px);
+    border-radius: 28px; padding: 2rem 2.2rem;
+    border: 2px solid #cfe2ff;
+    box-shadow: 0 20px 40px -16px rgba(20, 60, 120, 0.3);
+    animation: fadeIn 0.4s ease-out;
+  }
+  @keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: none; } }
+  .result-title {
+    font-family: 'Montserrat', sans-serif; font-weight: 800;
+    font-size: 1.6rem; margin-bottom: 0.6rem; color: #173a5e;
+  }
+  .result-mark {
+    display: inline-block; font-family: 'Montserrat', sans-serif;
+    font-weight: 800; font-size: 3rem; padding: 0.3rem 1.6rem;
+    border-radius: 28px; color: #fff; margin: 0.6rem 0;
+    box-shadow: 0 10px 0 rgba(0,0,0,0.12);
+  }
+  .result-summary { font-size: 1.1rem; margin: 0.6rem 0 1.2rem; color: #2c3e50; }
+  .result-grid {
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(140px,1fr));
+    gap: 10px; margin: 1rem 0 1.4rem;
+  }
+  .result-grid .stat {
+    padding: 0.9rem 1.1rem; background: #f5f3fb; border-radius: 12px;
+  }
+  .result-grid .stat b { display: block; font-size: 1.4rem; color: #173a5e; }
+  .result-grid .stat small { font-size: 0.85rem; color: #676982; }
+
+  .hidden { display: none !important; }
+  @media (max-width: 700px) {
+    body { padding: 1rem 0.7rem 5rem; }
+    .topbar h1 { font-size: 1.5rem; }
+    .info-card { padding: 1.1rem 1.2rem; }
+    .result-box { padding: 1.4rem 1.2rem; }
+    .meters { grid-template-columns: repeat(2,1fr); }
+    .btn-home-top .btn-home-txt { display: none; }
+    .btn-home-top { padding: 0.6rem 0.9rem; }
+    .btn-home-top::before { content: '🏠'; font-size: 1.1rem; }
+  }
 </style>
 </head>
 <body>
+<div class="wrap">
 
-<header>
-  <div>
-    <span class="brand">✦</span>
-    <strong>ОРБИТА / ЭКЗАМЕН ПЕЧАТИ</strong>
-    <span class="user-info" id="userInfo" hidden></span>
-    <a href="index.html" class="btn-home" title="Вернуться на главную" aria-label="Вернуться на главную">
-      <span class="btn-home-txt">На главную</span><span aria-hidden="true">🏠</span>
+  <!-- ================= ШАПКА ================= -->
+  <div class="topbar">
+    <h1>🎓 Экзамен на пилота</h1>
+    <a href="index.html" class="btn-home-top" title="На главную">
+      <span class="btn-home-txt">На главную</span>
+      <span aria-hidden="true">🏠</span>
     </a>
   </div>
-</header>
 
-<!-- ЭКРАН АВТОРИЗАЦИИ -->
-<section id="auth" hidden>
-  <div class="auth-wrap">
-    <div class="auth-panel">
-      <div class="eyebrow">Космическая академия</div>
-      <h1>Вход на экзамен</h1>
-      <p class="desc">Представься, пилот. Класс определит сложность текстов и критерии оценки.</p>
-      <label for="authName">Имя пилота</label>
-      <input id="authName" type="text" maxlength="30" placeholder="Например, Алекс" autocomplete="off">
-      <label for="authClass">Класс</label>
-      <select id="authClass">
-        <option value="5">5 класс — простые тексты</option>
-        <option value="6">6 класс — средняя сложность</option>
-        <option value="7">7 класс — сложные тексты</option>
-      </select>
-      <button class="primary wide" id="authSubmit">Войти в академию →</button>
+  <!-- ================= ЭКРАН АВТОРИЗАЦИИ ================= -->
+  <div id="authScreen" class="auth-box">
+    <h2>🎓 Вход на экзамен</h2>
+    <p>Введите ФИО и класс, как в журнале.<br>Экзамен доступен только зарегистрированным ученикам.</p>
+    <div class="auth-hint">
+      Пример: <b>Иванов Иван</b> и класс <b>7А</b>
+    </div>
+    <div class="auth-row">
+      <label>ФИО (как в журнале)</label>
+      <input type="text" id="inpFIO" placeholder="Иванов Иван" autocomplete="off">
+    </div>
+    <div class="auth-row">
+      <label>Класс</label>
+      <input type="text" id="inpKlass" placeholder="7А" autocomplete="off">
+    </div>
+    <div class="auth-error" id="authError"></div>
+    <button class="btn-start" id="btnStart" onclick="checkStudent()">Проверить и начать</button>
+    <a href="index.html" class="btn-home">🏠 Вернуться на главную</a>
+  </div>
+
+  <!-- ================= ГЛАВНЫЙ ЭКРАН (после авторизации) ================= -->
+  <div id="homeScreen" class="hidden">
+    <div class="info-card">
+      <h3>📋 Регламент экзамена</h3>
+      <p style="color:#4a5f78; margin-bottom: 0.6rem;">
+        Контрольный полёт: печатаешь текст, система замеряет скорость и точность
+        и выставляет оценку от «2» до «5». Каждый экзамен — новый случайный текст.
+      </p>
+      <div class="cfg-row">
+        <label>Длительность экзамена</label>
+        <select id="examLimit">
+          <option value="60">1 минута</option>
+          <option value="120">2 минуты</option>
+          <option value="180" selected>3 минуты</option>
+          <option value="300">5 минут</option>
+          <option value="600">10 минут</option>
+        </select>
+      </div>
+      <div style="color:#4a5f78; font-size: 0.92rem; margin-top: 0.4rem;">
+        Ваш уровень: <b id="levelLabel" style="color:#173a5e"></b>
+      </div>
+    </div>
+
+    <div class="info-card">
+      <h3>📊 Шкала оценок для вашего класса</h3>
+      <div class="crit-list" id="rulesBox"></div>
+    </div>
+
+    <button class="btn-start" id="btnStartExam" onclick="startExam()">Начать экзамен →</button>
+  </div>
+
+  <!-- ================= ЭКРАН ЭКЗАМЕНА ================= -->
+  <div id="examScreen" class="hidden">
+    <div class="timer-bar">
+      <span class="timer-label">⏱️ До конца экзамена:</span>
+      <span class="timer-value" id="examTimer">3:00</span>
+    </div>
+    <div class="progress-track"><i id="progress" style="width:0%"></i></div>
+
+    <div class="exam-lines" id="sample"></div>
+    <input class="exam-input" id="entry" autocomplete="off" autocapitalize="off"
+           spellcheck="false" placeholder="Начни печатать здесь…">
+    <p class="exam-hint" id="examHint"></p>
+
+    <div class="meters" id="live"></div>
+
+    <div class="exam-actions">
+      <button class="btn-secondary" id="pauseBtn" onclick="togglePause()">Пауза</button>
+      <button class="btn-secondary" id="endBtn" onclick="confirmEnd()">Завершить досрочно</button>
     </div>
   </div>
-</section>
 
-<!-- ОСНОВНОЕ ПРИЛОЖЕНИЕ -->
-<div id="app" hidden>
-<main>
-  <nav>
-    <a href="orbit.html">🎮 Тренажёр</a>
-    <button id="examTab" class="on">🎓 Экзамен</button>
-    <button id="journalTab">📖 Бортжурнал</button>
-    <button id="logoutBtn" style="margin-left:auto;color:#b54638">Выйти</button>
-  </nav>
+  <!-- ================= РЕЗУЛЬТАТ ================= -->
+  <div id="resultScreen" class="hidden">
+    <div class="result-box">
+      <div class="result-title">📋 Итоги экзамена</div>
+      <div id="resultMark" class="result-mark mark2">«—»</div>
+      <div class="result-summary" id="resultSummary"></div>
 
-  <!-- ГЛАВНЫЙ ЭКРАН -->
-  <section id="home">
-    <div class="hero">
-      <div>
-        <div class="eyebrow">Космическая академия</div>
-        <h1>Экзамен на пилота</h1>
-        <p>Контрольный полёт: печатаешь текст, система замеряет скорость и точность и выставляет оценку от «2» до «5».</p>
+      <div class="result-grid">
+        <div class="stat"><b id="rSpeed">—</b><small>Скорость, зн/мин</small></div>
+        <div class="stat"><b id="rAcc">—</b><small>Точность</small></div>
+        <div class="stat"><b id="rErr">—</b><small>Ошибок</small></div>
+        <div class="stat"><b id="rTime">—</b><small>Время</small></div>
       </div>
+
+      <div id="saveStatus" style="font-size: 0.9rem; color: #4a5f78; margin-bottom: 1rem;"></div>
+
+      <button class="btn-start" onclick="restartExam()">Пересдать →</button>
+      <a href="index.html" class="btn-home">🏠 Вернуться на главную</a>
     </div>
+  </div>
 
-    <div class="layout">
-      <div>
-        <div class="panel">
-          <h2>Регламент экзамена</h2>
-          <label for="examClass">Сложность (класс)</label>
-          <select id="examClass">
-            <option value="5">5 класс</option>
-            <option value="6">6 класс</option>
-            <option value="7">7 класс</option>
-          </select>
-          <div id="classHint" class="hint-line"></div>
-
-          <label style="margin-top:16px">Контрольный текст</label>
-          <div class="muted">Тема выдаётся случайно, изменить нельзя. Каждый экзамен — новый текст.</div>
-
-          <label for="examLimit" style="margin-top:16px">Длительность экзамена</label>
-          <select id="examLimit">
-            <option value="60">1 минута</option>
-            <option value="120">2 минуты</option>
-            <option value="180" selected>3 минуты</option>
-            <option value="300">5 минут</option>
-            <option value="600">10 минут</option>
-          </select>
-
-          <button class="primary wide" id="startExamBtn">Начать экзамен →</button>
-        </div>
-      </div>
-      <aside>
-        <div class="panel">
-          <h2>Шкала оценок</h2>
-          <div class="eyebrow" style="margin-bottom:10px">Как ставится оценка</div>
-          <div id="rulesBox"></div>
-          <div class="hint-line" style="margin-top:14px">Скорость считается в знаках в минуту по итогам всего экзамена. Оценка ставится, только если выполнены оба условия — и скорость, и точность.</div>
-        </div>
-      </aside>
-    </div>
-  </section>
-
-  <!-- ЭКРАН ЭКЗАМЕНА -->
-  <section id="exam" hidden class="panel">
-    <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px">
-      <div>
-        <div class="eyebrow" id="examMode">Экзамен идёт</div>
-        <h2 id="examTitle">Печатай, пилот</h2>
-      </div>
-      <div style="text-align:right">
-        <div class="eyebrow">Таймер</div>
-        <div class="exam-timer" id="examTimer">0:00</div>
-      </div>
-    </div>
-    <div class="track"><i id="progress"></i></div>
-    <div id="sample" class="lines"></div>
-    <input id="entry" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Начни печатать здесь…">
-    <p class="hint" id="hint" role="status"></p>
-    <div class="meters" id="live"></div>
-    <div class="exam-actions">
-      <button class="secondary" id="pauseBtn">Пауза</button>
-      <button class="ghost" id="endBtn">Завершить досрочно</button>
-    </div>
-  </section>
-
-  <!-- РЕЗУЛЬТАТЫ -->
-  <section id="result" hidden class="panel">
-    <div class="eyebrow">Итоги экзамена</div>
-    <div class="result-head">
-      <div style="text-align:center">
-        <div class="big-grade" id="resultGrade">«—»</div>
-        <div class="muted" id="resultSub"></div>
-      </div>
-      <div class="result-stats">
-        <div class="stat"><b id="resultSpeed">—</b><small>Скорость</small></div>
-        <div class="stat"><b id="resultAccuracy">—</b><small>Точность</small></div>
-        <div class="stat"><b id="resultErrors">—</b><small>Ошибок</small></div>
-        <div class="stat"><b id="resultTime">—</b><small>Время</small></div>
-      </div>
-    </div>
-
-    <h3 style="margin-top:24px">Диапазон оценок</h3>
-    <div id="resultRanges"></div>
-
-    <div class="exam-actions" style="margin-top:20px">
-      <button class="primary" id="repeatBtn">Пересдать →</button>
-      <button class="secondary" id="toLogBtn">В бортжурнал</button>
-    </div>
-    <p class="muted" style="margin-top:12px">Результат записан в бортжурнал.</p>
-  </section>
-
-  <!-- БОРТЖУРНАЛ -->
-  <section id="journal" hidden>
-    <div class="panel">
-      <div class="eyebrow">Личная статистика</div>
-      <h1>Бортжурнал</h1>
-      <div class="meters" id="overall"></div>
-    </div>
-    <div class="panel">
-      <h2>Последние экзамены</h2>
-      <div class="history" id="history"></div>
-    </div>
-  </section>
-
-  <footer id="foot">Русская раскладка · Замер по чистым знакам без исправлений</footer>
-</main>
 </div>
 
 <script>
-'use strict';
-const $ = id => document.getElementById(id);
-
-const PKEY_USER = 'orbit-exam-user-v1';
-const PKEY_LOG  = 'orbit-exam-log-v1';
+const BACKEND_URL = 'https://script.google.com/macros/s/AKfycbxR6Q33g8B7s6O5FZzqB23AcfXQIw9gmo2S2tiDd7wpyyG2tp9-OtiyU6w0MhXz6NQJww/exec';
 
 /* ============================================================
-   ТЕКСТЫ ПО КЛАССАМ
-   Каждый 200-300 символов, выбирается случайно.
+   СОСТОЯНИЕ
+============================================================ */
+let studentName = '';
+let studentClass = '';       // «7А»
+let classNum = null;         // 7
+let effectiveClass = 7;      // 5 / 6 / 7 — для критериев и текстов
+let exam = null;
+let timerInterval = null;
+let examActive = false;
+let examDone = false;
+
+/* ============================================================
+   ТЕКСТЫ ПО КЛАССАМ (по 15 шт., 200–300 символов)
 ============================================================ */
 const TEXTS = {
   5: [
@@ -335,18 +414,103 @@ const TEXTS = {
 
 /* ============================================================
    КРИТЕРИИ ОЦЕНОК ПО КЛАССАМ
-   grades: [оценка, мин.скорость, мин.точность]
 ============================================================ */
 const RULES = {
   5: { grades: [[5,100,90],[4,80,85],[3,70,75]] },
   6: { grades: [[5,115,90],[4,95,85],[3,85,75]] },
   7: { grades: [[5,115,90],[4,95,85],[3,85,75]] }
 };
-const CLASS_INFO = {
-  5: { label:'5 класс', hint:'Простые тексты: только русский текст, запятые, точки, ! и ?' },
-  6: { label:'6 класс', hint:'Средняя сложность: добавляются двоеточия, проценты, скобки, точка с запятой' },
-  7: { label:'7 класс', hint:'Сложные тексты: аббревиатуры, спецсимволы, числа, латиница' }
+const CLASS_LABEL = {
+  5: '5 класс — простые тексты',
+  6: '6 класс — средняя сложность',
+  7: '7 класс и старше — сложные тексты'
 };
+
+/* ============================================================
+   АВТОРИЗАЦИЯ (проверка существующего ученика)
+============================================================ */
+function parseClassNum(s) {
+  const m = String(s).match(/(\d+)/);
+  return m ? parseInt(m[1], 10) : null;
+}
+
+function getEffectiveClass(num) {
+  if (num === null) return 7;
+  if (num <= 5) return 5;
+  if (num === 6) return 6;
+  return 7;
+}
+
+async function checkStudent() {
+  const fio = document.getElementById('inpFIO').value.trim();
+  const klass = document.getElementById('inpKlass').value.trim().toUpperCase();
+  const err = document.getElementById('authError');
+  err.classList.remove('show');
+
+  if (fio.length < 5) {
+    err.textContent = 'Введите имя и фамилию полностью.';
+    err.classList.add('show');
+    return;
+  }
+  if (klass.length < 1) {
+    err.textContent = 'Введите ваш класс (например, 7А).';
+    err.classList.add('show');
+    return;
+  }
+
+  const btn = document.getElementById('btnStart');
+  btn.disabled = true;
+  btn.innerText = 'Проверяем...';
+
+  let data;
+  try {
+    const resp = await fetch(
+      `${BACKEND_URL}?action=checkStudent&fio=${encodeURIComponent(fio)}&klass=${encodeURIComponent(klass)}`
+    );
+    data = await resp.json();
+  } catch (e) {
+    err.textContent = 'Ошибка сети. Попробуйте позже.';
+    err.classList.add('show');
+    btn.disabled = false;
+    btn.innerText = 'Проверить и начать';
+    return;
+  }
+
+  if (!data || !data.found) {
+    err.textContent = 'Ученик не найден в списке этого класса. Обратитесь к учителю.';
+    err.classList.add('show');
+    btn.disabled = false;
+    btn.innerText = 'Проверить и начать';
+    return;
+  }
+
+  // успех
+  studentName = fio;
+  studentClass = klass;
+  classNum = parseClassNum(klass);
+  effectiveClass = getEffectiveClass(classNum);
+
+  document.getElementById('authScreen').classList.add('hidden');
+  document.getElementById('homeScreen').classList.remove('hidden');
+
+  document.getElementById('levelLabel').textContent =
+    CLASS_LABEL[effectiveClass] + ' (определён по классу «' + klass + '»)';
+  renderRules(effectiveClass);
+  window.scrollTo(0, 0);
+}
+
+function renderRules(cls) {
+  const r = RULES[cls];
+  let html = '';
+  for (const [g, s, a] of r.grades) {
+    html += `<div class="crit-row"><span class="crit-mark mark${g}">«${g}»</span>
+             <span>${s}+ зн/мин и точность ${a}%+</span></div>`;
+  }
+  const minS = r.grades[r.grades.length - 1][1];
+  html += `<div class="crit-row"><span class="crit-mark mark2">«2»</span>
+           <span>меньше ${minS} зн/мин или низкая точность</span></div>`;
+  document.getElementById('rulesBox').innerHTML = html;
+}
 
 function gradeFor(speed, accuracy, cls) {
   for (const [g, minS, minA] of RULES[cls].grades) {
@@ -356,145 +520,104 @@ function gradeFor(speed, accuracy, cls) {
 }
 
 /* ============================================================
-   СОСТОЯНИЕ
+   ЭКЗАМЕН
 ============================================================ */
-let user = null;
-try {
-  const u = JSON.parse(localStorage.getItem(PKEY_USER));
-  if (u && u.name && u.cls) user = u;
-} catch {}
-
-let exam = null;
-let view = 'home';
-
-const normalize = t => t.normalize('NFC').replace(/[«»“”]/g,'"').replace(/[—–]/g,'-').replace(/\s+/gu,' ').trim();
-const format = s => Math.floor(s/60)+':'+String(Math.floor(s%60)).padStart(2,'0');
-
-function saveUser() {
-  if (user) localStorage.setItem(PKEY_USER, JSON.stringify(user));
-  else localStorage.removeItem(PKEY_USER);
-}
-function getLog() {
-  try { return JSON.parse(localStorage.getItem(PKEY_LOG)) || []; } catch { return []; }
-}
-function saveLog(log) { localStorage.setItem(PKEY_LOG, JSON.stringify(log)); }
-function userKey() { return user ? user.name + '|' + user.cls : ''; }
-function userLog() { return getLog().filter(r => r.user === userKey()); }
-
 function pickText(cls) {
   const arr = TEXTS[cls];
   return arr[Math.floor(Math.random() * arr.length)];
 }
 
-/* ============================================================
-   НАВИГАЦИЯ
-============================================================ */
-function show(id) {
-  view = id;
-  for (const x of ['auth','app','home','exam','result','journal']) {
-    const el = $(x);
-    if (el) el.hidden = true;
-  }
-  if (!user) { $('auth').hidden = false; return; }
-  $('app').hidden = false;
-  if (id === 'home') $('home').hidden = false;
-  else if (id === 'exam') $('exam').hidden = false;
-  else if (id === 'result') $('result').hidden = false;
-  else if (id === 'journal') $('journal').hidden = false;
-  $('examTab').classList.toggle('on', id === 'home' || id === 'exam' || id === 'result');
-  $('journalTab').classList.toggle('on', id === 'journal');
+function startExam() {
+  const limit = parseInt(document.getElementById('examLimit').value, 10);
+  const text = pickText(effectiveClass);
+
+  exam = {
+    text: text,
+    limit: limit,
+    pos: 0,
+    correct: 0,
+    errors: 0,
+    miss: {},
+    startedAt: null,
+    elapsed: 0,
+    since: null,
+    paused: false,
+    done: false
+  };
+  examActive = true;
+  examDone = false;
+
+  document.getElementById('homeScreen').classList.add('hidden');
+  document.getElementById('examScreen').classList.remove('hidden');
+  document.getElementById('entry').value = '';
+  document.getElementById('entry').disabled = false;
+  document.getElementById('examHint').textContent = 'Таймер начнётся с первого символа. ␣ — пробел.';
+  document.getElementById('examHint').className = 'exam-hint';
+  document.getElementById('pauseBtn').textContent = 'Пауза';
+
+  renderSample();
+  updateLive();
+  startTimer();
+  document.getElementById('entry').focus();
   window.scrollTo(0, 0);
 }
 
-function renderUser() {
-  const info = $('userInfo');
-  if (user) {
-    info.hidden = false;
-    info.textContent = user.name + ' · ' + CLASS_INFO[user.cls].label;
-  } else {
-    info.hidden = true;
-  }
+function ms() {
+  return exam.elapsed + (exam.since === null ? 0 : performance.now() - exam.since);
 }
-
-function renderRules() {
-  const cls = $('examClass').value;
-  const r = RULES[cls];
-  let html = '';
-  for (const [g, s, a] of r.grades) {
-    html += `<div class="rule-row"><span class="rule-grade g${g}">«${g}»</span><span>${s}+ зн/мин и точность ${a}%+</span></div>`;
-  }
-  const minS = r.grades[r.grades.length-1][1];
-  html += `<div class="rule-row"><span class="rule-grade g2">«2»</span><span>меньше ${minS} зн/мин или низкая точность</span></div>`;
-  $('rulesBox').innerHTML = html;
-  $('classHint').textContent = CLASS_INFO[cls].hint;
+function seconds() {
+  return Math.min(ms(), exam.limit * 1000) / 1000;
 }
-
-/* ============================================================
-   ЭКЗАМЕН
-============================================================ */
-function startExam(cls, limit) {
-  exam = {
-    text: pickText(cls),
-    cls, limit,
-    pos: 0, correct: 0, errors: 0,
-    startedAt: null, elapsed: 0, since: null,
-    paused: false, done: false,
-    miss: {}
-  };
-  show('exam');
-  $('examTitle').textContent = 'Экзамен: ' + CLASS_INFO[cls].label;
-  $('examMode').textContent = 'Экзамен идёт · ' + format(limit);
-  $('entry').value = '';
-  $('entry').disabled = false;
-  $('hint').textContent = 'Таймер начнётся с первого символа. ␣ — пробел.';
-  $('hint').className = 'hint';
-  $('pauseBtn').textContent = 'Пауза';
-  renderSample();
-  updateLive();
-  $('entry').focus();
-}
-
-function ms() { return exam.elapsed + (exam.since === null ? 0 : performance.now() - exam.since); }
-function seconds() { return Math.min(ms(), exam.limit * 1000) / 1000; }
 
 function numbers() {
   const time = seconds();
   const total = exam.correct + exam.errors;
   return {
     time,
-    speed: time >= .01 ? Math.round(60 * exam.correct / time) : 0,
+    speed: time >= 0.01 ? Math.round(60 * exam.correct / time) : 0,
     accuracy: total ? Math.floor(100 * exam.correct / total) : 0
   };
 }
 
-function meters(id, values) {
-  const box = $(id);
-  if (box.children.length !== values.length) {
-    box.replaceChildren();
-    values.forEach(() => {
-      const d = document.createElement('div');
-      d.className = 'meter';
-      d.append(document.createElement('b'), document.createElement('small'));
-      box.append(d);
-    });
-  }
-  values.forEach(([v, l], i) => {
-    box.children[i].firstChild.textContent = v;
-    box.children[i].lastChild.textContent = l;
-  });
+function format(t) {
+  const m = Math.floor(t / 60);
+  const s = Math.floor(t % 60);
+  return m + ':' + String(s).padStart(2, '0');
+}
+
+function startTimer() {
+  if (timerInterval) clearInterval(timerInterval);
+  timerInterval = setInterval(() => {
+    if (!exam || exam.done || exam.paused) return;
+    if (exam.since === null) return;
+    if (ms() >= exam.limit * 1000) finishExam(true);
+    else updateLive();
+  }, 200);
 }
 
 function updateLive() {
   const { time, speed, accuracy } = numbers();
   const left = Math.max(0, Math.ceil(exam.limit - time));
-  meters('live', [
-    [format(left), 'Осталось'],
-    [speed, 'Зн/мин'],
-    [accuracy + '%', 'Точность'],
-    [exam.errors, 'Ошибок']
-  ]);
-  $('examTimer').textContent = format(left);
-  $('progress').style.width = (100 * exam.pos / exam.text.length) + '%';
+  const timerEl = document.getElementById('examTimer');
+  timerEl.textContent = format(left);
+  if (left <= 30) timerEl.classList.add('warn');
+  else timerEl.classList.remove('warn');
+
+  const meters = document.getElementById('live');
+  if (meters.children.length !== 4) {
+    meters.innerHTML = `
+      <div class="meter"><b></b><small>Осталось</small></div>
+      <div class="meter"><b></b><small>Зн/мин</small></div>
+      <div class="meter"><b></b><small>Точность</small></div>
+      <div class="meter"><b></b><small>Ошибок</small></div>`;
+  }
+  meters.children[0].children[0].textContent = format(left);
+  meters.children[1].children[0].textContent = speed;
+  meters.children[2].children[0].textContent = accuracy + '%';
+  meters.children[3].children[0].textContent = exam.errors;
+
+  document.getElementById('progress').style.width =
+    (100 * exam.pos / exam.text.length) + '%';
 }
 
 function renderSample() {
@@ -503,19 +626,25 @@ function renderSample() {
   const before = exam.text.slice(a, exam.pos);
   const ch = exam.text[exam.pos] || '';
   const after = exam.text.slice(exam.pos + 1, b);
-  const cursor = document.createElement('span');
-  cursor.textContent = ch === ' ' ? '␣' : ch;
-  cursor.className = 'cursor';
-  $('sample').replaceChildren(
-    document.createTextNode(a > 0 ? '…' + before : before),
-    cursor,
+  const sampleEl = document.getElementById('sample');
+
+  const cursorSpan = document.createElement('span');
+  cursorSpan.className = 'cursor';
+  cursorSpan.textContent = ch === ' ' ? '␣' : ch;
+
+  sampleEl.replaceChildren(
+    document.createTextNode((a > 0 ? '…' : '') + before),
+    cursorSpan,
     document.createTextNode(after)
   );
 }
 
 function togglePause() {
   if (!exam || exam.done) return;
-  if (!exam.paused && ms() >= exam.limit * 1000) { finish(true); return; }
+  if (!exam.paused && exam.since !== null && ms() >= exam.limit * 1000) {
+    finishExam(true);
+    return;
+  }
   if (exam.paused) {
     exam.paused = false;
     if (exam.correct + exam.errors) exam.since = performance.now();
@@ -524,233 +653,162 @@ function togglePause() {
     exam.since = null;
     exam.paused = true;
   }
-  $('entry').disabled = exam.paused;
-  $('pauseBtn').textContent = exam.paused ? 'Продолжить' : 'Пауза';
-  if (!exam.paused) $('entry').focus();
+  document.getElementById('entry').disabled = exam.paused;
+  document.getElementById('pauseBtn').textContent = exam.paused ? 'Продолжить' : 'Пауза';
+  if (!exam.paused) document.getElementById('entry').focus();
+}
+
+function confirmEnd() {
+  if (confirm('Завершить экзамен досрочно? Результат будет записан как досрочный.')) {
+    finishExam(false);
+  }
 }
 
 function type(ch) {
-  if (view !== 'exam' || !exam || exam.paused || exam.done) return;
-  if (ms() >= exam.limit * 1000) { finish(true); return; }
+  if (!examActive || examDone || !exam || exam.paused) return;
+  if (exam.since !== null && ms() >= exam.limit * 1000) {
+    finishExam(true);
+    return;
+  }
   if (exam.since === null) exam.since = performance.now();
+
   const target = exam.text[exam.pos];
+  const hint = document.getElementById('examHint');
+
   if (ch !== target) {
     exam.errors++;
     exam.miss[target] = (exam.miss[target] || 0) + 1;
-    $('hint').textContent = 'Ожидается: ' + (target === ' ' ? 'пробел' : target);
-    $('hint').className = 'hint err';
+    hint.textContent = 'Ожидается: ' + (target === ' ' ? 'пробел' : target);
+    hint.className = 'exam-hint err';
   } else {
     exam.pos++;
     exam.correct++;
-    $('hint').textContent = '';
-    $('hint').className = 'hint';
-    if (exam.pos >= exam.text.length) { finish(true); return; }
+    hint.textContent = '';
+    hint.className = 'exam-hint';
+    if (exam.pos >= exam.text.length) {
+      finishExam(true);
+      return;
+    }
   }
   renderSample();
   updateLive();
 }
 
-function finish(complete) {
+/* ============================================================
+   ЗАВЕРШЕНИЕ + СОХРАНЕНИЕ
+============================================================ */
+async function finishExam(complete) {
   if (!exam || exam.done) return;
   exam.elapsed = ms();
   exam.since = null;
   exam.done = true;
+  examDone = true;
+  examActive = false;
+  clearInterval(timerInterval);
+
+  document.getElementById('entry').disabled = true;
+
   const { time, speed, accuracy } = numbers();
-  const grade = complete ? gradeFor(speed, accuracy, exam.cls) : null;
+  const grade = complete ? gradeFor(speed, accuracy, effectiveClass) : 2;
 
-  const log = getLog();
-  log.unshift({
-    user: userKey(),
-    date: Date.now(),
-    cls: exam.cls,
-    grade: complete ? grade : '—',
-    speed, accuracy,
-    errors: exam.errors,
-    correct: exam.correct,
-    time: Math.round(time),
-    complete
-  });
-  saveLog(log.slice(0, 200));
+  // Показ результата
+  document.getElementById('examScreen').classList.add('hidden');
+  document.getElementById('resultScreen').classList.remove('hidden');
 
-  showResult({ grade, speed, accuracy, time, complete });
+  const markEl = document.getElementById('resultMark');
+  markEl.textContent = '«' + grade + '»';
+  markEl.className = 'result-mark mark' + grade;
+
+  document.getElementById('resultSummary').innerHTML =
+    (complete ? 'Экзамен завершён.' : '<span style="color:#d9544d;font-weight:600;">Экзамен прерван досрочно.</span>');
+
+  document.getElementById('rSpeed').textContent = speed;
+  document.getElementById('rAcc').textContent = accuracy + '%';
+  document.getElementById('rErr').textContent = exam.errors;
+  document.getElementById('rTime').textContent = Math.round(time) + ' сек';
+
+  // Сохранение
+  const statusEl = document.getElementById('saveStatus');
+  statusEl.textContent = '⏳ Сохраняем результат…';
+  statusEl.style.color = '#4a5f78';
+
+  const date = new Date().toLocaleString('ru-RU');
+
+  try {
+    const resp = await fetch(BACKEND_URL, {
+      method: 'POST',
+      headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+      body: JSON.stringify({
+        action: 'addResult',
+        fio: studentName,
+        klass: studentClass,
+        topic: 'Экзамен печати: ' + effectiveClass + ' класс',
+        grade: grade,
+        datetime: date,
+        correct: exam.correct,
+        // доп. поля для печати
+        speed: speed,
+        accuracy: accuracy,
+        errors: exam.errors,
+        time: Math.round(time),
+        total_symbols: exam.text.length
+      })
+    });
+    const data = await resp.json();
+    if (data && data.ok) {
+      statusEl.textContent = '✅ Результат сохранён в бортжурнал.';
+      statusEl.style.color = '#15623b';
+    } else {
+      statusEl.textContent = '⚠️ Результат не сохранён на сервере. Сообщите учителю.';
+      statusEl.style.color = '#b54638';
+    }
+  } catch (e) {
+    statusEl.textContent = '⚠️ Ошибка сети — результат не сохранён. Сообщите учителю.';
+    statusEl.style.color = '#b54638';
+  }
+
+  window.scrollTo(0, 0);
 }
 
-function showResult({ grade, speed, accuracy, time, complete }) {
-  show('result');
-  const gr = $('resultGrade');
-  gr.textContent = complete ? '«' + grade + '»' : '—';
-  gr.className = 'big-grade ' + (complete ? 'g' + grade : 'g2');
-  $('resultSub').textContent = complete ? 'Экзамен завершён' : 'Экзамен прерван досрочно';
-  $('resultSpeed').textContent = speed + ' зн/мин';
-  $('resultAccuracy').textContent = accuracy + '%';
-  $('resultErrors').textContent = exam.errors + ' из ' + exam.text.length + ' знаков';
-  $('resultTime').textContent = Math.round(time) + ' сек';
-
-  const r = RULES[exam.cls];
-  let html = '';
-  for (const [g, s, a] of r.grades) {
-    html += `<div class="range-row"><span class="rule-grade g${g}">«${g}»</span> ${s}+ зн/мин, точность ${a}%+</div>`;
-  }
-  const minS = r.grades[r.grades.length-1][1];
-  html += `<div class="range-row"><span class="rule-grade g2">«2»</span> меньше ${minS} зн/мин</div>`;
-  $('resultRanges').innerHTML = html;
+function restartExam() {
+  exam = null;
+  examActive = false;
+  examDone = false;
+  clearInterval(timerInterval);
+  document.getElementById('resultScreen').classList.add('hidden');
+  document.getElementById('homeScreen').classList.remove('hidden');
+  window.scrollTo(0, 0);
 }
 
 /* ============================================================
-   БОРТЖУРНАЛ
+   ВВОД (только одиночные символы)
 ============================================================ */
-function renderJournal() {
-  show('journal');
-  const rows = userLog();
-  const completed = rows.filter(r => r.complete && r.grade !== '—');
-  const grades = completed.map(r => parseInt(r.grade, 10));
-  const avg = grades.length ? Math.round(grades.reduce((a,b) => a+b, 0) / grades.length * 10) / 10 : '—';
-  const best = grades.length ? Math.max(...grades) : '—';
-  meters('overall', [
-    [rows.length, 'Экзаменов'],
-    [avg, 'Средний балл'],
-    [best, 'Лучший балл'],
-    [completed.length, 'Завершено']
-  ]);
-
-  const hist = $('history');
-  hist.replaceChildren();
-  if (!rows.length) {
-    hist.textContent = 'Здесь появятся результаты ваших экзаменов.';
-    return;
+document.addEventListener('DOMContentLoaded', () => {
+  const entry = document.getElementById('entry');
+  for (const evt of ['paste', 'drop']) {
+    entry.addEventListener(evt, x => x.preventDefault());
   }
-  const table = document.createElement('table');
-  const thead = table.createTHead().insertRow();
-  for (const h of ['Дата','Класс','Оценка','Скорость','Точность','Время','Статус']) {
-    const th = document.createElement('th');
-    th.textContent = h;
-    thead.append(th);
-  }
-  const tbody = table.createTBody();
-  for (const r of rows.slice(0, 50)) {
-    const row = tbody.insertRow();
-    const cells = [
-      new Date(r.date).toLocaleString('ru-RU', { day:'2-digit', month:'2-digit', hour:'2-digit', minute:'2-digit' }),
-      r.cls + ' кл.',
-      r.grade,
-      r.speed + ' зн/мин',
-      r.accuracy + '%',
-      r.time + ' с',
-      r.complete ? '✓ завершён' : 'досрочно'
-    ];
-    for (const c of cells) {
-      const td = document.createElement('td');
-      td.textContent = c;
-      row.append(td);
-    }
-  }
-  hist.append(table);
-}
-
-/* ============================================================
-   ОБРАБОТЧИКИ
-============================================================ */
-function setupAuth() {
-  $('authSubmit').onclick = () => {
-    const name = $('authName').value.trim();
-    const cls = $('authClass').value;
-    if (!name) { alert('Введите имя пилота'); return; }
-    user = { name, cls };
-    saveUser();
-    renderUser();
-    $('examClass').value = cls;
-    renderRules();
-    $('auth').hidden = true;
-    $('app').hidden = false;
-    show('home');
-  };
-  $('authName').addEventListener('keydown', e => {
-    if (e.key === 'Enter') $('authSubmit').click();
-  });
-}
-
-function setupHome() {
-  $('examClass').onchange = () => {
-    user.cls = $('examClass').value;
-    saveUser();
-    renderUser();
-    renderRules();
-  };
-  $('startExamBtn').onclick = () => {
-    const cls = $('examClass').value;
-    const limit = parseInt($('examLimit').value, 10);
-    startExam(cls, limit);
-  };
-}
-
-function setupActions() {
-  $('pauseBtn').onclick = togglePause;
-  $('endBtn').onclick = () => {
-    if (confirm('Завершить экзамен досрочно? Результат будет записан с пометкой «досрочно».')) {
-      finish(false);
-    }
-  };
-  $('repeatBtn').onclick = () => startExam(exam.cls, exam.limit);
-  $('toLogBtn').onclick = renderJournal;
-  $('examTab').onclick = () => show('home');
-  $('journalTab').onclick = renderJournal;
-  $('logoutBtn').onclick = () => {
-    if (confirm('Выйти из аккаунта?')) {
-      user = null;
-      saveUser();
-      exam = null;
-      $('app').hidden = true;
-      $('auth').hidden = false;
-      $('authName').value = '';
-      $('authName').focus();
-    }
-  };
-}
-
-function setupEntry() {
-  const e = $('entry');
-  for (const evt of ['paste','drop']) e.addEventListener(evt, x => x.preventDefault());
-  e.addEventListener('input', ev => {
-    if (ev.isComposing) return;
-    const v = e.value;
-    e.value = '';
-    if ([...v].length === 1 && !['insertFromPaste','insertFromDrop'].includes(ev.inputType)) {
+  entry.addEventListener('input', e => {
+    if (e.isComposing) return;
+    const v = entry.value;
+    entry.value = '';
+    if ([...v].length === 1 && !['insertFromPaste', 'insertFromDrop'].includes(e.inputType)) {
       type(v);
     }
   });
-}
+  // Enter на авторизации
+  document.getElementById('inpKlass').addEventListener('keydown', e => {
+    if (e.key === 'Enter') checkStudent();
+  });
+});
 
-function tick() {
-  if (view === 'exam' && exam && !exam.paused && !exam.done && exam.since !== null) {
-    if (ms() >= exam.limit * 1000) finish(true);
-    else updateLive();
+// Предупреждение о незавершённом экзамене
+window.addEventListener('beforeunload', e => {
+  if (examActive && !examDone) {
+    e.preventDefault();
+    e.returnValue = '';
   }
-}
-
-/* ============================================================
-   INIT
-============================================================ */
-function init() {
-  setupAuth();
-  setupHome();
-  setupActions();
-  setupEntry();
-  renderUser();
-
-  if (user) {
-    $('examClass').value = user.cls;
-    renderRules();
-    $('auth').hidden = true;
-    $('app').hidden = false;
-    show('home');
-  } else {
-    $('auth').hidden = false;
-    $('app').hidden = true;
-    $('authName').focus();
-  }
-  setInterval(tick, 200);
-}
-init();
+});
 </script>
 </body>
 </html>
