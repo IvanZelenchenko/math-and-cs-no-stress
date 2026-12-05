@@ -85,7 +85,7 @@ nav.top-nav a.active{background:linear-gradient(135deg,#4a90e2,#3a6fd8);color:#f
     <a href="04-izmenenie.html">4</a>
     <a href="05-zadachi.html">5</a>
     <a href="06-vklady.html">6</a>
-    <a href="samostoyatelnye.html">С/р</a>
+    <a href="SR-procent-6-2.html">С/р</a>
   </nav>
 
   <div class="card">
@@ -249,14 +249,14 @@ async function loadNextButton() {
     if (data.ok) {
       const t = data.topics.find(x => x.file === cur);
       if (t && t.next) {
-        const label = t.next.includes('samostoyatelnye') ? 'К самостоятельной работе →' : 'Следующий урок →';
+        const label = t.next.includes('SR-procent-6-2.html') ? 'К самостоятельной работе →' : 'Следующий урок →';
         container.innerHTML = `<a href="${t.next}" class="btn-next">${label}</a>`;
         return;
       }
     }
     const fb = fallbackMap[cur];
     if (fb) {
-      const label = fb.includes('samostoyatelnye') ? 'К самостоятельной работе →' : 'Следующий урок →';
+      const label = fb.includes('SR-procent-6-2.html') ? 'К самостоятельной работе →' : 'Следующий урок →';
       container.innerHTML = `<a href="${fb}" class="btn-next">${label}</a>`;
     } else {
       container.innerHTML = `<a href="index.html" class="btn-next home">На главную 🏠</a>`;
@@ -264,7 +264,7 @@ async function loadNextButton() {
   } catch (e) {
     const fb = fallbackMap[cur];
     if (fb) {
-      const label = fb.includes('samostoyatelnye') ? 'К самостоятельной работе →' : 'Следующий урок →';
+      const label = fb.includes('SR-procent-6-2.html') ? 'К самостоятельной работе →' : 'Следующий урок →';
       container.innerHTML = `<a href="${fb}" class="btn-next">${label}</a>`;
     } else {
       container.innerHTML = `<a href="index.html" class="btn-next home">На главную 🏠</a>`;
