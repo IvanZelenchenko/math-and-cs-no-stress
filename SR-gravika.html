@@ -1,0 +1,918 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Самостоятельная работа: Пиксель и контур</title>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700;800&family=Rubik:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    background: linear-gradient(140deg, #eef4ff 0%, #f9f0ff 50%, #e8fbff 100%);
+    font-family: 'Rubik', sans-serif;
+    color: #1d2b3a;
+    padding: 2rem 1.2rem 6rem;
+    display: flex;
+    justify-content: center;
+    line-height: 1.5;
+  }
+  .wrap { max-width: 920px; width: 100%; }
+  h1 {
+    font-family: 'Montserrat', sans-serif;
+    font-weight: 800;
+    font-size: 2rem;
+    background: linear-gradient(135deg, #2b3a8c, #2a8f9e);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    margin-bottom: 0.3rem;
+  }
+  .subtitle { color: #4a5f78; font-size: 1.02rem; margin-bottom: 1.4rem; }
+  .hidden { display: none !important; }
+
+  /* ---------------- АВТОРИЗАЦИЯ ---------------- */
+  .auth-box {
+    background: #ffffffdd;
+    backdrop-filter: blur(8px);
+    border-radius: 28px;
+    padding: 2.5rem 2rem;
+    border: 1px solid #cfe2ff;
+    box-shadow: 0 20px 40px -16px rgba(20, 60, 120, 0.3);
+    max-width: 500px;
+    margin: 0 auto;
+  }
+  .auth-box h2 {
+    color: #173a5e;
+    margin-bottom: 1rem;
+    font-family: 'Montserrat', sans-serif;
+    text-align: center;
+  }
+  .auth-box p {
+    color: #4a5f78;
+    margin-bottom: 1.5rem;
+    text-align: center;
+  }
+  .auth-row { margin-bottom: 1.2rem; text-align: left; }
+  .auth-row label {
+    display: block;
+    font-weight: 600;
+    margin-bottom: 0.3rem;
+    color: #173a5e;
+  }
+  .auth-row input {
+    width: 100%;
+    padding: 0.8rem 1rem;
+    border-radius: 14px;
+    border: 2px solid #bcd4f0;
+    font-size: 1.05rem;
+    font-family: 'Rubik', sans-serif;
+    background: #fff;
+  }
+  .auth-row input:focus {
+    outline: none;
+    border-color: #4a90e2;
+    box-shadow: 0 0 0 3px #4a90e233;
+  }
+  .auth-hint {
+    background: #f0f6ff;
+    padding: 10px;
+    border-radius: 12px;
+    margin-bottom: 20px;
+    font-size: 0.9rem;
+    color: #3a5f8a;
+    text-align: center;
+  }
+  .auth-error {
+    color: #d9544d;
+    font-weight: 600;
+    margin-bottom: 1rem;
+    min-height: 1.2rem;
+    display: none;
+    text-align: center;
+  }
+  .auth-error.show { display: block; }
+  .btn-start {
+    width: 100%;
+    padding: 1rem;
+    border-radius: 16px;
+    font-size: 1.15rem;
+    background: linear-gradient(135deg, #2fbf71, #1f9e58);
+    color: #fff;
+    border: none;
+    font-weight: 700;
+    font-family: 'Rubik', sans-serif;
+    cursor: pointer;
+    box-shadow: 0 6px 0 #157040;
+    transition: 0.1s;
+    margin-bottom: 1rem;
+  }
+  .btn-start:hover { transform: translateY(-1px); box-shadow: 0 7px 0 #157040; }
+  .btn-start:active { transform: translateY(3px); box-shadow: 0 3px 0 #157040; }
+  .btn-start:disabled { background: #b8c4d0; box-shadow: 0 6px 0 #8a98a6; cursor: not-allowed; }
+  .btn-home {
+    display: block;
+    width: 100%;
+    text-align: center;
+    text-decoration: none;
+    padding: 0.8rem;
+    border-radius: 16px;
+    font-size: 1rem;
+    background: linear-gradient(135deg, #8899aa, #667788);
+    color: #fff;
+    font-weight: 600;
+    box-shadow: 0 5px 0 #445566;
+    transition: 0.1s;
+  }
+  .btn-home:active { transform: translateY(3px); box-shadow: 0 2px 0 #445566; }
+
+  /* ---------------- КРИТЕРИИ ---------------- */
+  .criteria {
+    background: #ffffffdd;
+    backdrop-filter: blur(8px);
+    border-radius: 20px;
+    padding: 1.1rem 1.5rem;
+    margin-bottom: 1.4rem;
+    border: 1px solid #cfe2ff;
+    box-shadow: 0 10px 24px -12px rgba(20, 60, 120, 0.2);
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px 26px;
+    align-items: center;
+  }
+  .criteria .crit-title {
+    font-weight: 700;
+    color: #173a5e;
+    font-size: 1rem;
+    width: 100%;
+    margin-bottom: 0.2rem;
+  }
+  .crit-item {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-weight: 500;
+    font-size: 0.95rem;
+  }
+  .crit-mark {
+    font-weight: 800;
+    font-size: 1.05rem;
+    color: #fff;
+    padding: 0.15rem 0.7rem;
+    border-radius: 30px;
+  }
+  .mark5 { background: #2fbf71; }
+  .mark4 { background: #4a90e2; }
+  .mark3 { background: #f2a03d; }
+  .mark2 { background: #d9544d; }
+
+  /* ---------------- ТАЙМЕР ---------------- */
+  .timer-bar {
+    position: sticky;
+    top: 10px;
+    z-index: 50;
+    background: #ffffffec;
+    backdrop-filter: blur(8px);
+    border-radius: 20px;
+    padding: 0.8rem 1.6rem;
+    margin-bottom: 1.4rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    border: 1px solid #cfe2ff;
+    box-shadow: 0 8px 20px -10px rgba(20, 60, 120, 0.3);
+    flex-wrap: wrap;
+  }
+  .timer-label { font-weight: 600; color: #173a5e; }
+  .timer-value {
+    font-family: 'Montserrat', monospace;
+    font-weight: 800;
+    font-size: 1.5rem;
+    color: #1d4e7a;
+    min-width: 90px;
+    text-align: right;
+  }
+  .timer-value.warn { color: #d9544d; animation: pulse 1s infinite; }
+  @keyframes pulse { 0%,100% { opacity: 1; } 50% { opacity: 0.55; } }
+
+  /* ---------------- ЗАДАНИЯ ---------------- */
+  .q-card {
+    background: #ffffffdd;
+    backdrop-filter: blur(8px);
+    border-radius: 22px;
+    padding: 1.4rem 1.6rem;
+    margin-bottom: 1.2rem;
+    border: 1px solid #cfe2ff;
+    box-shadow: 0 12px 26px -14px rgba(20, 60, 120, 0.25);
+  }
+  .q-head {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    margin-bottom: 0.9rem;
+  }
+  .q-num {
+    font-family: 'Montserrat', sans-serif;
+    font-weight: 800;
+    font-size: 1rem;
+    color: #fff;
+    background: linear-gradient(135deg, #4a90e2, #3a6fd8);
+    min-width: 38px;
+    height: 38px;
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 4px 0 #2a4f9e;
+    flex-shrink: 0;
+  }
+  .q-text {
+    font-weight: 500;
+    font-size: 1rem;
+    color: #173a5e;
+    padding-top: 6px;
+    line-height: 1.55;
+  }
+  .q-text b { color: #0b4a7a; }
+  .q-text code {
+    background: #eef6ff;
+    padding: 0.1rem 0.5rem;
+    border-radius: 8px;
+    font-family: 'Montserrat', monospace;
+    font-weight: 700;
+    color: #0b4a7a;
+  }
+  .input-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    align-items: center;
+    margin-top: 0.6rem;
+  }
+  .unit { color: #4a5f78; font-size: 0.95rem; font-weight: 500; }
+  input[type="number"] {
+    width: 120px;
+    padding: 0.6rem 1rem;
+    font-size: 1.02rem;
+    border-radius: 12px;
+    border: 2px solid #bcd4f0;
+    text-align: center;
+    font-family: 'Rubik', sans-serif;
+    background: #fff;
+    transition: 0.15s;
+  }
+  input[type="number"]:focus {
+    outline: none;
+    border-color: #4a90e2;
+    box-shadow: 0 0 0 3px #4a90e233;
+  }
+  .swatch {
+    display: inline-block;
+    width: 34px;
+    height: 22px;
+    border-radius: 6px;
+    border: 1px solid rgba(0,0,0,0.25);
+    vertical-align: -6px;
+    margin: 0 4px;
+  }
+
+  /* ---------------- КНОПКА ПРОВЕРКИ ---------------- */
+  .btn-check {
+    font-family: 'Rubik', sans-serif;
+    font-weight: 700;
+    font-size: 1.15rem;
+    padding: 0.9rem 2rem;
+    border: none;
+    border-radius: 18px;
+    background: linear-gradient(135deg, #2fbf71, #1f9e58);
+    color: #fff;
+    cursor: pointer;
+    box-shadow: 0 6px 0 #157040;
+    transition: 0.1s;
+    display: block;
+    width: 100%;
+    margin-top: 1.4rem;
+  }
+  .btn-check:hover { transform: translateY(-1px); box-shadow: 0 7px 0 #157040; }
+  .btn-check:active { transform: translateY(3px); box-shadow: 0 3px 0 #157040; }
+  .btn-check:disabled { background: #b8c4d0; box-shadow: 0 6px 0 #8a98a6; cursor: not-allowed; }
+
+  /* ---------------- РЕЗУЛЬТАТ ---------------- */
+  .result-box {
+    margin-top: 1.6rem;
+    background: #ffffffdd;
+    backdrop-filter: blur(8px);
+    border-radius: 28px;
+    padding: 2rem 2rem;
+    border: 2px solid #cfe2ff;
+    box-shadow: 0 20px 40px -16px rgba(20, 60, 120, 0.3);
+    display: none;
+  }
+  .result-box.show { display: block; animation: fadeIn 0.4s ease-out; }
+  @keyframes fadeIn {
+    from { opacity: 0; transform: translateY(10px); }
+    to { opacity: 1; transform: none; }
+  }
+  .result-title {
+    font-family: 'Montserrat', sans-serif;
+    font-weight: 800;
+    font-size: 1.5rem;
+    margin-bottom: 0.6rem;
+    color: #173a5e;
+  }
+  .result-mark {
+    display: inline-block;
+    font-family: 'Montserrat', sans-serif;
+    font-weight: 800;
+    font-size: 3rem;
+    padding: 0.3rem 1.6rem;
+    border-radius: 28px;
+    color: #fff;
+    margin: 0.6rem 0;
+    box-shadow: 0 10px 0 rgba(0,0,0,0.12);
+  }
+  .result-summary {
+    font-size: 1.05rem;
+    margin: 0.6rem 0 1.2rem;
+    color: #2c3e50;
+  }
+  .wrong-list {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+  .wrong-item {
+    background: #fff5f3;
+    border-left: 8px solid #e0644d;
+    border-radius: 16px;
+    padding: 0.9rem 1.2rem;
+    font-size: 1rem;
+  }
+  .wrong-item .wq {
+    font-weight: 700;
+    color: #8a2c1c;
+    margin-bottom: 4px;
+  }
+  .wrong-item .wdetail { color: #4a3a37; margin-bottom: 4px; }
+  .wrong-item .wdetail b { color: #8a2c1c; }
+  .wrong-item .wcorrect { color: #15623b; font-weight: 600; margin-bottom: 6px; }
+  .wrong-item .wsolution {
+    color: #2c3e50;
+    font-size: 0.94rem;
+    background: #fff9e5;
+    padding: 0.6rem 0.9rem;
+    border-radius: 10px;
+    margin-top: 6px;
+    line-height: 1.7;
+  }
+  .wrong-item .wsolution code {
+    background: #fff;
+    padding: 0.1rem 0.5rem;
+    border-radius: 6px;
+    font-family: 'Montserrat', monospace;
+    font-weight: 700;
+    color: #0b4a7a;
+  }
+  .all-ok {
+    background: #e3f9ec;
+    border-left: 8px solid #2fbf71;
+    border-radius: 16px;
+    padding: 1rem 1.3rem;
+    color: #15623b;
+    font-weight: 600;
+    font-size: 1.02rem;
+  }
+  .save-status {
+    margin-top: 1rem;
+    font-size: 0.92rem;
+    color: #4a5f78;
+    padding: 0.6rem 1rem;
+    border-radius: 12px;
+    background: #f5f3fb;
+  }
+  .save-status.ok { background: #e3f9ec; color: #15623b; }
+  .save-status.err { background: #ffefec; color: #8a2c1c; }
+  .result-actions {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+    margin-top: 1.2rem;
+  }
+  .result-actions .btn-home {
+    display: inline-block;
+    width: auto;
+    padding: 0.9rem 1.6rem;
+  }
+
+  @media (max-width: 600px) {
+    body { padding: 1rem 0.7rem 5rem; }
+    h1 { font-size: 1.5rem; }
+    .q-card { padding: 1.1rem 1.1rem; }
+    .criteria { padding: 1rem 1.1rem; }
+    .result-box { padding: 1.3rem 1.1rem; }
+    input[type="number"] { width: 100px; }
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <!-- ================= ЭКРАН 1: АВТОРИЗАЦИЯ ================= -->
+  <div id="authScreen" class="auth-box">
+    <h2>📝 Самостоятельная работа</h2>
+    <p>Введите данные, чтобы начать.<br>Повторное прохождение невозможно.</p>
+    <div class="auth-hint">
+      Пример: <b>Иванов Иван</b> и класс <b>7А</b>
+    </div>
+    <div class="auth-row">
+      <label>ФИО (как в журнале)</label>
+      <input type="text" id="inpFIO" placeholder="Иванов Иван" autocomplete="off">
+    </div>
+    <div class="auth-row">
+      <label>Класс</label>
+      <input type="text" id="inpKlass" placeholder="7А" autocomplete="off">
+    </div>
+    <div class="auth-error" id="authError"></div>
+    <button class="btn-start" id="btnStart" onclick="checkStudent()">Проверить и начать</button>
+    <a href="index.html" class="btn-home">🏠 Вернуться на главную</a>
+  </div>
+
+  <!-- ================= ЭКРАН 2: ТЕСТ ================= -->
+  <div id="quizScreen" class="hidden">
+    <h1>📝 Пиксель и контур</h1>
+    <p class="subtitle">Самостоятельная работа · 5 заданий · 20 минут</p>
+
+    <div class="criteria">
+      <div class="crit-title">📊 Критерии оценивания (из 5 заданий):</div>
+      <div class="crit-item"><span class="crit-mark mark5">5</span> 5 верных</div>
+      <div class="crit-item"><span class="crit-mark mark4">4</span> 4 верных</div>
+      <div class="crit-item"><span class="crit-mark mark3">3</span> 3 верных</div>
+      <div class="crit-item"><span class="crit-mark mark2">2</span> 0–2 верных</div>
+    </div>
+
+    <div class="timer-bar">
+      <span class="timer-label">⏱️ Осталось времени:</span>
+      <span class="timer-value" id="timer">20:00</span>
+    </div>
+
+    <div id="quiz"></div>
+
+    <button class="btn-check" id="checkBtn" onclick="finishQuiz()">Проверить результаты</button>
+
+    <div class="result-box" id="resultBox">
+      <div class="result-title">📋 Результат</div>
+      <div id="resultMark" class="result-mark"></div>
+      <div class="result-summary" id="resultSummary"></div>
+      <div id="wrongContainer"></div>
+      <div class="save-status" id="saveStatus">⏳ Сохраняем результат…</div>
+      <div class="result-actions">
+        <a href="index.html" class="btn-home">🏠 Вернуться на главную</a>
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<script>
+const BACKEND_URL = 'https://script.google.com/macros/s/AKfycbxR6Q33g8B7s6O5FZzqB23AcfXQIw9gmo2S2tiDd7wpyyG2tp9-OtiyU6w0MhXz6NQJww/exec';
+
+let studentName = '';
+let studentClass = '';
+let classNum = null;
+let quizStarted = false;
+let quizFinished = false;
+let timeLeft = 20 * 60;
+let timerInterval = null;
+let currentQuestions = [];
+
+/* ============================================================
+   АВТОРИЗАЦИЯ
+============================================================ */
+async function checkStudent() {
+  const fio = document.getElementById('inpFIO').value.trim();
+  const klass = document.getElementById('inpKlass').value.trim().toUpperCase();
+  const err = document.getElementById('authError');
+  err.classList.remove('show');
+
+  if (fio.length < 5) {
+    err.textContent = 'Введите имя и фамилию полностью.';
+    err.classList.add('show');
+    return;
+  }
+  if (klass.length < 1) {
+    err.textContent = 'Введите ваш класс (например, 7А).';
+    err.classList.add('show');
+    return;
+  }
+
+  const btn = document.getElementById('btnStart');
+  btn.disabled = true;
+  btn.innerText = 'Проверяем...';
+
+  let data;
+  try {
+    const resp = await fetch(
+      `${BACKEND_URL}?action=checkStudent&fio=${encodeURIComponent(fio)}&klass=${encodeURIComponent(klass)}`
+    );
+    data = await resp.json();
+  } catch (e) {
+    err.textContent = 'Ошибка сети. Попробуйте позже.';
+    err.classList.add('show');
+    btn.disabled = false;
+    btn.innerText = 'Проверить и начать';
+    return;
+  }
+
+  if (!data || !data.found) {
+    err.textContent = 'Ученик не найден в списке этого класса. Обратитесь к учителю.';
+    err.classList.add('show');
+    btn.disabled = false;
+    btn.innerText = 'Проверить и начать';
+    return;
+  }
+
+  studentName = fio;
+  studentClass = klass;
+  const m = klass.match(/(\d+)/);
+  classNum = m ? parseInt(m[1], 10) : 7;
+
+  quizStarted = true;
+  document.getElementById('authScreen').classList.add('hidden');
+  document.getElementById('quizScreen').classList.remove('hidden');
+  startQuiz();
+}
+
+/* ============================================================
+   ГЕНЕРАЦИЯ 5 ЗАДАНИЙ
+============================================================ */
+const pick = arr => arr[Math.floor(Math.random() * arr.length)];
+
+function getConfig() {
+  // 5–6 класс: лёгкие числа; 7+ — сложнее
+  if (classNum <= 6) {
+    return {
+      i: [1, 2, 4, 8],
+      k: [8, 16, 24, 32, 48, 64, 96, 128],
+      N: [2, 4, 8, 16, 32, 64, 256]
+    };
+  }
+  return {
+    i: [4, 8, 16, 24],
+    k: [64, 96, 128, 256, 512, 640, 800, 1024],
+    N: [4, 8, 16, 32, 64, 128, 256, 512, 1024]
+  };
+}
+
+const RGB_POOL = [
+  { name: 'чистый красный',   rgb: [255, 0, 0] },
+  { name: 'чистый зелёный',   rgb: [0, 255, 0] },
+  { name: 'чистый синий',     rgb: [0, 0, 255] },
+  { name: 'белый',            rgb: [255, 255, 255] },
+  { name: 'чёрный',           rgb: [0, 0, 0] },
+  { name: 'жёлтый',           rgb: [255, 255, 0] },
+  { name: 'голубой (циан)',   rgb: [0, 255, 255] },
+  { name: 'розовый (маджента)', rgb: [255, 0, 255] },
+  { name: 'средне-серый',     rgb: [128, 128, 128] },
+  { name: 'оранжевый',        rgb: [255, 128, 0] }
+];
+
+function generateQuestions() {
+  const cfg = getConfig();
+  const questions = [];
+
+  // --- №1: V = k · i (найти объём в байтах) ---
+  {
+    const i = pick(cfg.i);
+    const k = pick(cfg.k);
+    const Vbytes = k * i / 8;
+    questions.push({
+      type: 'input',
+      title: 'Объём изображения',
+      text: `Изображение содержит <b>${k}</b> пикселей, глубина цвета <b>${i} бит</b> на пиксель. Найдите информационный объём в <b>байтах</b>.`,
+      unit: 'байт',
+      answer: Vbytes,
+      solution: `V = k · i = <code>${k} · ${i} = ${k*i} бит</code><br>В байтах: <code>${k*i} ÷ 8 = ${Vbytes}</code>`
+    });
+  }
+
+  // --- №2: V = k · i (найти количество пикселей) ---
+  {
+    const i = pick(cfg.i);
+    const k = pick(cfg.k);
+    const Vbytes = k * i / 8;
+    questions.push({
+      type: 'input',
+      title: 'Количество пикселей',
+      text: `Изображение с глубиной цвета <b>${i} бит</b> занимает <b>${Vbytes} байт</b>. Сколько в нём <b>пикселей</b>?`,
+      unit: 'пикселей',
+      answer: k,
+      solution: `Переводим объём в биты: <code>V = ${Vbytes} · 8 = ${Vbytes*8} бит</code><br>k = V ÷ i = <code>${Vbytes*8} ÷ ${i} = ${k}</code>`
+    });
+  }
+
+  // --- №3: N = 2^i (найти количество цветов) ---
+  {
+    const i = pick([2, 3, 4, 5, 6, 8, 10]);
+    const N = Math.pow(2, i);
+    questions.push({
+      type: 'input',
+      title: 'Количество цветов',
+      text: `Глубина цвета изображения — <b>${i} бит</b> на пиксель. Сколько максимум <b>различных цветов</b> можно закодировать в такой палитре?`,
+      unit: 'цветов',
+      answer: N,
+      solution: `N = 2<sup>i</sup> = <code>2^${i} = ${N}</code> цветов`
+    });
+  }
+
+  // --- №4: RGB заказ ---
+  {
+    const c = pick(RGB_POOL);
+    questions.push({
+      type: 'rgb',
+      title: 'Заказ на цвет (RGB)',
+      text: `Подберите RGB-код для цвета «<b>${c.name}</b>» <span class="swatch" style="background:rgb(${c.rgb.join(',')})"></span>. Введите значения каналов R, G, B (каждое от 0 до 255).`,
+      answer: c.rgb,
+      colorName: c.name,
+      solution: `R = <code>${c.rgb[0]}</code>, G = <code>${c.rgb[1]}</code>, B = <code>${c.rgb[2]}</code>`
+    });
+  }
+
+  // --- №5: комбинированная — V и палитра → пиксели ---
+  {
+    const i = pick([2, 4, 8]);
+    const N = Math.pow(2, i);
+    const k = pick(cfg.k.filter(x => (x * i) % 8 === 0)) || 64;
+    const Vbytes = k * i / 8;
+    questions.push({
+      type: 'input',
+      title: 'Комбинированная задача',
+      text: `Изображение занимает <b>${Vbytes} байт</b>, а его палитра содержит <b>${N}</b> цветов. Сколько <b>пикселей</b> в изображении?`,
+      unit: 'пикселей',
+      answer: k,
+      solution: `Из палитры: <code>2^${i} = ${N} → i = ${i} бит</code><br>Переводим объём в биты: <code>V = ${Vbytes} · 8 = ${Vbytes*8} бит</code><br>k = V ÷ i = <code>${Vbytes*8} ÷ ${i} = ${k}</code>`
+    });
+  }
+
+  return questions;
+}
+
+/* ============================================================
+   СТАРТ ТЕСТА
+============================================================ */
+function startQuiz() {
+  currentQuestions = generateQuestions();
+  renderQuiz();
+  startTimer();
+}
+
+function renderQuiz() {
+  const quiz = document.getElementById('quiz');
+  quiz.innerHTML = '';
+
+  currentQuestions.forEach((q, idx) => {
+    const card = document.createElement('div');
+    card.className = 'q-card';
+    card.id = 'qcard-' + idx;
+
+    const head = document.createElement('div');
+    head.className = 'q-head';
+    const num = document.createElement('div');
+    num.className = 'q-num';
+    num.textContent = idx + 1;
+    const text = document.createElement('div');
+    text.className = 'q-text';
+    text.innerHTML = q.text;
+    head.appendChild(num);
+    head.appendChild(text);
+    card.appendChild(head);
+
+    const row = document.createElement('div');
+    row.className = 'input-row';
+
+    if (q.type === 'input') {
+      const unitBefore = document.createElement('span');
+      unitBefore.className = 'unit';
+      unitBefore.textContent = 'Ответ:';
+      const inp = document.createElement('input');
+      inp.type = 'number';
+      inp.id = 'inp-' + idx;
+      inp.placeholder = '?';
+      inp.autocomplete = 'off';
+      const unitAfter = document.createElement('span');
+      unitAfter.className = 'unit';
+      unitAfter.textContent = q.unit;
+      row.appendChild(unitBefore);
+      row.appendChild(inp);
+      row.appendChild(unitAfter);
+    } else if (q.type === 'rgb') {
+      ['R', 'G', 'B'].forEach((ch, j) => {
+        const lab = document.createElement('span');
+        lab.className = 'unit';
+        lab.textContent = ch + ':';
+        const inp = document.createElement('input');
+        inp.type = 'number';
+        inp.id = 'inp-' + idx + '-' + j;
+        inp.placeholder = '0–255';
+        inp.min = 0;
+        inp.max = 255;
+        inp.autocomplete = 'off';
+        row.appendChild(lab);
+        row.appendChild(inp);
+      });
+    }
+
+    card.appendChild(row);
+    quiz.appendChild(card);
+  });
+}
+
+/* ============================================================
+   ТАЙМЕР
+============================================================ */
+function startTimer() {
+  timeLeft = 20 * 60;
+  updateTimerDisplay();
+  if (timerInterval) clearInterval(timerInterval);
+  timerInterval = setInterval(() => {
+    if (quizFinished) return;
+    timeLeft--;
+    updateTimerDisplay();
+    if (timeLeft <= 0) {
+      clearInterval(timerInterval);
+      finishQuiz(true);
+    }
+  }, 1000);
+}
+
+function updateTimerDisplay() {
+  const m = Math.floor(timeLeft / 60);
+  const s = timeLeft % 60;
+  const el = document.getElementById('timer');
+  el.textContent = String(m).padStart(2, '0') + ':' + String(s).padStart(2, '0');
+  if (timeLeft <= 60) el.classList.add('warn');
+  else el.classList.remove('warn');
+}
+
+/* ============================================================
+   ПРОВЕРКА ОТВЕТОВ
+============================================================ */
+function checkAnswer(q, idx) {
+  if (q.type === 'input') {
+    const v = parseFloat(document.getElementById('inp-' + idx).value.replace(',', '.'));
+    if (isNaN(v)) return false;
+    return Math.abs(v - q.answer) < 0.01;
+  }
+  if (q.type === 'rgb') {
+    return [0, 1, 2].every(j => {
+      const v = parseFloat(document.getElementById('inp-' + idx + '-' + j).value);
+      return v === q.answer[j];
+    });
+  }
+  return false;
+}
+
+function userDisplay(q, idx) {
+  if (q.type === 'input') {
+    const v = document.getElementById('inp-' + idx).value.trim();
+    return v === '' ? '— (нет ответа)' : v + ' ' + q.unit;
+  }
+  if (q.type === 'rgb') {
+    const vals = [0, 1, 2].map(j => document.getElementById('inp-' + idx + '-' + j).value.trim() || '—');
+    if (vals.every(v => v === '—')) return '— (нет ответа)';
+    return 'R=' + vals[0] + ', G=' + vals[1] + ', B=' + vals[2];
+  }
+  return '—';
+}
+
+function correctDisplay(q) {
+  if (q.type === 'input') return q.answer + ' ' + q.unit;
+  if (q.type === 'rgb') return 'R=' + q.answer[0] + ', G=' + q.answer[1] + ', B=' + q.answer[2];
+  return '';
+}
+
+/* ============================================================
+   ФИНАЛ
+============================================================ */
+async function finishQuiz(auto = false) {
+  if (quizFinished) return;
+  quizFinished = true;
+  clearInterval(timerInterval);
+
+  document.getElementById('checkBtn').disabled = true;
+  document.querySelectorAll('#quiz input').forEach(i => i.disabled = true);
+
+  let correctCount = 0;
+  const wrongDetails = [];
+
+  currentQuestions.forEach((q, idx) => {
+    const ok = checkAnswer(q, idx);
+    if (ok) {
+      correctCount++;
+    } else {
+      wrongDetails.push({
+        num: idx + 1,
+        title: q.title,
+        text: q.text,
+        userDisplay: userDisplay(q, idx),
+        correctDisplay: correctDisplay(q),
+        solution: q.solution
+      });
+    }
+  });
+
+  let markText = '2';
+  let markClass = 'mark2';
+  if (correctCount === 5) { markText = '5'; markClass = 'mark5'; }
+  else if (correctCount === 4) { markText = '4'; markClass = 'mark4'; }
+  else if (correctCount === 3) { markText = '3'; markClass = 'mark3'; }
+
+  const date = new Date().toLocaleString('ru-RU');
+
+  // Показ результата
+  const resultBox = document.getElementById('resultBox');
+  resultBox.classList.add('show');
+  const markEl = document.getElementById('resultMark');
+  markEl.textContent = markText;
+  markEl.className = 'result-mark ' + markClass;
+  document.getElementById('resultSummary').innerHTML =
+    `Правильно выполнено: <b>${correctCount} из 5</b> заданий.` +
+    (auto ? '<br><span style="color:#d9544d;font-weight:600;">⏰ Время вышло — работа завершена автоматически.</span>' : '');
+
+  const wc = document.getElementById('wrongContainer');
+  wc.innerHTML = '';
+  if (wrongDetails.length === 0) {
+    const okDiv = document.createElement('div');
+    okDiv.className = 'all-ok';
+    okDiv.textContent = '🎉 Отлично! Все 5 заданий выполнены без ошибок.';
+    wc.appendChild(okDiv);
+  } else {
+    const title = document.createElement('div');
+    title.style.cssText = 'font-weight:700;color:#173a5e;margin-bottom:0.8rem;font-size:1.05rem;';
+    title.textContent = `❌ Разбор ошибок (${wrongDetails.length}):`;
+    wc.appendChild(title);
+
+    const ul = document.createElement('ul');
+    ul.className = 'wrong-list';
+    wrongDetails.forEach(w => {
+      const li = document.createElement('li');
+      li.className = 'wrong-item';
+      li.innerHTML = `
+        <div class="wq">№${w.num}. ${w.title}</div>
+        <div class="wdetail">Ваш ответ: <b>${w.userDisplay}</b></div>
+        <div class="wcorrect">Правильный ответ: ${w.correctDisplay}</div>
+        <div class="wsolution"><b>💡 Решение:</b> ${w.solution}</div>
+      `;
+      ul.appendChild(li);
+    });
+    wc.appendChild(ul);
+  }
+
+  // Отправка в Google-таблицу
+  const statusEl = document.getElementById('saveStatus');
+  try {
+    const resp = await fetch(BACKEND_URL, {
+      method: 'POST',
+      headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+      body: JSON.stringify({
+        action: 'addResult',
+        fio: studentName,
+        klass: studentClass,
+        topic: 'Самостоятельная работа: Пиксель и контур',
+        grade: markText,
+        datetime: date,
+        correct: correctCount,
+        total: 5
+      })
+    });
+    const data = await resp.json();
+    if (data && data.ok) {
+      statusEl.className = 'save-status ok';
+      statusEl.textContent = '✅ Результат сохранён в бортжурнал.';
+    } else {
+      statusEl.className = 'save-status err';
+      statusEl.textContent = '⚠️ Результат не сохранён на сервере. Сообщите учителю.';
+    }
+  } catch (e) {
+    statusEl.className = 'save-status err';
+    statusEl.textContent = '⚠️ Ошибка сети — результат не сохранён. Сообщите учителю.';
+  }
+
+  resultBox.scrollIntoView({ behavior: 'smooth', block: 'start' });
+}
+
+/* Enter на авторизации */
+document.getElementById('inpKlass').addEventListener('keydown', e => {
+  if (e.key === 'Enter') checkStudent();
+});
+
+/* Предупреждение о незавершённой работе */
+window.addEventListener('beforeunload', e => {
+  if (quizStarted && !quizFinished) {
+    e.preventDefault();
+    e.returnValue = '';
+  }
+});
+</script>
+</body>
+</html>
