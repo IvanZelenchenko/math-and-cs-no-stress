@@ -1,0 +1,756 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#121633">
+<title>Экзамен печати · Монетная орбита</title>
+<style>
+:root{--navy:#171b37;--purple:#6750c5;--line:#dcdce6;--cream:#f5f4fa;--ink:#21243f;--mint:#adf4cf}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{margin:0;background:var(--cream);color:var(--ink);font:16px/1.48 system-ui,Arial,sans-serif}
+header{background:var(--navy);color:white}
+header>div,main{width:min(1100px,100%);margin:auto;padding:0 22px}
+header>div{display:flex;align-items:center;gap:12px;min-height:62px}
+header strong{letter-spacing:.12em;font-size:13px}
+.brand{color:#b4a2ff;font-size:26px}
+.user-info{margin-left:auto;background:#31304c;color:#ffe295;padding:5px 13px;border-radius:20px;font-weight:750;font-size:13px;white-space:nowrap}
+.btn-home{display:inline-flex;align-items:center;gap:6px;background:linear-gradient(135deg,#2fbf71,#1f9e58);color:#fff;padding:8px 16px;border-radius:20px;font-size:13px;font-weight:750;text-decoration:none;white-space:nowrap;box-shadow:0 3px 0 #157040;border:1px solid #6effb0;transition:.15s;margin-left:8px}
+.btn-home:hover{transform:translateY(-1px);box-shadow:0 4px 0 #157040;filter:none}
+.btn-home:active{transform:translateY(2px);box-shadow:0 1px 0 #157040}
+.btn-home:focus-visible{outline:3px solid #be80e6;outline-offset:2px}
+main{padding-bottom:35px}
+nav{display:flex;gap:4px;margin:14px 0;flex-wrap:wrap}
+nav button,nav a{border:0;background:transparent;border-radius:9px;padding:9px 13px;font-weight:650;color:inherit;text-decoration:none;cursor:pointer;font:inherit;font-weight:650}
+nav button.on,nav a.on{background:#e5dff9;color:#4d3791}
+button:hover{filter:brightness(.96)}
+button:focus-visible,select:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px solid #be80e6;outline-offset:2px}
+h1,h2,h3,p{margin:0}
+h1{font-size:clamp(28px,4vw,48px);letter-spacing:-.05em;line-height:1.1}
+h2{font-size:22px;letter-spacing:-.03em;margin-bottom:12px}
+h3{font-size:18px;letter-spacing:-.02em;margin-bottom:8px}
+.hero{position:relative;overflow:hidden;color:white;background:#1f2448;border-radius:22px;min-height:180px;display:flex;align-items:center;padding:26px 32px}
+.hero:before{content:'';position:absolute;inset:0;background:linear-gradient(90deg,#20213d 33%,transparent 72%)}
+.hero>div{position:relative}
+.hero p{max-width:520px;margin-top:8px;color:#e0ddf4}
+.eyebrow{font-size:11px;font-weight:800;letter-spacing:.16em;text-transform:uppercase;color:#7965b0}
+.hero .eyebrow{color:#c9baff;margin-bottom:8px}
+.panel{background:white;border:1px solid var(--line);padding:22px;border-radius:18px;margin-bottom:15px}
+.desc{margin:9px 0 16px;color:#5c6078}
+.muted,small{color:#676982}
+label{font-size:14px;font-weight:700;display:block;margin:12px 0 5px}
+select,input,textarea{width:100%;background:#fcfbff;border:1px solid #bdbacd;border-radius:9px;padding:9px;color:var(--ink);font:inherit}
+.primary,.secondary{border:0;border-radius:10px;font-weight:750;padding:11px 17px;font:inherit;cursor:pointer}
+.primary{background:var(--purple);color:white}
+.secondary{background:#edeaf6;color:#443a63}
+.ghost{background:transparent;border:0;font:inherit;color:#5a5872;cursor:pointer;padding:9px 13px;border-radius:9px;font-weight:650}
+.wide{width:100%;margin-top:16px}
+.grid-2{display:grid;grid-template-columns:1.7fr 1fr;gap:16px}
+.layout{display:grid;grid-template-columns:minmax(0,1.7fr) minmax(280px,1fr);gap:16px;margin-top:16px}
+/* auth */
+.auth-wrap{display:flex;justify-content:center;align-items:flex-start;padding:40px 16px}
+.auth-panel{max-width:460px;width:100%;background:white;border:1px solid var(--line);border-radius:22px;padding:32px;box-shadow:0 20px 40px -20px rgba(20,30,70,.25)}
+.auth-panel h1{font-size:32px;margin-bottom:6px}
+.auth-panel .desc{margin-bottom:20px}
+/* rules */
+.rule-row{display:flex;align-items:center;gap:10px;padding:8px 0;border-bottom:1px dashed #e5e3ee;font-size:15px}
+.rule-row:last-child{border-bottom:0}
+.rule-grade{display:inline-flex;align-items:center;justify-content:center;min-width:46px;padding:4px 10px;border-radius:8px;font-weight:800;font-family:'Montserrat',system-ui;font-size:14px;color:#fff}
+.g5{background:linear-gradient(135deg,#2fbf71,#1f9e58)}
+.g4{background:linear-gradient(135deg,#4a90e2,#3a6fd8)}
+.g3{background:linear-gradient(135deg,#f2a03d,#d97a12)}
+.g2{background:linear-gradient(135deg,#e05a4b,#b53f30)}
+.hint-line{font-size:13px;color:#675377;margin-top:8px;padding:8px 12px;background:#f5f3fb;border-left:3px solid #ab95d9;border-radius:5px}
+/* exam */
+.lines{font:600 clamp(20px,2.6vw,26px)/1.65 ui-monospace,monospace;letter-spacing:.025em;overflow-wrap:anywhere;white-space:pre-wrap;min-height:96px;padding:16px;background:#f9f8fc;border:1px solid #e2dfec;border-radius:14px;margin-top:12px}
+.cursor{background:#beedce;border-bottom:3px solid #347551}
+.track{height:8px;border-radius:6px;background:#e3dfed;overflow:hidden;margin:16px 0}
+.track i{display:block;height:100%;background:linear-gradient(90deg,#8666cc,#6750c5);transition:width .2s}
+.meters{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:13px 0}
+.meter{padding:10px;background:#f5f3fb;border-radius:10px}
+.meter b{display:block;font-size:23px;color:#21243f}
+.meter small{font-size:12px}
+.exam-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}
+.hint{color:#675377;margin:10px 0 0;font-size:14px;min-height:22px}
+.hint.err{color:#b54638;font-weight:650}
+#entry{font:600 20px ui-monospace,monospace;padding:12px 16px;margin-top:12px;border:2px solid #d8d4e8;background:#fff}
+#entry:focus{border-color:#6750c5;box-shadow:0 0 0 3px rgba(103,80,197,.15);outline:none}
+.exam-timer{font:800 28px/1 ui-monospace,monospace;color:#21243f;letter-spacing:.04em}
+/* result */
+.big-grade{display:inline-flex;align-items:center;justify-content:center;width:120px;height:120px;border-radius:50%;font:800 48px/1 system-ui;color:#fff;box-shadow:0 10px 25px -10px rgba(0,0,0,.3);margin:16px 0}
+.result-head{display:flex;align-items:center;gap:24px;flex-wrap:wrap}
+.result-stats{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;flex:1;min-width:240px}
+.result-stats .stat{padding:12px 16px;background:#f5f3fb;border-radius:10px}
+.result-stats .stat b{display:block;font-size:22px;color:#21243f}
+.result-stats .stat small{font-size:12px;color:#676982}
+.range-row{padding:6px 0;font-size:14px;display:flex;align-items:center;gap:8px}
+/* journal */
+table{width:100%;border-collapse:collapse;text-align:left;font-size:14px}
+th,td{padding:9px;border-bottom:1px solid var(--line);white-space:nowrap}
+th{color:#68637f;font-weight:700}
+.history{overflow:auto}
+footer{font-size:12px;color:#6c6c80;margin:14px 0;text-align:right}
+@media(max-width:820px){
+  .layout{grid-template-columns:1fr}
+  .grid-2{grid-template-columns:1fr}
+  .hero{padding:20px;min-height:150px}
+  .hero p{font-size:14px}
+  .panel{padding:16px}
+  .meters{grid-template-columns:repeat(2,1fr)}
+  .meter b{font-size:19px}
+  header>div,main{padding-inline:12px}
+  .user-info{display:none}
+  .big-grade{width:90px;height:90px;font-size:36px}
+  nav button,nav a{padding:8px 10px;font-size:14px}
+}
+@media(max-width:560px){
+  .btn-home{padding:8px 10px;margin-left:6px}
+  .btn-home .btn-home-txt{display:none}
+  .btn-home::before{content:'🏠';font-size:15px;line-height:1}
+}
+</style>
+</head>
+<body>
+
+<header>
+  <div>
+    <span class="brand">✦</span>
+    <strong>ОРБИТА / ЭКЗАМЕН ПЕЧАТИ</strong>
+    <span class="user-info" id="userInfo" hidden></span>
+    <a href="index.html" class="btn-home" title="Вернуться на главную" aria-label="Вернуться на главную">
+      <span class="btn-home-txt">На главную</span><span aria-hidden="true">🏠</span>
+    </a>
+  </div>
+</header>
+
+<!-- ЭКРАН АВТОРИЗАЦИИ -->
+<section id="auth" hidden>
+  <div class="auth-wrap">
+    <div class="auth-panel">
+      <div class="eyebrow">Космическая академия</div>
+      <h1>Вход на экзамен</h1>
+      <p class="desc">Представься, пилот. Класс определит сложность текстов и критерии оценки.</p>
+      <label for="authName">Имя пилота</label>
+      <input id="authName" type="text" maxlength="30" placeholder="Например, Алекс" autocomplete="off">
+      <label for="authClass">Класс</label>
+      <select id="authClass">
+        <option value="5">5 класс — простые тексты</option>
+        <option value="6">6 класс — средняя сложность</option>
+        <option value="7">7 класс — сложные тексты</option>
+      </select>
+      <button class="primary wide" id="authSubmit">Войти в академию →</button>
+    </div>
+  </div>
+</section>
+
+<!-- ОСНОВНОЕ ПРИЛОЖЕНИЕ -->
+<div id="app" hidden>
+<main>
+  <nav>
+    <a href="orbit.html">🎮 Тренажёр</a>
+    <button id="examTab" class="on">🎓 Экзамен</button>
+    <button id="journalTab">📖 Бортжурнал</button>
+    <button id="logoutBtn" style="margin-left:auto;color:#b54638">Выйти</button>
+  </nav>
+
+  <!-- ГЛАВНЫЙ ЭКРАН -->
+  <section id="home">
+    <div class="hero">
+      <div>
+        <div class="eyebrow">Космическая академия</div>
+        <h1>Экзамен на пилота</h1>
+        <p>Контрольный полёт: печатаешь текст, система замеряет скорость и точность и выставляет оценку от «2» до «5».</p>
+      </div>
+    </div>
+
+    <div class="layout">
+      <div>
+        <div class="panel">
+          <h2>Регламент экзамена</h2>
+          <label for="examClass">Сложность (класс)</label>
+          <select id="examClass">
+            <option value="5">5 класс</option>
+            <option value="6">6 класс</option>
+            <option value="7">7 класс</option>
+          </select>
+          <div id="classHint" class="hint-line"></div>
+
+          <label style="margin-top:16px">Контрольный текст</label>
+          <div class="muted">Тема выдаётся случайно, изменить нельзя. Каждый экзамен — новый текст.</div>
+
+          <label for="examLimit" style="margin-top:16px">Длительность экзамена</label>
+          <select id="examLimit">
+            <option value="60">1 минута</option>
+            <option value="120">2 минуты</option>
+            <option value="180" selected>3 минуты</option>
+            <option value="300">5 минут</option>
+            <option value="600">10 минут</option>
+          </select>
+
+          <button class="primary wide" id="startExamBtn">Начать экзамен →</button>
+        </div>
+      </div>
+      <aside>
+        <div class="panel">
+          <h2>Шкала оценок</h2>
+          <div class="eyebrow" style="margin-bottom:10px">Как ставится оценка</div>
+          <div id="rulesBox"></div>
+          <div class="hint-line" style="margin-top:14px">Скорость считается в знаках в минуту по итогам всего экзамена. Оценка ставится, только если выполнены оба условия — и скорость, и точность.</div>
+        </div>
+      </aside>
+    </div>
+  </section>
+
+  <!-- ЭКРАН ЭКЗАМЕНА -->
+  <section id="exam" hidden class="panel">
+    <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px">
+      <div>
+        <div class="eyebrow" id="examMode">Экзамен идёт</div>
+        <h2 id="examTitle">Печатай, пилот</h2>
+      </div>
+      <div style="text-align:right">
+        <div class="eyebrow">Таймер</div>
+        <div class="exam-timer" id="examTimer">0:00</div>
+      </div>
+    </div>
+    <div class="track"><i id="progress"></i></div>
+    <div id="sample" class="lines"></div>
+    <input id="entry" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Начни печатать здесь…">
+    <p class="hint" id="hint" role="status"></p>
+    <div class="meters" id="live"></div>
+    <div class="exam-actions">
+      <button class="secondary" id="pauseBtn">Пауза</button>
+      <button class="ghost" id="endBtn">Завершить досрочно</button>
+    </div>
+  </section>
+
+  <!-- РЕЗУЛЬТАТЫ -->
+  <section id="result" hidden class="panel">
+    <div class="eyebrow">Итоги экзамена</div>
+    <div class="result-head">
+      <div style="text-align:center">
+        <div class="big-grade" id="resultGrade">«—»</div>
+        <div class="muted" id="resultSub"></div>
+      </div>
+      <div class="result-stats">
+        <div class="stat"><b id="resultSpeed">—</b><small>Скорость</small></div>
+        <div class="stat"><b id="resultAccuracy">—</b><small>Точность</small></div>
+        <div class="stat"><b id="resultErrors">—</b><small>Ошибок</small></div>
+        <div class="stat"><b id="resultTime">—</b><small>Время</small></div>
+      </div>
+    </div>
+
+    <h3 style="margin-top:24px">Диапазон оценок</h3>
+    <div id="resultRanges"></div>
+
+    <div class="exam-actions" style="margin-top:20px">
+      <button class="primary" id="repeatBtn">Пересдать →</button>
+      <button class="secondary" id="toLogBtn">В бортжурнал</button>
+    </div>
+    <p class="muted" style="margin-top:12px">Результат записан в бортжурнал.</p>
+  </section>
+
+  <!-- БОРТЖУРНАЛ -->
+  <section id="journal" hidden>
+    <div class="panel">
+      <div class="eyebrow">Личная статистика</div>
+      <h1>Бортжурнал</h1>
+      <div class="meters" id="overall"></div>
+    </div>
+    <div class="panel">
+      <h2>Последние экзамены</h2>
+      <div class="history" id="history"></div>
+    </div>
+  </section>
+
+  <footer id="foot">Русская раскладка · Замер по чистым знакам без исправлений</footer>
+</main>
+</div>
+
+<script>
+'use strict';
+const $ = id => document.getElementById(id);
+
+const PKEY_USER = 'orbit-exam-user-v1';
+const PKEY_LOG  = 'orbit-exam-log-v1';
+
+/* ============================================================
+   ТЕКСТЫ ПО КЛАССАМ
+   Каждый 200-300 символов, выбирается случайно.
+============================================================ */
+const TEXTS = {
+  5: [
+    "Утром в лесу очень тихо и красиво. На зелёной траве блестит утренняя роса. Птицы поют свои весёлые песни. Маленький ёжик спешит к ручью. Он несёт на колючках большой грибок. Как хорошо летом в лесу!",
+    "Бабушка испекла большой пирог с яблоками. Внуки сразу прибежали на вкусный запах. Пирог получился румяным и очень вкусным. Все вместе пили горячий чай с молоком. Внуки хвалили бабушку. Как хорошо в гостях у бабушки!",
+    "Наступила настоящая зима. Выпал первый пушистый снег. Дети весело лепят снеговика. У него морковка вместо носа и ведро на голове. Скоро будем кататься на санках. Как весело и интересно зимой!",
+    "Кот Васька очень любит спать на тёплой печи. Днём он греется на солнышке. Ночью кот ловит мышей в подвале. Он хороший и смелый охотник. Мы все очень любим нашего пушистого кота Ваську!",
+    "В саду уже созрели яблоки. Мама сварила вкусное варенье. Папа собрал последние груши. Скоро будем печь ароматные пироги. Бабушка обещала научить меня печь шарлотку. Как хорошо осенью!",
+    "Миша каждое утро идёт в школу. У него красивый новый рюкзак. В рюкзаке лежат книги и тетради. Мальчик очень любит учиться. Он хочет стать программистом. Миша старательно готовится к каждому уроку.",
+    "Весной на реке быстро тает лёд. Птицы возвращаются домой из тёплых стран. На деревьях появляются первые листья. Вся природа просыпается после зимы. Скоро зацветут первые цветы. Как хорошо весной!",
+    "Бабушка живёт в деревне. У неё есть куры, утки и коза. Внуки очень любят приезжать к ней на выходные. Бабушка печёт вкусные блины и пироги. Она рассказывает интересные истории. Как хорошо в деревне!",
+    "Летом мы всей семьёй ходили в поход. Ставили палатку на берегу реки. Ловили рыбу и варили уху на костре. Ночью долго смотрели на звёзды. Пели песни под гитару. Какой хороший поход!",
+    "У Пети есть маленький котёнок. Котёнок очень маленький и пушистый. Он любит играть с клубком ниток. Петя заботится о нём. Каждый день кормит котёнка. Скоро котёнок вырастет в большого кота.",
+    "Наступил первый день сентября. Пора идти в школу. В классе стоят новые парты. Учительница знакомит детей друг с другом. Начинается новый учебный год. Всем желаем успехов!",
+    "Во дворе весело играют дети. Они строят большую снежную крепость. Мальчики лепят снежки. Девочки катают снеговика. Все вместе играют в снежки. Как весело и интересно играть зимой на улице!",
+    "Мама купила красивые цветы. Она поставила их в стеклянную вазу. На столе сразу стало красиво. В комнате приятно запахло весной. Цветы радовали всю нашу семью. Как хорошо весной!",
+    "В зоопарке живёт большой слон. Он очень большой и добрый. Дети бросают ему морковку. Слон радостно трубит. Он любит, когда его гладят. Какой же он милый и добрый!",
+    "Мы всей семьёй поехали на дачу. Там нас ждёт большой огород. Будем сажать картошку и морковку. А ещё есть яблони и вишни. Мы будем собирать ягоды. Как хорошо и весело летом на даче!"
+  ],
+  6: [
+    "На уроке математики мы изучали проценты. Учитель рассказал: «Чтобы найти 20% от числа, надо умножить его на 0,2». Теперь я умею решать такие задачи. Это очень полезный навык для жизни!",
+    "В магазине была большая распродажа: скидки до 50%! Мама купила мне новую куртку (вместо 3000 рублей она стоила 1800). Это была очень удачная покупка. Мы сэкономили много денег.",
+    "Мой старший брат увлекается биологией. Он рассказывает интересные факты: у осьминога три сердца; кровь у него голубая. Теперь я тоже люблю биологию. Хочу стать биологом (как брат).",
+    "Вчера мы были на экскурсии в музее. Экскурсовод сказал: «Этой картине более 200 лет (её написали в 1798 году)». Я внимательно рассматривал полотно. Оно мне очень понравилось (особенно детали).",
+    "Чтобы хорошо учиться, нужно правильно распределять время: учёба, отдых и спорт. Примерно 60% дня я провожу активно. Такой режим мне очень подходит. Я стал лучше учиться (и меньше уставать).",
+    "Наша команда готовится к соревнованиям. Тренер объяснил план: сначала разминка; затем бег на 100 метров; потом упражнения с мячом. Уверен, мы победим! Наши шансы — 90%.",
+    "На кухне висит список продуктов: молоко, хлеб, яйца (10 штук), сыр и масло. Мама просила добавить: фрукты и овощи. Скоро мы идём в магазин. Возьмём всё по списку.",
+    "Осенью в нашем городе проходит фестиваль (обычно в октябре). Приезжают артисты из разных стран: музыканты, танцоры и акробаты. Билеты стоят от 500 рублей. Мы обязательно пойдём!",
+    "Книга, которую я читаю, называется «Тайна старого замка». В ней рассказывается о приключениях: герои находят карту; ищут сокровища; разгадывают загадки. Очень интересный сюжет!",
+    "Учёные утверждают: 70% поверхности Земли занимает вода. При этом только 3% воды пригодны для питья (это очень мало). Надо беречь воду! Она — наше богатство.",
+    "Мой любимый предмет — история. Особенно интересно изучать Древний Египет: пирамиды, фараоны (их называли «живыми богами»). Узнаю много нового. Хочу стать историком!",
+    "В школьной столовой вкусно кормят. Меню на сегодня: борщ; котлета с пюре (порция 250 грамм); компот. Всё это стоит всего 120 рублей. Очень выгодно для школьников!",
+    "Я научился готовить омлет. Мой рецепт: взбить 3 яйца; добавить 50 мл молока (можно чуть больше); посолить; вылить на сковороду. Через 5 минут готово! Советую попробовать.",
+    "В нашем классе 25 человек: 13 мальчиков и 12 девочек. Это примерно 48% и 52% от всего коллектива. Мы дружно учимся вместе уже второй год. Наш класс очень дружный!",
+    "Сегодня на улице очень холодно: минус 15 градусов. По прогнозу (синоптики обещают), к вечеру похолодает ещё на 5 градусов. Надо одеться теплее! Возьмите шарф и шапку."
+  ],
+  7: [
+    "В 1957 году СССР запустил первый искусственный спутник Земли (ИСЗ). Это событие открыло космическую эру: начались полёты в космос, создание орбитальных станций, развитие космонавтики. Так началась новая эпоха!",
+    "МГУ — один из старейших университетов России (основан в 1755 году). Здесь учатся студенты более чем из 80 стран мира. Обучение ведётся на 40+ факультетах. Это ведущий вуз страны!",
+    "ВОЗ (Всемирная организация здравоохранения) рекомендует: спать не менее 7-8 часов в сутки; заниматься спортом 150 минут в неделю; пить 1,5-2 литра воды в день. Соблюдайте эти правила!",
+    "НАСА и Роскосмос сотрудничают в космосе более 25 лет. Совместные проекты (МКС, «Союз-Аполлон») дали миру уникальный опыт. Впереди — новые миссии к Луне и Марсу. Это захватывает дух!",
+    "В 1869 году Д.И. Менделеев открыл периодический закон (ПСХЭ). Сегодня таблица включает 118 элементов: от водорода (H) до оганесона (Og). Это основа всей химии. Удивительное открытие!",
+    "Пушкин А.С. (1799-1837) написал роман «Евгений Онегин». Произведение изучают в 9 классе (примерно 8-10 уроков). Критики называют его «энциклопедией русской жизни». Великое произведение!",
+    "ООН (Организация Объединённых Наций) создана в 1945 году. Сейчас в неё входят 193 государства. Главные цели: мир, безопасность, сотрудничество (в т.ч. экономическое). Важная организация!",
+    "В 1961 году Ю.А. Гагарин совершил первый полёт в космос (108 минут). Ракета «Восток-1» стартовала с Байконура. Это событие отмечают 12 апреля — День космонавтики. Гордимся!",
+    "ГТО («Готов к труду и обороне») — программа физподготовки, возрождённая в 2014 году. Нормативы делятся на 11 ступеней (для разных возрастов). Сдавать можно в любом возрасте. Присоединяйтесь!",
+    "АТФ (аденозинтрифосфат) — универсальный источник энергии в клетке. При расщеплении АТФ выделяется ~40 кДж/моль. Это основной «топливный элемент» всех живых организмов. Удивительно!",
+    "ВВП (валовой внутренний продукт) — ключевой показатель экономики страны. В 2023 году ВВП России составил ~170 трлн рублей. Рост к 2022 году — около 3,6%. Это важно знать!",
+    "ЕГЭ (Единый государственный экзамен) — итоговая аттестация школьников. Обязательные предметы: русский язык и математика. Ещё 2 предмета — по выбору (для поступления в вуз). Готовьтесь заранее!",
+    "СПИД (синдром приобретённого иммунодефицита) вызывает ВИЧ-инфекция. Заболевание впервые описано в 1981 году (США). Сегодня в мире живут ~38 млн человек с ВИЧ. Знайте и берегите себя!",
+    "Байкал — самое глубокое озеро мира (1642 метра). Объём воды — 23 615 куб. км (это ~20% мировых запасов пресной воды). Возраст озера — более 25 млн лет. Уникальное место!",
+    "ЦБ РФ (Центральный банк России) отвечает за денежную политику. Ключевая ставка в 2024 году — 16-18%. Это влияет на кредиты, ипотеку и вклады (проценты по ним). Полезная информация!"
+  ]
+};
+
+/* ============================================================
+   КРИТЕРИИ ОЦЕНОК ПО КЛАССАМ
+   grades: [оценка, мин.скорость, мин.точность]
+============================================================ */
+const RULES = {
+  5: { grades: [[5,100,90],[4,80,85],[3,70,75]] },
+  6: { grades: [[5,115,90],[4,95,85],[3,85,75]] },
+  7: { grades: [[5,115,90],[4,95,85],[3,85,75]] }
+};
+const CLASS_INFO = {
+  5: { label:'5 класс', hint:'Простые тексты: только русский текст, запятые, точки, ! и ?' },
+  6: { label:'6 класс', hint:'Средняя сложность: добавляются двоеточия, проценты, скобки, точка с запятой' },
+  7: { label:'7 класс', hint:'Сложные тексты: аббревиатуры, спецсимволы, числа, латиница' }
+};
+
+function gradeFor(speed, accuracy, cls) {
+  for (const [g, minS, minA] of RULES[cls].grades) {
+    if (speed >= minS && accuracy >= minA) return g;
+  }
+  return 2;
+}
+
+/* ============================================================
+   СОСТОЯНИЕ
+============================================================ */
+let user = null;
+try {
+  const u = JSON.parse(localStorage.getItem(PKEY_USER));
+  if (u && u.name && u.cls) user = u;
+} catch {}
+
+let exam = null;
+let view = 'home';
+
+const normalize = t => t.normalize('NFC').replace(/[«»“”]/g,'"').replace(/[—–]/g,'-').replace(/\s+/gu,' ').trim();
+const format = s => Math.floor(s/60)+':'+String(Math.floor(s%60)).padStart(2,'0');
+
+function saveUser() {
+  if (user) localStorage.setItem(PKEY_USER, JSON.stringify(user));
+  else localStorage.removeItem(PKEY_USER);
+}
+function getLog() {
+  try { return JSON.parse(localStorage.getItem(PKEY_LOG)) || []; } catch { return []; }
+}
+function saveLog(log) { localStorage.setItem(PKEY_LOG, JSON.stringify(log)); }
+function userKey() { return user ? user.name + '|' + user.cls : ''; }
+function userLog() { return getLog().filter(r => r.user === userKey()); }
+
+function pickText(cls) {
+  const arr = TEXTS[cls];
+  return arr[Math.floor(Math.random() * arr.length)];
+}
+
+/* ============================================================
+   НАВИГАЦИЯ
+============================================================ */
+function show(id) {
+  view = id;
+  for (const x of ['auth','app','home','exam','result','journal']) {
+    const el = $(x);
+    if (el) el.hidden = true;
+  }
+  if (!user) { $('auth').hidden = false; return; }
+  $('app').hidden = false;
+  if (id === 'home') $('home').hidden = false;
+  else if (id === 'exam') $('exam').hidden = false;
+  else if (id === 'result') $('result').hidden = false;
+  else if (id === 'journal') $('journal').hidden = false;
+  $('examTab').classList.toggle('on', id === 'home' || id === 'exam' || id === 'result');
+  $('journalTab').classList.toggle('on', id === 'journal');
+  window.scrollTo(0, 0);
+}
+
+function renderUser() {
+  const info = $('userInfo');
+  if (user) {
+    info.hidden = false;
+    info.textContent = user.name + ' · ' + CLASS_INFO[user.cls].label;
+  } else {
+    info.hidden = true;
+  }
+}
+
+function renderRules() {
+  const cls = $('examClass').value;
+  const r = RULES[cls];
+  let html = '';
+  for (const [g, s, a] of r.grades) {
+    html += `<div class="rule-row"><span class="rule-grade g${g}">«${g}»</span><span>${s}+ зн/мин и точность ${a}%+</span></div>`;
+  }
+  const minS = r.grades[r.grades.length-1][1];
+  html += `<div class="rule-row"><span class="rule-grade g2">«2»</span><span>меньше ${minS} зн/мин или низкая точность</span></div>`;
+  $('rulesBox').innerHTML = html;
+  $('classHint').textContent = CLASS_INFO[cls].hint;
+}
+
+/* ============================================================
+   ЭКЗАМЕН
+============================================================ */
+function startExam(cls, limit) {
+  exam = {
+    text: pickText(cls),
+    cls, limit,
+    pos: 0, correct: 0, errors: 0,
+    startedAt: null, elapsed: 0, since: null,
+    paused: false, done: false,
+    miss: {}
+  };
+  show('exam');
+  $('examTitle').textContent = 'Экзамен: ' + CLASS_INFO[cls].label;
+  $('examMode').textContent = 'Экзамен идёт · ' + format(limit);
+  $('entry').value = '';
+  $('entry').disabled = false;
+  $('hint').textContent = 'Таймер начнётся с первого символа. ␣ — пробел.';
+  $('hint').className = 'hint';
+  $('pauseBtn').textContent = 'Пауза';
+  renderSample();
+  updateLive();
+  $('entry').focus();
+}
+
+function ms() { return exam.elapsed + (exam.since === null ? 0 : performance.now() - exam.since); }
+function seconds() { return Math.min(ms(), exam.limit * 1000) / 1000; }
+
+function numbers() {
+  const time = seconds();
+  const total = exam.correct + exam.errors;
+  return {
+    time,
+    speed: time >= .01 ? Math.round(60 * exam.correct / time) : 0,
+    accuracy: total ? Math.floor(100 * exam.correct / total) : 0
+  };
+}
+
+function meters(id, values) {
+  const box = $(id);
+  if (box.children.length !== values.length) {
+    box.replaceChildren();
+    values.forEach(() => {
+      const d = document.createElement('div');
+      d.className = 'meter';
+      d.append(document.createElement('b'), document.createElement('small'));
+      box.append(d);
+    });
+  }
+  values.forEach(([v, l], i) => {
+    box.children[i].firstChild.textContent = v;
+    box.children[i].lastChild.textContent = l;
+  });
+}
+
+function updateLive() {
+  const { time, speed, accuracy } = numbers();
+  const left = Math.max(0, Math.ceil(exam.limit - time));
+  meters('live', [
+    [format(left), 'Осталось'],
+    [speed, 'Зн/мин'],
+    [accuracy + '%', 'Точность'],
+    [exam.errors, 'Ошибок']
+  ]);
+  $('examTimer').textContent = format(left);
+  $('progress').style.width = (100 * exam.pos / exam.text.length) + '%';
+}
+
+function renderSample() {
+  const a = Math.max(0, exam.pos - 70);
+  const b = Math.min(exam.text.length, exam.pos + 130);
+  const before = exam.text.slice(a, exam.pos);
+  const ch = exam.text[exam.pos] || '';
+  const after = exam.text.slice(exam.pos + 1, b);
+  const cursor = document.createElement('span');
+  cursor.textContent = ch === ' ' ? '␣' : ch;
+  cursor.className = 'cursor';
+  $('sample').replaceChildren(
+    document.createTextNode(a > 0 ? '…' + before : before),
+    cursor,
+    document.createTextNode(after)
+  );
+}
+
+function togglePause() {
+  if (!exam || exam.done) return;
+  if (!exam.paused && ms() >= exam.limit * 1000) { finish(true); return; }
+  if (exam.paused) {
+    exam.paused = false;
+    if (exam.correct + exam.errors) exam.since = performance.now();
+  } else {
+    exam.elapsed = ms();
+    exam.since = null;
+    exam.paused = true;
+  }
+  $('entry').disabled = exam.paused;
+  $('pauseBtn').textContent = exam.paused ? 'Продолжить' : 'Пауза';
+  if (!exam.paused) $('entry').focus();
+}
+
+function type(ch) {
+  if (view !== 'exam' || !exam || exam.paused || exam.done) return;
+  if (ms() >= exam.limit * 1000) { finish(true); return; }
+  if (exam.since === null) exam.since = performance.now();
+  const target = exam.text[exam.pos];
+  if (ch !== target) {
+    exam.errors++;
+    exam.miss[target] = (exam.miss[target] || 0) + 1;
+    $('hint').textContent = 'Ожидается: ' + (target === ' ' ? 'пробел' : target);
+    $('hint').className = 'hint err';
+  } else {
+    exam.pos++;
+    exam.correct++;
+    $('hint').textContent = '';
+    $('hint').className = 'hint';
+    if (exam.pos >= exam.text.length) { finish(true); return; }
+  }
+  renderSample();
+  updateLive();
+}
+
+function finish(complete) {
+  if (!exam || exam.done) return;
+  exam.elapsed = ms();
+  exam.since = null;
+  exam.done = true;
+  const { time, speed, accuracy } = numbers();
+  const grade = complete ? gradeFor(speed, accuracy, exam.cls) : null;
+
+  const log = getLog();
+  log.unshift({
+    user: userKey(),
+    date: Date.now(),
+    cls: exam.cls,
+    grade: complete ? grade : '—',
+    speed, accuracy,
+    errors: exam.errors,
+    correct: exam.correct,
+    time: Math.round(time),
+    complete
+  });
+  saveLog(log.slice(0, 200));
+
+  showResult({ grade, speed, accuracy, time, complete });
+}
+
+function showResult({ grade, speed, accuracy, time, complete }) {
+  show('result');
+  const gr = $('resultGrade');
+  gr.textContent = complete ? '«' + grade + '»' : '—';
+  gr.className = 'big-grade ' + (complete ? 'g' + grade : 'g2');
+  $('resultSub').textContent = complete ? 'Экзамен завершён' : 'Экзамен прерван досрочно';
+  $('resultSpeed').textContent = speed + ' зн/мин';
+  $('resultAccuracy').textContent = accuracy + '%';
+  $('resultErrors').textContent = exam.errors + ' из ' + exam.text.length + ' знаков';
+  $('resultTime').textContent = Math.round(time) + ' сек';
+
+  const r = RULES[exam.cls];
+  let html = '';
+  for (const [g, s, a] of r.grades) {
+    html += `<div class="range-row"><span class="rule-grade g${g}">«${g}»</span> ${s}+ зн/мин, точность ${a}%+</div>`;
+  }
+  const minS = r.grades[r.grades.length-1][1];
+  html += `<div class="range-row"><span class="rule-grade g2">«2»</span> меньше ${minS} зн/мин</div>`;
+  $('resultRanges').innerHTML = html;
+}
+
+/* ============================================================
+   БОРТЖУРНАЛ
+============================================================ */
+function renderJournal() {
+  show('journal');
+  const rows = userLog();
+  const completed = rows.filter(r => r.complete && r.grade !== '—');
+  const grades = completed.map(r => parseInt(r.grade, 10));
+  const avg = grades.length ? Math.round(grades.reduce((a,b) => a+b, 0) / grades.length * 10) / 10 : '—';
+  const best = grades.length ? Math.max(...grades) : '—';
+  meters('overall', [
+    [rows.length, 'Экзаменов'],
+    [avg, 'Средний балл'],
+    [best, 'Лучший балл'],
+    [completed.length, 'Завершено']
+  ]);
+
+  const hist = $('history');
+  hist.replaceChildren();
+  if (!rows.length) {
+    hist.textContent = 'Здесь появятся результаты ваших экзаменов.';
+    return;
+  }
+  const table = document.createElement('table');
+  const thead = table.createTHead().insertRow();
+  for (const h of ['Дата','Класс','Оценка','Скорость','Точность','Время','Статус']) {
+    const th = document.createElement('th');
+    th.textContent = h;
+    thead.append(th);
+  }
+  const tbody = table.createTBody();
+  for (const r of rows.slice(0, 50)) {
+    const row = tbody.insertRow();
+    const cells = [
+      new Date(r.date).toLocaleString('ru-RU', { day:'2-digit', month:'2-digit', hour:'2-digit', minute:'2-digit' }),
+      r.cls + ' кл.',
+      r.grade,
+      r.speed + ' зн/мин',
+      r.accuracy + '%',
+      r.time + ' с',
+      r.complete ? '✓ завершён' : 'досрочно'
+    ];
+    for (const c of cells) {
+      const td = document.createElement('td');
+      td.textContent = c;
+      row.append(td);
+    }
+  }
+  hist.append(table);
+}
+
+/* ============================================================
+   ОБРАБОТЧИКИ
+============================================================ */
+function setupAuth() {
+  $('authSubmit').onclick = () => {
+    const name = $('authName').value.trim();
+    const cls = $('authClass').value;
+    if (!name) { alert('Введите имя пилота'); return; }
+    user = { name, cls };
+    saveUser();
+    renderUser();
+    $('examClass').value = cls;
+    renderRules();
+    $('auth').hidden = true;
+    $('app').hidden = false;
+    show('home');
+  };
+  $('authName').addEventListener('keydown', e => {
+    if (e.key === 'Enter') $('authSubmit').click();
+  });
+}
+
+function setupHome() {
+  $('examClass').onchange = () => {
+    user.cls = $('examClass').value;
+    saveUser();
+    renderUser();
+    renderRules();
+  };
+  $('startExamBtn').onclick = () => {
+    const cls = $('examClass').value;
+    const limit = parseInt($('examLimit').value, 10);
+    startExam(cls, limit);
+  };
+}
+
+function setupActions() {
+  $('pauseBtn').onclick = togglePause;
+  $('endBtn').onclick = () => {
+    if (confirm('Завершить экзамен досрочно? Результат будет записан с пометкой «досрочно».')) {
+      finish(false);
+    }
+  };
+  $('repeatBtn').onclick = () => startExam(exam.cls, exam.limit);
+  $('toLogBtn').onclick = renderJournal;
+  $('examTab').onclick = () => show('home');
+  $('journalTab').onclick = renderJournal;
+  $('logoutBtn').onclick = () => {
+    if (confirm('Выйти из аккаунта?')) {
+      user = null;
+      saveUser();
+      exam = null;
+      $('app').hidden = true;
+      $('auth').hidden = false;
+      $('authName').value = '';
+      $('authName').focus();
+    }
+  };
+}
+
+function setupEntry() {
+  const e = $('entry');
+  for (const evt of ['paste','drop']) e.addEventListener(evt, x => x.preventDefault());
+  e.addEventListener('input', ev => {
+    if (ev.isComposing) return;
+    const v = e.value;
+    e.value = '';
+    if ([...v].length === 1 && !['insertFromPaste','insertFromDrop'].includes(ev.inputType)) {
+      type(v);
+    }
+  });
+}
+
+function tick() {
+  if (view === 'exam' && exam && !exam.paused && !exam.done && exam.since !== null) {
+    if (ms() >= exam.limit * 1000) finish(true);
+    else updateLive();
+  }
+}
+
+/* ============================================================
+   INIT
+============================================================ */
+function init() {
+  setupAuth();
+  setupHome();
+  setupActions();
+  setupEntry();
+  renderUser();
+
+  if (user) {
+    $('examClass').value = user.cls;
+    renderRules();
+    $('auth').hidden = true;
+    $('app').hidden = false;
+    show('home');
+  } else {
+    $('auth').hidden = false;
+    $('app').hidden = true;
+    $('authName').focus();
+  }
+  setInterval(tick, 200);
+}
+init();
+</script>
+</body>
+</html>
