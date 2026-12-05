@@ -191,11 +191,7 @@
 
   /* ---------- Адаптив ---------- */
   @media (max-width:700px){
-    .btn-home{
-      position:static;
-      display:inline-flex;
-      margin:0 auto 12px;
-    }
+    .btn-home{position:static; display:inline-flex; margin:0 auto 12px;}
     header{padding-top:20px;}
     header h1{font-size:1.8em;}
   }
@@ -204,7 +200,20 @@
     .btn-home .btn-home-txt{display:none;}
     .btn-home::before{content:'🏠'; font-size:1.1rem;}
   }
-  @media (max-width:640px){ .card{padding:20px 18px;} }
+  @media (max-width:640px){ .card{padding:20px 18px;} header h1{font-size:1.7em;} }
+
+  /* СВОЯ ПЕСНЯ */
+  .drop-zone{
+    border:3px dashed #c4b5fd; border-radius:16px; padding:34px 20px; text-align:center;
+    cursor:pointer; transition:.2s; background:#faf5ff; color:#6d28d9; font-size:1.05em; margin:14px 0;
+  }
+  .drop-zone:hover,.drop-zone.over{background:#ede9fe; border-color:#8b5cf6; transform:scale(1.01);}
+  .songbox{background:#faf5ff; border-radius:14px; padding:16px 18px; margin:14px 0;}
+  .btn-stop{background:linear-gradient(90deg,#ef4444,#f87171);}
+  .wave-block{margin-top:14px;}
+  .wave-title{font-weight:700; margin-bottom:6px; font-size:.95em;}
+  canvas.mini{width:100%; height:110px; border-radius:12px; border:2px solid var(--line); background:#fff; display:block;}
+  .size-pill{display:inline-block; background:#ede9fe; color:#6d28d9; font-weight:800; border-radius:999px; padding:8px 18px; margin:10px 0;}
 </style>
 </head>
 <body>
@@ -398,6 +407,57 @@
       <div class="pstatus" id="pstatus">Настрой параметры и нажми «Слушать мелодию». Начни с 4 000 Гц и 4 бит — разница будет разительной!</div>
     </div>
     <div class="note green">🔬 Что слушать: поставь <b>4 000 Гц и 4 бита</b> — мелодия станет глухой и «песчаной», как по старому телефону. Подними частоту до 48 000 — появится звонкость. Добавь биты — уйдут шипение и скрежет. Включи стерео — звук «раскроется» между ушами.</div>
+  </div>
+
+  <!-- 8b. Эксперимент со своей песней -->
+  <div class="card">
+    <span class="badge b-violet">🔬 Своя музыка</span>
+    <h2>Эксперимент со своей песней</h2>
+    <p>Загрузи свой трек и устрой над ним эксперименты: меняй частоту дискретизации, глубину кодирования и канальность — и слушай, как меняется звук. Файл обрабатывается прямо в браузере и <b>никуда не отправляется</b>.</p>
+
+    <div id="dropZone" class="drop-zone">🎵 <b>Нажми или перетащи файл сюда</b><br><small>MP3 · WAV · OGG · M4A — для эксперимента берём первые 30 секунд</small></div>
+    <input type="file" id="songInput" accept="audio/*" hidden>
+
+    <div id="songInfo" class="songbox" hidden>
+      <table>
+        <tr><th>Параметр</th><th>Значение</th></tr>
+        <tr><td>Название файла</td><td id="siName">—</td></tr>
+        <tr><td>Длительность (берём 30 с)</td><td id="siDur">—</td></tr>
+        <tr><td>Частота дискретизации файла</td><td id="siRate">—</td></tr>
+        <tr><td>Каналов</td><td id="siCh">—</td></tr>
+        <tr><td>Размер на диске</td><td id="siSize">—</td></tr>
+        <tr><td>«Сырой» объём по формуле I = k·ν·i·t (16 бит)</td><td id="siRaw">—</td></tr>
+        <tr><td>Вывод о сжатии</td><td id="siComp">—</td></tr>
+      </table>
+    </div>
+
+    <div id="songControls" hidden>
+      <div class="slider-row"><b>Частота дискретизации</b><span class="slider-val" id="sRateLabel">8 000 Гц</span></div>
+      <input type="range" id="sRate" min="2000" max="48000" step="1000" value="8000">
+      <div class="slider-row"><b>Глубина кодирования</b><span class="slider-val" id="sBitsLabel">8 бит</span></div>
+      <input type="range" id="sBits" min="2" max="16" step="1" value="8">
+      <div class="chips" id="sChips">
+        <div class="chip" data-k="1">Моно · 1</div>
+        <div class="chip active" data-k="2">Стерео · 2</div>
+      </div>
+
+      <button class="pbtn btn-play" id="sPlayBtn">▶ Слушать обработанный вариант</button>
+      <button class="pbtn btn-orig" id="sOrigBtn">▶ Слушать оригинал</button>
+      <button class="pbtn btn-stop" id="sStopBtn">■ Стоп</button>
+      <div class="pstatus" id="sStatus">Загрузи песню — и двигай ползунки.</div>
+
+      <div class="wave-block">
+        <div class="wave-title">🌊 Оригинальная волна</div>
+        <canvas class="mini" id="waveOrig" width="900" height="110"></canvas>
+      </div>
+      <div class="wave-block">
+        <div class="wave-title">🌊 После обработки (с твоими настройками)</div>
+        <canvas class="mini" id="waveProc" width="900" height="110"></canvas>
+      </div>
+
+      <div class="size-pill">При твоих настройках 30 секунд трека весили бы: <span id="sSize">—</span></div>
+      <div class="note green">🔬 Что попробовать: 2 000 Гц и 3 бита — получается «звук из старого мультфильма», но мелодию всё ещё узнаёшь. 8 000 Гц — эффект «телефона». 48 000 Гц и 16 бит — почти как оригинал. В моно звук «схлопывается», в стерео раскрывается.</div>
+    </div>
   </div>
 
   <!-- 9. Задача -->
@@ -669,6 +729,211 @@ $('playBtn').addEventListener('click',function(){
 });
 $('origBtn').addEventListener('click',function(){playClip(48000,16,2,'48 000 Гц · 16 бит · стерео');});
 $('stopBtn').addEventListener('click',stopPlay);
+
+
+/* ---------- СВОЯ ПЕСНЯ ---------- */
+var song=null, sK=2;
+
+$('dropZone').addEventListener('click',function(){$('songInput').click();});
+$('dropZone').addEventListener('dragover',function(e){e.preventDefault();this.classList.add('over');});
+$('dropZone').addEventListener('dragleave',function(){this.classList.remove('over');});
+$('dropZone').addEventListener('drop',function(e){
+  e.preventDefault();this.classList.remove('over');
+  if(e.dataTransfer.files.length)loadSong(e.dataTransfer.files[0]);
+});
+$('songInput').addEventListener('change',function(){if(this.files.length)loadSong(this.files[0]);});
+
+function fmtBytes(b){
+  if(b>=1048576)return (b/1048576).toFixed(2).replace('.',',')+' Мбайт';
+  if(b>=1024)return Math.round(b/1024)+' Кбайт';
+  return Math.round(b)+' байт';
+}
+function fmtTime(sec){
+  var m=Math.floor(sec/60),s2=Math.round(sec%60);
+  return m+':'+(s2<10?'0':'')+s2;
+}
+
+function loadSong(file){
+  $('dropZone').innerHTML='⏳ Декодирую файл…';
+  var fr=new FileReader();
+  fr.onload=function(){
+    if(!audioCtx)audioCtx=new (window.AudioContext||window.webkitAudioContext)();
+    audioCtx.decodeAudioData(fr.result,function(ab){
+      var CH=30;
+      var n=Math.min(ab.length,Math.floor(ab.sampleRate*CH));
+      var L=ab.getChannelData(0).slice(0,n);
+      var R=ab.numberOfChannels>1?ab.getChannelData(1).slice(0,n):L;
+      song={L:L,R:R,sr:ab.sampleRate,dur:n/ab.sampleRate,channels:ab.numberOfChannels,fileSize:file.size,name:file.name};
+      $('dropZone').innerHTML='✅ <b>'+file.name.replace(/</g,'&lt;')+'</b> — загружено! Теперь крути ползунки и слушай.';
+      showSongInfo();
+      $('songControls').hidden=false;
+      updateSongStatus();drawWaves();
+    },function(){
+      $('dropZone').innerHTML='😕 Не удалось декодировать файл. Попробуй MP3 или WAV.<br><small>Нажми, чтобы выбрать другой файл</small>';
+    });
+  };
+  fr.readAsArrayBuffer(file);
+}
+
+function showSongInfo(){
+  $('songInfo').hidden=false;
+  $('siName').textContent=song.name;
+  $('siDur').textContent=fmtTime(song.dur)+(song.dur>=29.9?' (первые 30 с)':'');
+  $('siRate').textContent=fmt(song.sr)+' Гц';
+  $('siCh').textContent=song.channels+(song.channels===1?' (моно)':song.channels===2?' (стерео)':'');
+  $('siSize').textContent=fmtBytes(song.fileSize);
+  var raw=song.channels*song.sr*16*song.dur/8;
+  $('siRaw').textContent=fmtBytes(raw);
+  var r=song.fileSize/raw;
+  var txt;
+  if(r>0.8)txt='сжатие почти отсутствует — похоже на WAV (без сжатия)';
+  else if(r>0.35)txt='сжато, но без потерь — похоже на FLAC (≈'+Math.round(r*100)+'% от «сырого» объёма)';
+  else txt='сжатие с потерями — похоже на MP3/AAC/OGG (≈'+Math.round(r*100)+'% от «сырого» объёма, файл меньше в '+Math.round(1/r)+' раз)';
+  $('siComp').textContent=txt;
+}
+
+function songParams(){
+  return {rate:parseInt($('sRate').value),bits:parseInt($('sBits').value),k:sK};
+}
+
+function procValue(songData,t,rate,bits){
+  var stepIdx=Math.floor(t*rate);
+  var srcIdx=Math.floor(stepIdx/rate*songData.sr);
+  if(srcIdx<0)srcIdx=0;if(srcIdx>=songData.L.length)srcIdx=songData.L.length-1;
+  var v=songData.L[srcIdx];
+  var step=2/Math.pow(2,bits);
+  return Math.round(v/step)*step;
+}
+
+function buildProcessedBuffer(p){
+  var sr=audioCtx.sampleRate;
+  var len=Math.floor(song.dur*sr);
+  var buf=audioCtx.createBuffer(p.k,len,sr);
+  var step=2/Math.pow(2,p.bits);
+  var c0=buf.getChannelData(0);
+  for(var i=0;i<len;i++){
+    var t=i/sr;
+    var idx=Math.floor(Math.floor(t*p.rate)/p.rate*song.sr);
+    if(idx<0)idx=0;if(idx>=song.L.length)idx=song.L.length-1;
+    var v=song.L[idx];
+    c0[i]=Math.round(v/step)*step*0.9;
+  }
+  if(p.k>=2){
+    var c1=buf.getChannelData(1);
+    for(var i2=0;i2<len;i2++){
+      var t2=i2/sr;
+      var idx2=Math.floor(Math.floor(t2*p.rate)/p.rate*song.sr);
+      if(idx2<0)idx2=0;if(idx2>=song.R.length)idx2=song.R.length-1;
+      var v2=song.R[idx2];
+      c1[i2]=Math.round(v2/step)*step*0.9;
+    }
+  }
+  return buf;
+}
+
+function buildOriginalBuffer(){
+  var sr=audioCtx.sampleRate;
+  var len=Math.floor(song.dur*sr);
+  var buf=audioCtx.createBuffer(2,len,sr);
+  var c0=buf.getChannelData(0),c1=buf.getChannelData(1);
+  var ratio=song.sr/sr;
+  for(var i=0;i<len;i++){
+    var idx=Math.floor(i*ratio);
+    if(idx>=song.L.length)idx=song.L.length-1;
+    c0[i]=song.L[idx]*0.9;
+    c1[i]=song.R[idx]*0.9;
+  }
+  return buf;
+}
+
+function playSongBuffer(buf,label){
+  stopPlay();
+  if(audioCtx.state==='suspended')audioCtx.resume();
+  songNode=srcNode=audioCtx.createBufferSource();
+  songNode.buffer=buf;
+  var g=audioCtx.createGain();g.gain.value=0.9;
+  songNode.connect(g);g.connect(audioCtx.destination);
+  songNode.start();
+  $('sStatus').innerHTML='▶ Играет: <span class="kbd">'+label+'</span>';
+}
+
+function drawPeaks(cv,dataFn){
+  var ctx=cv.getContext('2d');
+  var W=cv.width,H=cv.height,mid=H/2,A=H*0.45;
+  ctx.clearRect(0,0,W,H);
+  ctx.strokeStyle='#f1f5f9';ctx.lineWidth=1;
+  ctx.beginPath();ctx.moveTo(0,mid);ctx.lineTo(W,mid);ctx.stroke();
+  ctx.strokeStyle='#8b5cf6';ctx.lineWidth=1;
+  var N=200;
+  for(var i=0;i<W;i++){
+    var t0=i/W,t1=(i+1)/W;
+    var mn=1,mx=-1;
+    for(var j=0;j<=4;j++){
+      var v=dataFn(t0+(t1-t0)*j/4);
+      if(v<mn)mn=v;if(v>mx)mx=v;
+    }
+    var y0=mid-mx*A,y1=mid-mn*A;
+    ctx.beginPath();ctx.moveTo(i+0.5,y0);ctx.lineTo(i+0.5,y1);ctx.stroke();
+  }
+}
+
+function drawWaves(){
+  if(!song)return;
+  var cv1=$('waveOrig'),cv2=$('waveProc');
+  drawPeaks(cv1,function(t){return song.L[Math.floor(t*(song.L.length-1))]||0;});
+  drawSongProc();
+}
+function drawSongProc(){
+  if(!song)return;
+  var p=songParams();
+  var cv=$('waveProc'),ctx=cv.getContext('2d');
+  var W=cv.width,H=cv.height,mid=H/2,A=H*0.45;
+  ctx.clearRect(0,0,W,H);
+  ctx.strokeStyle='#f1f5f9';ctx.lineWidth=1;
+  ctx.beginPath();ctx.moveTo(0,mid);ctx.lineTo(W,mid);ctx.stroke();
+  ctx.strokeStyle='#ec4899';ctx.lineWidth=1;
+  for(var i=0;i<W;i++){
+    var t0=i/W*song.dur,t1=(i+1)/W*song.dur;
+    var mn=1,mx=-1;
+    var steps=Math.max(1,Math.min(40,Math.ceil((t1-t0)*p.rate)));
+    for(var j=0;j<steps;j++){
+      var v=procValue(song,t0+(t1-t0)*(j+0.5)/steps,p.rate,p.bits);
+      if(v<mn)mn=v;if(v>mx)mx=v;
+    }
+    ctx.beginPath();ctx.moveTo(i+0.5,mid-mx*A);ctx.lineTo(i+0.5,mid-mn*A);ctx.stroke();
+  }
+}
+
+function updateSongStatus(){
+  if(!song)return;
+  var p=songParams();
+  $('sRateLabel').textContent=fmt(p.rate)+' Гц';
+  $('sBitsLabel').textContent=p.bits+' '+(p.bits>=2&&p.bits<=4?'бита':'бит');
+  var raw=p.k*p.rate*p.bits*song.dur/8;
+  $('sSize').textContent=fmtBytes(raw)+' — против '+fmtBytes(song.fileSize)+' на диске';
+  if($('sStatus').textContent.indexOf('Играет')<0)
+    $('sStatus').innerHTML='Твоя настройка: <span class="kbd">'+fmt(p.rate)+' Гц · '+p.bits+' бит · '+(p.k===1?'моно':'стерео')+'</span>. Нажми «Слушать обработанный вариант».';
+  drawSongProc();
+}
+document.querySelectorAll('#sChips .chip').forEach(function(ch){
+  ch.addEventListener('click',function(){
+    document.querySelectorAll('#sChips .chip').forEach(function(c){c.classList.remove('active');});
+    ch.classList.add('active');sK=parseInt(ch.dataset.k);updateSongStatus();
+  });
+});
+$('sRate').addEventListener('input',updateSongStatus);
+$('sBits').addEventListener('input',updateSongStatus);
+$('sPlayBtn').addEventListener('click',function(){
+  if(!song)return;
+  var p=songParams();
+  playSongBuffer(buildProcessedBuffer(p),fmt(p.rate)+' Гц · '+p.bits+' бит · '+(p.k===1?'моно':'стерео'));
+});
+$('sOrigBtn').addEventListener('click',function(){
+  if(!song)return;
+  playSongBuffer(buildOriginalBuffer(),'оригинал');
+});
+$('sStopBtn').addEventListener('click',function(){stopPlay();$('sStatus').textContent='Остановлено. Двигай ползунки и слушай снова!';});
+
 
 /* инициализация */
 drawCanvas1();drawCanvas2();calc();updatePStatus();
