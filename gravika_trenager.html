@@ -1,0 +1,1086 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Пиксель и контур · Тренажёр задач</title>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700;800&family=Rubik:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  [hidden] { display: none !important; }
+
+  body {
+    background: linear-gradient(140deg, #eef4ff 0%, #fdf0ff 50%, #e8fbff 100%);
+    font-family: 'Rubik', sans-serif;
+    color: #1d2b3a;
+    padding: 2rem 1.2rem 6rem;
+    display: flex;
+    justify-content: center;
+    line-height: 1.55;
+  }
+  .wrap { max-width: 920px; width: 100%; }
+
+  /* ======= Шапка ======= */
+  .topbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 0.4rem;
+    flex-wrap: wrap;
+  }
+  .topbar h1 {
+    font-family: 'Montserrat', sans-serif;
+    font-weight: 800;
+    font-size: clamp(1.6rem, 3.6vw, 2.2rem);
+    background: linear-gradient(135deg, #2b3a8c, #1e8f9e);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    line-height: 1.1;
+  }
+  .btn-home-top {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    background: linear-gradient(135deg, #2fbf71, #1f9e58);
+    color: #fff;
+    padding: 0.65rem 1.3rem;
+    border-radius: 16px;
+    font-size: 0.95rem;
+    font-weight: 700;
+    text-decoration: none;
+    box-shadow: 0 4px 0 #157040;
+    border: 1px solid #6effb0;
+    transition: 0.15s;
+    white-space: nowrap;
+    font-family: 'Rubik', sans-serif;
+  }
+  .btn-home-top:hover { transform: translateY(-1px); box-shadow: 0 5px 0 #157040; }
+  .btn-home-top:active { transform: translateY(3px); box-shadow: 0 1px 0 #157040; }
+  .subtitle {
+    color: #4a5f78;
+    font-size: 1rem;
+    margin-bottom: 1.4rem;
+    font-weight: 500;
+  }
+
+  /* ======= Счёт ======= */
+  .score-bar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    flex-wrap: wrap;
+    background: #ffffffdd;
+    backdrop-filter: blur(10px);
+    border-radius: 20px;
+    padding: 0.9rem 1.4rem;
+    border: 1px solid #cfe2ff;
+    box-shadow: 0 10px 24px -12px rgba(20, 60, 120, 0.2);
+    margin-bottom: 1.4rem;
+  }
+  .score-label { font-weight: 600; color: #4a5f78; font-size: 0.95rem; }
+  .score-value {
+    font-family: 'Montserrat', sans-serif;
+    font-weight: 800;
+    color: #173a5e;
+    font-size: 1.15rem;
+    margin-left: 6px;
+  }
+  .score-value b { color: #15623b; }
+
+  /* ======= Карточки ======= */
+  .card {
+    background: #ffffffdd;
+    backdrop-filter: blur(10px);
+    border-radius: 26px;
+    padding: 1.7rem 1.9rem;
+    border: 1px solid #cfe2ff;
+    box-shadow: 0 14px 30px -14px rgba(20, 60, 120, 0.25);
+    position: relative;
+    overflow: hidden;
+    margin-bottom: 1.4rem;
+  }
+  .card::before {
+    content: "";
+    position: absolute;
+    top: 0; left: 0;
+    width: 100%; height: 5px;
+    background: linear-gradient(90deg, #a1c4fd, #c2e9fb);
+  }
+  .card.c-green::before { background: linear-gradient(90deg, #84fab0, #8fd3f4); }
+  .card.c-pink::before { background: linear-gradient(90deg, #fbc2eb, #a6c1ee); }
+  .card.c-orange::before { background: linear-gradient(90deg, #fccb90, #d57eeb); }
+  .card.c-purple::before { background: linear-gradient(90deg, #b06ab3, #4568dc); }
+  .card.c-cyan::before { background: linear-gradient(90deg, #a1c4fd, #84fab0); }
+
+  .sec-head {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding-bottom: 0.9rem;
+    border-bottom: 2px dashed #cdd9e5;
+    margin-bottom: 1.1rem;
+  }
+  .sec-badge {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 42px; height: 42px;
+    border-radius: 14px;
+    color: #fff;
+    font-family: 'Montserrat', sans-serif;
+    font-weight: 800;
+    font-size: 1.1rem;
+    box-shadow: 0 4px 0 rgba(0, 0, 0, 0.15);
+    flex-shrink: 0;
+  }
+  .b1 { background: linear-gradient(135deg, #4a90e2, #2a5f9e); }
+  .b2 { background: linear-gradient(135deg, #4a90e2, #2a5f9e); }
+  .b3 { background: linear-gradient(135deg, #4a90e2, #2a5f9e); }
+  .b4 { background: linear-gradient(135deg, #b06ab3, #4568dc); }
+  .b5 { background: linear-gradient(135deg, #b06ab3, #4568dc); }
+  .b6 { background: linear-gradient(135deg, #f2a03d, #d97a12); }
+  .b7 { background: linear-gradient(135deg, #b06ab3, #4568dc); }
+  .b8 { background: linear-gradient(135deg, #f2a03d, #d97a12); }
+  .b9 { background: linear-gradient(135deg, #2fbf71, #1e8a4f); }
+  .b-th { background: linear-gradient(135deg, #b06ab3, #4568dc); font-size: 1.2rem; }
+
+  .sec-title {
+    font-family: 'Montserrat', sans-serif;
+    font-weight: 800;
+    font-size: 1.15rem;
+    color: #173a5e;
+    line-height: 1.2;
+  }
+  .sec-title small {
+    display: block;
+    font-family: 'Rubik', sans-serif;
+    font-size: 0.83rem;
+    font-weight: 500;
+    color: #6b7f95;
+    margin-top: 2px;
+  }
+
+  .task-text {
+    font-size: 1.02rem;
+    color: #2c3e50;
+    margin-bottom: 0.9rem;
+    line-height: 1.55;
+  }
+  .task-text b { color: #0b4a7a; font-weight: 700; }
+  .task-text code {
+    background: #eef6ff;
+    padding: 0.1rem 0.5rem;
+    border-radius: 8px;
+    font-family: 'Montserrat', monospace;
+    font-weight: 700;
+    color: #0b4a7a;
+  }
+
+  /* ======= Строка ввода ======= */
+  .input-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    align-items: center;
+    margin-top: 0.6rem;
+  }
+  .unit { color: #4a5f78; font-size: 0.95rem; font-weight: 500; }
+
+  input[type="number"], input[type="text"] {
+    background: #fff;
+    border: 2px solid #bcd4f0;
+    color: #1d2b3a;
+    border-radius: 12px;
+    padding: 0.65rem 1rem;
+    font-size: 1rem;
+    font-family: 'Rubik', sans-serif;
+    width: 130px;
+    text-align: center;
+    outline: none;
+    transition: border-color 0.15s, box-shadow 0.15s;
+  }
+  input[type="text"] { width: 170px; text-align: left; }
+  input:focus {
+    border-color: #4a90e2;
+    box-shadow: 0 0 0 3px #4a90e233;
+  }
+  input.err { border-color: #fca5a5; background: #fff5f3; }
+  input.good { border-color: #86efac; background: #f0fdf4; }
+
+  /* ======= Кнопки ======= */
+  button {
+    font-family: 'Rubik', sans-serif;
+    font-weight: 700;
+    font-size: 0.95rem;
+    border: none;
+    border-radius: 14px;
+    padding: 0.7rem 1.3rem;
+    cursor: pointer;
+    transition: 0.12s;
+    white-space: nowrap;
+  }
+  button.primary {
+    background: linear-gradient(135deg, #2fbf71, #1f9e58);
+    color: #fff;
+    box-shadow: 0 4px 0 #157040;
+    border: 1px solid #6effb0;
+  }
+  button.primary:hover { transform: translateY(-1px); box-shadow: 0 5px 0 #157040; }
+  button.primary:active { transform: translateY(2px); box-shadow: 0 2px 0 #157040; }
+  button.secondary {
+    background: linear-gradient(135deg, #8899aa, #667788);
+    color: #fff;
+    box-shadow: 0 4px 0 #445566;
+    border: 1px solid #aabbcc;
+  }
+  button.secondary:hover { transform: translateY(-1px); box-shadow: 0 5px 0 #445566; }
+  button.secondary:active { transform: translateY(2px); box-shadow: 0 2px 0 #445566; }
+
+  /* ======= Обратная связь ======= */
+  .feedback {
+    margin-top: 0.9rem;
+    padding: 0.9rem 1.1rem;
+    border-radius: 14px;
+    font-size: 0.97rem;
+    line-height: 1.55;
+    display: none;
+  }
+  .feedback.ok {
+    display: block;
+    background: #e3f9ec;
+    border-left: 5px solid #2fbf71;
+    color: #15623b;
+  }
+  .feedback.bad {
+    display: block;
+    background: #ffefec;
+    border-left: 5px solid #e0644d;
+    color: #8a2c1c;
+  }
+  .feedback .solution {
+    margin-top: 0.6rem;
+    padding-top: 0.6rem;
+    border-top: 1px dashed rgba(0, 0, 0, 0.15);
+    color: #2c3e50;
+    font-size: 0.94rem;
+    line-height: 1.7;
+  }
+  .feedback .solution code {
+    background: #fff;
+    padding: 0.1rem 0.5rem;
+    border-radius: 6px;
+    font-family: 'Montserrat', monospace;
+    font-weight: 700;
+    color: #0b4a7a;
+    font-size: 0.92rem;
+  }
+
+  /* ======= Теория ======= */
+  .formula {
+    background: linear-gradient(135deg, #f0f7ff, #eef6ff);
+    border-left: 5px solid #4a90e2;
+    padding: 1rem 1.3rem;
+    border-radius: 14px;
+    margin: 0.9rem 0;
+  }
+  .formula .f-main {
+    font-family: 'Montserrat', sans-serif;
+    font-weight: 800;
+    font-size: 1.5rem;
+    color: #0b4a7a;
+    margin-bottom: 0.4rem;
+    letter-spacing: 0.02em;
+  }
+  .formula .f-main sup {
+    font-size: 1rem;
+    vertical-align: super;
+  }
+  .formula .f-desc {
+    font-size: 0.92rem;
+    color: #4a5f78;
+    line-height: 1.65;
+  }
+  .formula .f-desc b { color: #173a5e; }
+
+  .note {
+    background: #fff6e5;
+    border-left: 5px solid #f2a03d;
+    padding: 0.8rem 1.1rem;
+    border-radius: 12px;
+    font-size: 0.94rem;
+    color: #6b4408;
+    margin: 1rem 0;
+  }
+  .note code {
+    background: #fff;
+    padding: 0.1rem 0.5rem;
+    border-radius: 6px;
+    font-family: 'Montserrat', monospace;
+    font-weight: 700;
+    color: #7a4a0d;
+  }
+
+  .example {
+    background: #f9fcff;
+    border: 1px solid #dce8f5;
+    border-left: 4px solid #86efac;
+    border-radius: 12px;
+    padding: 0.9rem 1.2rem;
+    margin: 0.8rem 0;
+    font-size: 0.96rem;
+    color: #2c3e50;
+    line-height: 1.6;
+  }
+  .example .ex-title {
+    font-family: 'Montserrat', sans-serif;
+    font-weight: 800;
+    font-size: 0.85rem;
+    color: #15623b;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    margin-bottom: 0.4rem;
+  }
+  .example .ex-solution {
+    margin-top: 0.5rem;
+    padding-top: 0.5rem;
+    border-top: 1px dashed #cdd9e5;
+    color: #0b4a7a;
+    font-family: 'Montserrat', monospace;
+    font-size: 0.92rem;
+    line-height: 1.8;
+  }
+  .example .ex-solution b { color: #15623b; }
+
+  /* ======= RGB опции ======= */
+  .options {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    margin-top: 0.6rem;
+  }
+  .opt {
+    background: #f9fcff;
+    border: 2px solid #dce8f5;
+    border-radius: 12px;
+    padding: 0.75rem 1.1rem;
+    text-align: left;
+    color: #173a5e;
+    font-weight: 500;
+    font-size: 0.97rem;
+    cursor: pointer;
+    transition: 0.15s;
+  }
+  .opt:hover:not(:disabled) {
+    border-color: #4a90e2;
+    background: #f0f7ff;
+  }
+  .opt.ok { border-color: #86efac; background: #e3f9ec; font-weight: 600; }
+  .opt.bad { border-color: #fca5a5; background: #ffefec; font-weight: 600; }
+  .opt:disabled { cursor: default; opacity: 0.95; }
+
+  /* ======= Адаптив ======= */
+  @media (max-width: 700px) {
+    body { padding: 1.2rem 0.7rem 5rem; }
+    .card { padding: 1.3rem 1.15rem; }
+    input[type="number"], input[type="text"] { width: 110px; }
+    input[type="text"] { width: 150px; }
+    .btn-home-top .btn-home-txt { display: none; }
+    .btn-home-top { padding: 0.6rem 0.9rem; }
+    .btn-home-top::before { content: '🏠'; font-size: 1.1rem; }
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <!-- ============= ШАПКА ============= -->
+  <div class="topbar">
+    <h1>Пиксель и контур · тренажёр</h1>
+    <a href="index.html" class="btn-home-top" title="На главную">
+      <span class="btn-home-txt">На главную</span>
+      <span aria-hidden="true">🏠</span>
+    </a>
+  </div>
+  <p class="subtitle">Тренажёр задач по компьютерной графике · Информатика 6–7 класс</p>
+
+  <!-- ============= СЧЁТ ============= -->
+  <div class="score-bar">
+    <div>
+      <span class="score-label">Решено верно:</span>
+      <span class="score-value"><b id="scoreOk">0</b> из <b id="scoreAll">0</b></span>
+    </div>
+    <button class="secondary" onclick="resetScore()">↻ Сбросить счёт</button>
+  </div>
+
+  <!-- ============= ТЕОРИЯ ============= -->
+  <div class="card c-purple">
+    <div class="sec-head">
+      <div class="sec-badge b-th">📐</div>
+      <div class="sec-title">
+        Формулы объёма и цвета
+        <small>Памятка перед задачами</small>
+      </div>
+    </div>
+
+    <p class="task-text">Две главные формулы компьютерной графики. Через них решается большинство задач.</p>
+
+    <div class="formula">
+      <div class="f-main">V = k · i</div>
+      <div class="f-desc">
+        <b>V</b> — информационный объём изображения (в битах или байтах)<br>
+        <b>k</b> — количество пикселей в изображении<br>
+        <b>i</b> — глубина кодирования (бит на пиксель). Чаще всего это глубина цвета, но может быть и число уровней прозрачности, и другие характеристики.
+      </div>
+    </div>
+
+    <div class="formula">
+      <div class="f-main">N = 2<sup>i</sup></div>
+      <div class="f-desc">
+        <b>N</b> — максимальное количество цветов (или уровней прозрачности, если i отвечает за прозрачность)<br>
+        <b>i</b> — глубина цвета в битах
+      </div>
+    </div>
+
+    <div class="note">
+      💡 Если размеры картинки даны в дюймах и через <b>DPI / PPI</b>, то сначала считается
+      <code>k = (W · DPI) · (H · DPI)</code>, где W и H — в дюймах. Дальше та же формула
+      <code>V = k · i</code>. В задачах тренажёра k уже дано числом пикселей.
+    </div>
+
+    <h3 style="margin: 1.4rem 0 0.6rem; color:#173a5e; font-family:'Montserrat',sans-serif; font-size:1.05rem;">Примеры решений</h3>
+
+    <div class="example">
+      <div class="ex-title">Пример 1. Найти объём</div>
+      Изображение 400 пикселей, глубина цвета 8 бит. Найти объём в байтах.
+      <div class="ex-solution">
+        V = 400 · 8 = 3200 бит<br>
+        В байтах: 3200 ÷ 8 = <b>400 байт</b>
+      </div>
+    </div>
+
+    <div class="example">
+      <div class="ex-title">Пример 2. Найти количество пикселей</div>
+      Изображение занимает 512 байт, глубина цвета 4 бита. Найти k.
+      <div class="ex-solution">
+        V = 512 · 8 = 4096 бит<br>
+        k = V ÷ i = 4096 ÷ 4 = <b>1024 пикселя</b>
+      </div>
+    </div>
+
+    <div class="example">
+      <div class="ex-title">Пример 3. Найти глубину цвета</div>
+      Изображение 256 пикселей занимает 768 байт. Найти i.
+      <div class="ex-solution">
+        V = 768 · 8 = 6144 бит<br>
+        i = V ÷ k = 6144 ÷ 256 = <b>24 бита</b>
+      </div>
+    </div>
+
+    <div class="example">
+      <div class="ex-title">Пример 4. Найти количество цветов</div>
+      Глубина цвета 8 бит. Сколько цветов можно закодировать?
+      <div class="ex-solution">
+        N = 2⁸ = <b>256 цветов</b>
+      </div>
+    </div>
+
+    <div class="example">
+      <div class="ex-title">Пример 5. Найти глубину по количеству цветов</div>
+      В палитре 64 цвета. Сколько бит на пиксель?
+      <div class="ex-solution">
+        2^i = 64 → i = log₂(64) = <b>6 бит</b><br>
+        Проверка: 2⁶ = 64 ✓
+      </div>
+    </div>
+
+    <div class="example">
+      <div class="ex-title">Пример 6. Комбинированная задача</div>
+      Изображение занимает 1024 байта, палитра из 16 цветов. Найти k.
+      <div class="ex-solution">
+        Из N = 16 получаем: 2⁴ = 16 → i = 4 бита<br>
+        V = 1024 · 8 = 8192 бит<br>
+        k = 8192 ÷ 4 = <b>2048 пикселей</b>
+      </div>
+    </div>
+  </div>
+
+  <!-- ============= ЗАДАЧА 1 ============= -->
+  <div class="card c-green">
+    <div class="sec-head">
+      <div class="sec-badge b1">1</div>
+      <div class="sec-title">
+        V = k · i — найти объём
+        <small>Известны пиксели и глубина</small>
+      </div>
+    </div>
+    <div class="task-text" id="task1"></div>
+    <div class="input-row">
+      <span class="unit">Ответ:</span>
+      <input type="number" id="in1" placeholder="?" autocomplete="off">
+      <span class="unit">байт</span>
+      <button class="primary" onclick="check1()">Проверить</button>
+      <button class="secondary" onclick="gen1()">Другая задача</button>
+    </div>
+    <div class="feedback" id="fb1"></div>
+  </div>
+
+  <!-- ============= ЗАДАЧА 2 ============= -->
+  <div class="card c-cyan">
+    <div class="sec-head">
+      <div class="sec-badge b2">2</div>
+      <div class="sec-title">
+        V = k · i — найти k
+        <small>Сколько пикселей в изображении?</small>
+      </div>
+    </div>
+    <div class="task-text" id="task2"></div>
+    <div class="input-row">
+      <span class="unit">Ответ:</span>
+      <input type="number" id="in2" placeholder="?" autocomplete="off">
+      <span class="unit">пикселей</span>
+      <button class="primary" onclick="check2()">Проверить</button>
+      <button class="secondary" onclick="gen2()">Другая задача</button>
+    </div>
+    <div class="feedback" id="fb2"></div>
+  </div>
+
+  <!-- ============= ЗАДАЧА 3 ============= -->
+  <div class="card">
+    <div class="sec-head">
+      <div class="sec-badge b3">3</div>
+      <div class="sec-title">
+        V = k · i — найти i
+        <small>Глубина цвета в битах</small>
+      </div>
+    </div>
+    <div class="task-text" id="task3"></div>
+    <div class="input-row">
+      <span class="unit">Ответ:</span>
+      <input type="number" id="in3" placeholder="?" autocomplete="off">
+      <span class="unit">бит</span>
+      <button class="primary" onclick="check3()">Проверить</button>
+      <button class="secondary" onclick="gen3()">Другая задача</button>
+    </div>
+    <div class="feedback" id="fb3"></div>
+  </div>
+
+  <!-- ============= ЗАДАЧА 4 ============= -->
+  <div class="card c-purple">
+    <div class="sec-head">
+      <div class="sec-badge b4">4</div>
+      <div class="sec-title">
+        N = 2^i — найти количество цветов
+        <small>Известна глубина цвета</small>
+      </div>
+    </div>
+    <div class="task-text" id="task4"></div>
+    <div class="input-row">
+      <span class="unit">Ответ:</span>
+      <input type="number" id="in4" placeholder="?" autocomplete="off">
+      <span class="unit">цветов</span>
+      <button class="primary" onclick="check4()">Проверить</button>
+      <button class="secondary" onclick="gen4()">Другая задача</button>
+    </div>
+    <div class="feedback" id="fb4"></div>
+  </div>
+
+  <!-- ============= ЗАДАЧА 5 ============= -->
+  <div class="card c-purple">
+    <div class="sec-head">
+      <div class="sec-badge b5">5</div>
+      <div class="sec-title">
+        N = 2^i — найти глубину
+        <small>Сколько бит на пиксель?</small>
+      </div>
+    </div>
+    <div class="task-text" id="task5"></div>
+    <div class="input-row">
+      <span class="unit">Ответ:</span>
+      <input type="number" id="in5" placeholder="?" autocomplete="off">
+      <span class="unit">бит</span>
+      <button class="primary" onclick="check5()">Проверить</button>
+      <button class="secondary" onclick="gen5()">Другая задача</button>
+    </div>
+    <div class="feedback" id="fb5"></div>
+  </div>
+
+  <!-- ============= ЗАДАЧА 6 ============= -->
+  <div class="card c-orange">
+    <div class="sec-head">
+      <div class="sec-badge b6">6</div>
+      <div class="sec-title">
+        Комбинированная задача
+        <small>Объём + палитра → пиксели</small>
+      </div>
+    </div>
+    <div class="task-text" id="task6"></div>
+    <div class="input-row">
+      <span class="unit">Ответ:</span>
+      <input type="number" id="in6" placeholder="?" autocomplete="off">
+      <span class="unit">пикселей</span>
+      <button class="primary" onclick="check6()">Проверить</button>
+      <button class="secondary" onclick="gen6()">Другая задача</button>
+    </div>
+    <div class="feedback" id="fb6"></div>
+  </div>
+
+  <!-- ============= ЗАДАЧА 7: RGB ============= -->
+  <div class="card c-pink">
+    <div class="sec-head">
+      <div class="sec-badge b7">7</div>
+      <div class="sec-title">
+        Заказ на цвет
+        <small>Модель RGB</small>
+      </div>
+    </div>
+    <div class="task-text" id="task7"></div>
+    <div class="input-row">
+      <span class="unit">R:</span><input type="number" id="r7" min="0" max="255" placeholder="0–255">
+      <span class="unit">G:</span><input type="number" id="g7" min="0" max="255" placeholder="0–255">
+      <span class="unit">B:</span><input type="number" id="b7" min="0" max="255" placeholder="0–255">
+      <button class="primary" onclick="check7()">Проверить</button>
+      <button class="secondary" onclick="gen7()">Другой заказ</button>
+    </div>
+    <div class="feedback" id="fb7"></div>
+  </div>
+
+  <!-- ============= ЗАДАЧА 8: HEX ============= -->
+  <div class="card c-orange">
+    <div class="sec-head">
+      <div class="sec-badge b8">8</div>
+      <div class="sec-title">
+        HEX-код цвета
+        <small>Перевод RGB ↔ HEX</small>
+      </div>
+    </div>
+    <div class="task-text" id="task8"></div>
+    <div class="input-row">
+      <input type="text" id="in8" placeholder="#RRGGBB или пара" autocomplete="off">
+      <button class="primary" onclick="check8()">Проверить</button>
+      <button class="secondary" onclick="gen8()">Другая задача</button>
+    </div>
+    <div class="feedback" id="fb8"></div>
+  </div>
+
+  <!-- ============= ЗАДАЧА 9: ТЕСТ ============= -->
+  <div class="card c-green">
+    <div class="sec-head">
+      <div class="sec-badge b9">9</div>
+      <div class="sec-title">
+        Проверь себя
+        <small>Теоретические вопросы</small>
+      </div>
+    </div>
+    <div class="task-text" id="task9"></div>
+    <div class="options" id="opts9"></div>
+    <div class="feedback" id="fb9"></div>
+  </div>
+
+</div>
+
+<script>
+'use strict';
+const $ = id => document.getElementById(id);
+const pick = arr => arr[Math.floor(Math.random() * arr.length)];
+const K_VALUES = [8,16,24,32,48,64,96,128,160,192,256,320,384,512,640,800,1024];
+const I_VALUES = [1,2,4,8,16,24];
+const I_SMALL = [1,2,3,4,5,6,8,10,16];
+
+let scoreOk = 0, scoreAll = 0;
+function bump(ok) {
+  scoreAll++;
+  if (ok) scoreOk++;
+  $('scoreOk').textContent = scoreOk;
+  $('scoreAll').textContent = scoreAll;
+}
+function resetScore() {
+  scoreOk = 0; scoreAll = 0;
+  $('scoreOk').textContent = 0;
+  $('scoreAll').textContent = 0;
+  gen1(); gen2(); gen3(); gen4(); gen5(); gen6(); gen7(); gen8(); gen9();
+}
+function paint(el, ok) {
+  el.classList.remove('err','good');
+  void el.offsetWidth;
+  el.classList.add(ok ? 'good' : 'err');
+}
+function showFb(id, ok, html) {
+  const el = $(id);
+  el.className = 'feedback ' + (ok ? 'ok' : 'bad');
+  el.innerHTML = html;
+}
+
+/* ============================================================
+   Задача 1 — найти объём V = k · i
+============================================================ */
+let t1 = null;
+function gen1() {
+  const i = pick(I_VALUES);
+  const k = pick(K_VALUES);
+  const Vbits = k * i;
+  const Vbytes = Vbits / 8;
+  t1 = { k, i, Vbits, Vbytes };
+  $('task1').innerHTML =
+    `Изображение содержит <b>${k}</b> пикселей, глубина цвета <b>${i} бит</b> на пиксель.
+     Найди информационный объём в <b>байтах</b>.`;
+  const inp = $('in1');
+  inp.value = ''; inp.className = '';
+  $('fb1').className = 'feedback';
+  $('fb1').innerHTML = '';
+}
+function check1() {
+  const v = parseFloat($('in1').value.replace(',','.'));
+  const ok = !isNaN(v) && Math.abs(v - t1.Vbytes) < 0.01;
+  bump(ok); paint($('in1'), ok);
+  if (ok) showFb('fb1', true, '✅ <b>Верно!</b> Отличная работа.');
+  else showFb('fb1', false, `❌ Не совсем. Правильное решение:<div class="solution">
+    V = k · i = <code>${t1.k} · ${t1.i} = ${t1.Vbits} бит</code><br>
+    В байтах: <code>${t1.Vbits} ÷ 8 = ${t1.Vbytes}</code>
+  </div>`);
+}
+
+/* ============================================================
+   Задача 2 — найти k
+============================================================ */
+let t2 = null;
+function gen2() {
+  const i = pick(I_VALUES);
+  const k = pick(K_VALUES);
+  const Vbits = k * i;
+  const Vbytes = Vbits / 8;
+  t2 = { k, i, Vbits, Vbytes };
+  $('task2').innerHTML =
+    `Изображение с глубиной цвета <b>${i} бит</b> занимает <b>${Vbytes} байт</b>.
+     Сколько в нём <b>пикселей</b>?`;
+  const inp = $('in2');
+  inp.value = ''; inp.className = '';
+  $('fb2').className = 'feedback';
+  $('fb2').innerHTML = '';
+}
+function check2() {
+  const v = parseFloat($('in2').value.replace(',','.'));
+  const ok = !isNaN(v) && Math.abs(v - t2.k) < 0.01;
+  bump(ok); paint($('in2'), ok);
+  if (ok) showFb('fb2', true, '✅ <b>Верно!</b> Отличная работа.');
+  else showFb('fb2', false, `❌ Не совсем. Правильное решение:<div class="solution">
+    Переводим объём в биты: <code>V = ${t2.Vbytes} · 8 = ${t2.Vbits} бит</code><br>
+    k = V ÷ i = <code>${t2.Vbits} ÷ ${t2.i} = ${t2.k}</code> пикселей
+  </div>`);
+}
+
+/* ============================================================
+   Задача 3 — найти i
+============================================================ */
+let t3 = null;
+function gen3() {
+  const i = pick(I_VALUES);
+  const k = pick(K_VALUES);
+  const Vbits = k * i;
+  const Vbytes = Vbits / 8;
+  t3 = { k, i, Vbits, Vbytes };
+  $('task3').innerHTML =
+    `Изображение из <b>${k}</b> пикселей занимает <b>${Vbytes} байт</b>.
+     Найди глубину цвета в <b>битах</b>.`;
+  const inp = $('in3');
+  inp.value = ''; inp.className = '';
+  $('fb3').className = 'feedback';
+  $('fb3').innerHTML = '';
+}
+function check3() {
+  const v = parseFloat($('in3').value.replace(',','.'));
+  const ok = !isNaN(v) && Math.abs(v - t3.i) < 0.01;
+  bump(ok); paint($('in3'), ok);
+  if (ok) showFb('fb3', true, '✅ <b>Верно!</b> Отличная работа.');
+  else showFb('fb3', false, `❌ Не совсем. Правильное решение:<div class="solution">
+    Переводим объём в биты: <code>V = ${t3.Vbytes} · 8 = ${t3.Vbits} бит</code><br>
+    i = V ÷ k = <code>${t3.Vbits} ÷ ${t3.k} = ${t3.i}</code> бит
+  </div>`);
+}
+
+/* ============================================================
+   Задача 4 — найти N = 2^i
+============================================================ */
+let t4 = null;
+function gen4() {
+  const i = pick(I_SMALL);
+  const N = Math.pow(2, i);
+  t4 = { i, N };
+  $('task4').innerHTML =
+    `Глубина цвета <b>${i} бит</b>. Сколько максимум <b>различных цветов</b>
+     можно закодировать в такой палитре?`;
+  const inp = $('in4');
+  inp.value = ''; inp.className = '';
+  $('fb4').className = 'feedback';
+  $('fb4').innerHTML = '';
+}
+function check4() {
+  const v = parseFloat($('in4').value.replace(',','.'));
+  const ok = !isNaN(v) && Math.abs(v - t4.N) < 0.01;
+  bump(ok); paint($('in4'), ok);
+  if (ok) showFb('fb4', true, '✅ <b>Верно!</b> Отличная работа.');
+  else showFb('fb4', false, `❌ Не совсем. Правильное решение:<div class="solution">
+    N = 2^i = <code>2^${t4.i} = ${t4.N}</code> цветов
+  </div>`);
+}
+
+/* ============================================================
+   Задача 5 — найти i по N
+============================================================ */
+let t5 = null;
+function gen5() {
+  const i = pick([2,3,4,5,6,8,10]);
+  const N = Math.pow(2, i);
+  t5 = { i, N };
+  $('task5').innerHTML =
+    `В палитре рисунка ровно <b>${N}</b> цветов. Сколько <b>бит</b>
+     нужно отвести на один пиксель?`;
+  const inp = $('in5');
+  inp.value = ''; inp.className = '';
+  $('fb5').className = 'feedback';
+  $('fb5').innerHTML = '';
+}
+function check5() {
+  const v = parseFloat($('in5').value.replace(',','.'));
+  const ok = !isNaN(v) && Math.abs(v - t5.i) < 0.01;
+  bump(ok); paint($('in5'), ok);
+  if (ok) showFb('fb5', true, '✅ <b>Верно!</b> Отличная работа.');
+  else showFb('fb5', false, `❌ Не совсем. Правильное решение:<div class="solution">
+    Ищем степень двойки: <code>2^${t5.i} = ${t5.N}</code><br>
+    Значит i = <code>${t5.i}</code> бит.
+  </div>`);
+}
+
+/* ============================================================
+   Задача 6 — комбинированная
+============================================================ */
+let t6 = null;
+function gen6() {
+  const i = pick([2,4,8]);
+  const N = Math.pow(2, i);
+  const k = pick(K_VALUES);
+  const Vbits = k * i;
+  const Vbytes = Vbits / 8;
+  t6 = { i, N, k, Vbits, Vbytes };
+  $('task6').innerHTML =
+    `Изображение занимает <b>${Vbytes} байт</b>, а его палитра содержит
+     <b>${N}</b> цветов. Сколько <b>пикселей</b> в изображении?`;
+  const inp = $('in6');
+  inp.value = ''; inp.className = '';
+  $('fb6').className = 'feedback';
+  $('fb6').innerHTML = '';
+}
+function check6() {
+  const v = parseFloat($('in6').value.replace(',','.'));
+  const ok = !isNaN(v) && Math.abs(v - t6.k) < 0.01;
+  bump(ok); paint($('in6'), ok);
+  if (ok) showFb('fb6', true, '✅ <b>Верно!</b> Отличная работа.');
+  else showFb('fb6', false, `❌ Не совсем. Правильное решение:<div class="solution">
+    Из N = ${t6.N} находим глубину: <code>2^${t6.i} = ${t6.N} → i = ${t6.i} бит</code><br>
+    Переводим объём в биты: <code>V = ${t6.Vbytes} · 8 = ${t6.Vbits} бит</code><br>
+    k = V ÷ i = <code>${t6.Vbits} ÷ ${t6.i} = ${t6.k}</code> пикселей
+  </div>`);
+}
+
+/* ============================================================
+   Задача 7 — RGB
+============================================================ */
+const COLOR_JOBS = [
+  { name: 'чистый красный',      rgb: [255,0,0] },
+  { name: 'чистый зелёный',      rgb: [0,255,0] },
+  { name: 'чистый синий',        rgb: [0,0,255] },
+  { name: 'белый',               rgb: [255,255,255] },
+  { name: 'чёрный',              rgb: [0,0,0] },
+  { name: 'жёлтый',              rgb: [255,255,0] },
+  { name: 'голубой (циан)',      rgb: [0,255,255] },
+  { name: 'розовый (маджента)',  rgb: [255,0,255] },
+  { name: 'средне-серый',        rgb: [128,128,128] },
+  { name: 'оранжевый',           rgb: [255,128,0] }
+];
+let t7 = null;
+function gen7() {
+  const t = pick(COLOR_JOBS);
+  t7 = t;
+  $('task7').innerHTML =
+    `Смешай свет так, чтобы получился цвет: <b>${t.name}</b>.<br>
+     <span style="display:inline-block; width:36px; height:22px; border-radius:6px;
+       border:1px solid rgba(0,0,0,.25); vertical-align:-6px;
+       background:rgb(${t.rgb.join(',')});"></span>
+     Введи значения каналов R, G, B (от 0 до 255).`;
+  ['r7','g7','b7'].forEach(id => { $(id).value = ''; $(id).className = ''; });
+  $('fb7').className = 'feedback';
+  $('fb7').innerHTML = '';
+}
+function check7() {
+  const vals = ['r7','g7','b7'].map(id => parseFloat($(id).value));
+  const ok = vals.every((v,idx) => v === t7.rgb[idx]);
+  bump(ok);
+  ['r7','g7','b7'].forEach(id => paint($(id), ok));
+  if (ok) showFb('fb7', true, '✅ <b>Верно!</b> Точное попадание в цвет.');
+  else showFb('fb7', false, `❌ Не совсем. Правильный ответ для «${t7.name}»:<div class="solution">
+    R = <code>${t7.rgb[0]}</code>, G = <code>${t7.rgb[1]}</code>, B = <code>${t7.rgb[2]}</code>
+  </div>`);
+}
+
+/* ============================================================
+   Задача 8 — HEX
+============================================================ */
+const HEX_COLORS = [
+  { hex:'#FF0000', rgb:[255,0,0],     name:'красный' },
+  { hex:'#00FF00', rgb:[0,255,0],     name:'зелёный' },
+  { hex:'#0000FF', rgb:[0,0,255],     name:'синий' },
+  { hex:'#FFFFFF', rgb:[255,255,255], name:'белый' },
+  { hex:'#000000', rgb:[0,0,0],       name:'чёрный' },
+  { hex:'#FF8000', rgb:[255,128,0],   name:'оранжевый' },
+  { hex:'#808080', rgb:[128,128,128], name:'серый' }
+];
+let t8 = null;
+function gen8() {
+  const mode = pick(['decode','encode']);
+  const c = pick(HEX_COLORS);
+  if (mode === 'decode') {
+    const pair = pick([['R',c.hex.slice(1,3)],['G',c.hex.slice(3,5)],['B',c.hex.slice(5,7)]]);
+    const dec = parseInt(pair[1], 16);
+    t8 = { mode, ans: String(dec), q:
+      `Код цвета — <b style="color:rgb(${c.rgb.join(',')})">${c.hex}</b> (${c.name}).
+       Какое <b>десятичное число</b> кодирует канал ${pair[0]}?`,
+      sol: `Пара «${pair[1]}» — шестнадцатеричное число.<br>
+            <code>${parseInt(pair[1][0],16)} × 16 + ${parseInt(pair[1][1],16)} = ${dec}</code>`
+    };
+  } else {
+    const ch = pick([['R',c.rgb[0]],['G',c.rgb[1]],['B',c.rgb[2]]]);
+    const hx = ch[1].toString(16).toUpperCase().padStart(2,'0');
+    t8 = { mode, ans: hx, q:
+      `Канал ${ch[0]} цвета равен <b>${ch[1]}</b>. Запиши его в виде
+       <b>двух шестнадцатеричных цифр</b> (без #, например 80).`,
+      sol: `${ch[1]} = ${Math.floor(ch[1]/16)} · 16 + ${ch[1]%16}<br>
+            Первая цифра «${hx[0]}» = ${Math.floor(ch[1]/16)}, вторая «${hx[1]}» = ${ch[1]%16}.<br>
+            Ответ: <code>${hx}</code>`
+    };
+  }
+  $('task8').innerHTML = t8.q;
+  const inp = $('in8');
+  inp.value = ''; inp.className = '';
+  $('fb8').className = 'feedback';
+  $('fb8').innerHTML = '';
+}
+function check8() {
+  const inp = $('in8');
+  const v = inp.value.trim().replace('#','').toUpperCase();
+  let ok = false;
+  if (t8.mode === 'encode') {
+    ok = v === t8.ans;
+  } else {
+    ok = !isNaN(parseInt(v, 16)) && parseInt(v, 16) === parseInt(t8.ans, 10);
+  }
+  bump(ok); paint(inp, ok);
+  if (ok) showFb('fb8', true, '✅ <b>Верно!</b> Отличная работа.');
+  else showFb('fb8', false, `❌ Не совсем. Правильное решение:<div class="solution">${t8.sol}</div>`);
+}
+
+/* ============================================================
+   Задача 9 — тест
+============================================================ */
+const INFO_TASKS = [
+  { q: 'Из чего состоит растровое изображение?',
+    opts: ['Из пикселей — цветных квадратиков','Из математических формул','Из отдельных геометрических фигур'],
+    a: 0,
+    e: 'Растр хранит цвет каждой клетки-пикселя. Формулы и фигуры — это про векторную графику.' },
+  { q: 'Что произойдёт с растровым рисунком при сильном увеличении?',
+    opts: ['Станет зернистым — пиксели станут заметны','Останется таким же чётким','Потемнеет'],
+    a: 0,
+    e: 'При увеличении каждая клетка растягивается, появляется «лестница» из пикселей. Новых деталей не появляется.' },
+  { q: 'Почему векторный логотип можно печатать и на значке, и на большом баннере?',
+    opts: ['Контуры фигур пересчитываются под любой размер','Он весит меньше всех форматов','Принтер сам дорисовывает пиксели'],
+    a: 0,
+    e: 'Вектор хранит описание фигур, и программа строит контур заново для любого масштаба.' },
+  { q: 'Что означают буквы RGB?',
+    opts: ['Red, Green, Blue — красный, зелёный, синий','Read, Grow, Blend','Размер, Градиент, Баланс'],
+    a: 0,
+    e: 'RGB — это свет трёх «фонариков» экрана. Смешивая их яркости, получаем любой цвет.' },
+  { q: 'Какое значение может принимать каждый канал R, G, B?',
+    opts: ['От 0 до 255','От 1 до 100','От −255 до 255'],
+    a: 0,
+    e: 'Канал — это число от 0 (выключен) до 255 (максимум). На канал отведено 8 бит, а 2^8 = 256.' },
+  { q: 'Что получится, если все три канала RGB равны, например 120;120;120?',
+    opts: ['Оттенок серого','Жёлтый цвет','Зелёный цвет'],
+    a: 0,
+    e: 'Равные каналы — это серый. 0;0;0 — чёрный, 255;255;255 — белый.' },
+  { q: 'Каким кодом записывается чистый красный цвет в RGB?',
+    opts: ['255; 0; 0','0; 255; 0','255; 255; 0'],
+    a: 0,
+    e: 'Горит только красный канал на максимум. 255;255;0 — это жёлтый.' },
+  { q: 'Что такое глубина цвета?',
+    opts: ['Число бит, отведённых на один пиксель','Размер изображения в сантиметрах','Количество пикселей в строке'],
+    a: 0,
+    e: 'Глубина цвета — сколько бит памяти тратится на один пиксель. 1 бит — 2 цвета, 8 бит — 256.' },
+  { q: 'Сколько бит в одном байте?',
+    opts: ['8 бит','16 бит','4 бита'],
+    a: 0,
+    e: '1 байт = 8 бит. Поэтому 8-битный пиксель весит ровно 1 байт.' },
+  { q: 'Сколько различных цветов можно закодировать 4 битами?',
+    opts: ['16','4','256'],
+    a: 0,
+    e: 'Каждый бит удваивает число вариантов: 2^4 = 16 цветов.' },
+  { q: 'Что означает пара FF в коде цвета HEX?',
+    opts: ['Число 255','Число 15','Букву F дважды'],
+    a: 0,
+    e: 'В HEX каждая пара — шестнадцатеричное число: F = 15, значит FF = 15 × 16 + 15 = 255.' },
+  { q: 'Какой формат лучше подходит для хранения фотографии леса с сотнями оттенков?',
+    opts: ['Растровый (например, JPEG)','Векторный (SVG)','Только текстовый'],
+    a: 0,
+    e: 'Фото состоит из множества мелких деталей и плавных переходов — их удобно хранить пикселями.' },
+  { q: 'Что хранит векторная графика вместо пикселей?',
+    opts: ['Описание фигур: координаты, радиусы, цвета','Таблицу цветов всех клеток','Только чёрно-белую маску'],
+    a: 0,
+    e: 'Например, солнце задано центром, радиусом и цветом — рисунок строится заново при каждом масштабе.' },
+  { q: 'Сколько бит занимает пиксель, если рисунок использует ровно 256 цветов?',
+    opts: ['8 бит','256 бит','1 бит'],
+    a: 0,
+    e: '2^8 = 256, значит на пиксель нужно 8 бит (1 байт).' },
+  { q: 'Наименьший элемент растрового изображения, у которого есть свой цвет, — это…',
+    opts: ['Пиксель','Контур','Канал'],
+    a: 0,
+    e: 'Пиксель — одна клетка растра. Контур — линия фигуры, канал — составляющая цвета.' }
+];
+function shuffle(a) {
+  const x = a.slice();
+  for (let i = x.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [x[i], x[j]] = [x[j], x[i]];
+  }
+  return x;
+}
+let t9 = null;
+function gen9() {
+  const t = pick(INFO_TASKS);
+  const order = shuffle(t.opts.map((_,i) => i));
+  t9 = { t, order };
+  $('task9').innerHTML = t.q;
+  $('opts9').innerHTML = order.map((idx, k) =>
+    `<button class="opt" onclick="pick9(${k},${idx})">${t.opts[idx]}</button>`
+  ).join('');
+  $('fb9').className = 'feedback';
+  $('fb9').innerHTML = '';
+}
+function pick9(k, idx) {
+  const { t, order } = t9;
+  const ok = idx === t.a;
+  bump(ok);
+  const btns = $('opts9').querySelectorAll('button');
+  btns.forEach((b, i) => {
+    b.disabled = true;
+    if (order[i] === t.a) b.classList.add('ok');
+    else if (i === k && !ok) b.classList.add('bad');
+  });
+  if (ok) showFb('fb9', true, `✅ <b>Верно!</b><div class="solution">${t.e}</div>`);
+  else showFb('fb9', false, `❌ Не совсем.<div class="solution">${t.e}</div>`);
+}
+
+/* ============= СТАРТ ============= */
+gen1(); gen2(); gen3(); gen4(); gen5(); gen6(); gen7(); gen8(); gen9();
+</script>
+</body>
+</html>
