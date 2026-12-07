@@ -1,0 +1,911 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Сокращение дробей — степени и выражения</title>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700;800&family=Rubik:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    background: linear-gradient(140deg, #eef4ff 0%, #f9f0ff 50%, #e8fbff 100%);
+    font-family: 'Rubik', sans-serif;
+    color: #1d2b3a;
+    padding: 2rem 1.2rem 6rem;
+    display: flex;
+    justify-content: center;
+    line-height: 1.55;
+  }
+  .wrap { max-width: 920px; width: 100%; }
+
+  /* ===== Шапка ===== */
+  .topbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 0.4rem;
+    flex-wrap: wrap;
+  }
+  .topbar h1 {
+    font-family: 'Montserrat', sans-serif;
+    font-weight: 800;
+    font-size: clamp(1.6rem, 3.6vw, 2.2rem);
+    background: linear-gradient(135deg, #2b3a8c, #1e8f9e);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    line-height: 1.1;
+  }
+  .btn-home {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    background: linear-gradient(135deg, #2fbf71, #1f9e58);
+    color: #fff;
+    padding: 0.65rem 1.3rem;
+    border-radius: 16px;
+    font-size: 0.95rem;
+    font-weight: 700;
+    text-decoration: none;
+    box-shadow: 0 4px 0 #157040;
+    border: 1px solid #6effb0;
+    transition: 0.15s;
+    white-space: nowrap;
+    font-family: 'Rubik', sans-serif;
+  }
+  .btn-home:hover { transform: translateY(-1px); box-shadow: 0 5px 0 #157040; }
+  .btn-home:active { transform: translateY(3px); box-shadow: 0 1px 0 #157040; }
+  .btn-home:focus-visible { outline: 3px solid #be80e6; outline-offset: 2px; }
+  .subtitle {
+    color: #4a5f78;
+    font-size: 1rem;
+    margin-bottom: 1.6rem;
+    font-weight: 500;
+  }
+
+  /* ===== Карточки ===== */
+  .card {
+    background: #ffffffdd;
+    backdrop-filter: blur(10px);
+    border-radius: 26px;
+    padding: 1.7rem 1.9rem;
+    border: 1px solid #cfe2ff;
+    box-shadow: 0 14px 30px -14px rgba(20, 60, 120, 0.25);
+    position: relative;
+    overflow: hidden;
+    margin-bottom: 1.4rem;
+  }
+  .card::before {
+    content: "";
+    position: absolute;
+    top: 0; left: 0;
+    width: 100%; height: 5px;
+    background: linear-gradient(90deg, #a1c4fd, #c2e9fb);
+  }
+  .card.c-theory::before { background: linear-gradient(90deg, #a1c4fd, #c2e9fb); }
+  .card.c-game::before   { background: linear-gradient(90deg, #84fab0, #8fd3f4); }
+
+  .sec-head {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding-bottom: 0.9rem;
+    border-bottom: 2px dashed #cdd9e5;
+    margin-bottom: 1.1rem;
+  }
+  .sec-badge {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 42px; height: 42px;
+    border-radius: 14px;
+    color: #fff;
+    font-family: 'Montserrat', sans-serif;
+    font-weight: 800;
+    font-size: 1.15rem;
+    box-shadow: 0 4px 0 rgba(0, 0, 0, 0.15);
+    flex-shrink: 0;
+  }
+  .b1 { background: linear-gradient(135deg, #4a90e2, #2a5f9e); }
+  .b2 { background: linear-gradient(135deg, #2fbf71, #1e8a4f); }
+  .sec-title {
+    font-family: 'Montserrat', sans-serif;
+    font-weight: 800;
+    font-size: 1.2rem;
+    color: #173a5e;
+    line-height: 1.2;
+  }
+  .sec-title small {
+    display: block;
+    font-family: 'Rubik', sans-serif;
+    font-size: 0.85rem;
+    font-weight: 500;
+    color: #6b7f95;
+    margin-top: 2px;
+  }
+
+  /* ===== Теория ===== */
+  .theory h3 {
+    font-family: 'Montserrat', sans-serif;
+    font-weight: 700;
+    font-size: 1.05rem;
+    color: #173a5e;
+    margin: 1.2rem 0 0.5rem;
+  }
+  .theory p { margin: 0.5rem 0; color: #2c3e50; font-size: 0.98rem; }
+  .theory b { color: #0b4a7a; }
+
+  .rule {
+    background: #eef6ff;
+    border-left: 5px solid #4a90e2;
+    border-radius: 10px;
+    padding: 0.8rem 1.1rem;
+    margin: 0.9rem 0;
+    font-size: 0.96rem;
+    color: #173a5e;
+  }
+  .rule b { color: #0b4a7a; }
+
+  .warning {
+    background: #fff6e5;
+    border-left: 5px solid #f2a03d;
+    border-radius: 10px;
+    padding: 0.8rem 1.1rem;
+    margin: 0.9rem 0;
+    font-size: 0.94rem;
+    color: #6b4408;
+    line-height: 1.7;
+  }
+  .warning b { color: #92400e; }
+
+  .example-box {
+    background: #f9fcff;
+    border: 1px solid #dce8f5;
+    border-radius: 14px;
+    padding: 1rem 1.2rem;
+    margin: 0.9rem 0;
+    text-align: center;
+    font-size: 1.1rem;
+  }
+
+  .crossed { position: relative; color: #d9544d; }
+  .crossed::after {
+    content: ""; position: absolute; left: -3px; right: -3px; top: 50%;
+    height: 2px; background: #d9544d; transform: rotate(-18deg); border-radius: 2px;
+  }
+  .crossed-note { color: #d9544d; font-weight: 600; font-size: 0.95em; }
+  .kept { color: #15623b; font-weight: 600; }
+
+  .base-crossed { position: relative; color: #d9544d; }
+  .base-crossed::after {
+    content: ""; position: absolute; left: -2px; right: -2px; top: 50%;
+    height: 2px; background: #d9544d; transform: rotate(-18deg); border-radius: 2px;
+  }
+
+  .frac {
+    display: inline-flex;
+    flex-direction: column;
+    align-items: center;
+    vertical-align: middle;
+    margin: 0 3px;
+    font-size: 1.1em;
+    position: relative;
+  }
+  .frac .num, .frac .den { padding: 0 4px; line-height: 1.15; }
+  .frac .num { border-bottom: 2px solid currentColor; }
+
+  .big-frac { font-size: 1.7rem; margin: 0 12px; }
+
+  .pow { display: inline-block; }
+  .pow sup { font-size: 0.65em; vertical-align: super; line-height: 0; }
+
+  hr.sep { border: none; border-top: 1px dashed #c5d5e4; margin: 1.2rem 0; }
+
+  .hint-list {
+    margin: 8px 0 0;
+    padding-left: 20px;
+    color: #173a5e;
+    font-size: 0.95rem;
+  }
+  .hint-list li { margin: 4px 0; }
+
+  .power-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 12px 0;
+    font-size: 0.94rem;
+  }
+  .power-table th, .power-table td {
+    border: 1px solid #dce8f5;
+    padding: 8px 10px;
+    text-align: center;
+  }
+  .power-table th {
+    background: #eef6ff;
+    color: #173a5e;
+    font-family: 'Montserrat', sans-serif;
+    font-weight: 700;
+  }
+  .power-table td { background: #fff; }
+  .power-table td sup { font-size: 0.7em; }
+
+  /* ===== Уровни ===== */
+  .progress-info {
+    text-align: center;
+    color: #4a5f78;
+    font-size: 0.95rem;
+    margin-bottom: 1rem;
+    font-weight: 500;
+  }
+
+  .fraction-task {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    font-size: 1.9rem;
+    flex-wrap: wrap;
+    margin: 1.1rem 0;
+  }
+  .fraction-task input {
+    width: 68px;
+    height: 48px;
+    font-size: 1.25rem;
+    text-align: center;
+    border: 2px solid #bcd4f0;
+    border-radius: 12px;
+    outline: none;
+    font-family: 'Rubik', sans-serif;
+    font-weight: 600;
+    color: #1d2b3a;
+    background: #fff;
+    transition: 0.15s;
+  }
+  .fraction-task input:focus {
+    border-color: #4a90e2;
+    box-shadow: 0 0 0 3px #4a90e233;
+  }
+  .fraction-task input.correct { border-color: #86efac; background: #f0fdf4; }
+  .fraction-task input.wrong   { border-color: #fca5a5; background: #fff5f3; }
+
+  .task-fraction {
+    display: inline-flex;
+    flex-direction: column;
+    align-items: center;
+    font-size: 1.4rem;
+  }
+  .task-fraction .num, .task-fraction .den { padding: 2px 10px; line-height: 1.1; }
+  .task-fraction .num { border-bottom: 3px solid #1d2b3a; }
+
+  .expr {
+    font-size: 1.15rem;
+    font-family: 'Montserrat', monospace;
+    font-weight: 600;
+    color: #0b4a7a;
+  }
+  .expr sup { font-size: 0.65em; vertical-align: super; line-height: 0; }
+
+  .input-help {
+    text-align: center;
+    color: #6b7f95;
+    font-size: 0.85rem;
+    margin-top: 6px;
+  }
+  .input-help code {
+    background: #eef6ff;
+    padding: 2px 6px;
+    border-radius: 4px;
+    color: #0b4a7a;
+    font-family: 'Montserrat', monospace;
+    font-weight: 700;
+  }
+
+  /* ===== Кнопка проверки ===== */
+  button.check-btn {
+    background: linear-gradient(135deg, #2fbf71, #1f9e58);
+    color: #fff;
+    border: none;
+    padding: 0.85rem 2rem;
+    font-size: 1.05rem;
+    border-radius: 16px;
+    cursor: pointer;
+    transition: 0.1s;
+    font-weight: 700;
+    font-family: 'Rubik', sans-serif;
+    box-shadow: 0 5px 0 #157040;
+    display: block;
+    width: 100%;
+    margin-top: 1rem;
+  }
+  button.check-btn:hover:not(:disabled) { transform: translateY(-1px); box-shadow: 0 6px 0 #157040; }
+  button.check-btn:active:not(:disabled) { transform: translateY(3px); box-shadow: 0 2px 0 #157040; }
+  button.check-btn:disabled { background: #b8c4d0; box-shadow: 0 5px 0 #8a98a6; cursor: default; transform: none; }
+
+  /* ===== Feedback ===== */
+  .feedback {
+    margin-top: 1rem;
+    padding: 0.9rem 1.1rem;
+    border-radius: 14px;
+    font-weight: 500;
+    display: none;
+    line-height: 1.55;
+    font-size: 0.96rem;
+  }
+  .feedback.show { display: block; animation: fadeIn 0.25s ease-out; }
+  .feedback.success {
+    background: #e3f9ec;
+    color: #15623b;
+    border-left: 5px solid #2fbf71;
+  }
+  .feedback.error {
+    background: #ffefec;
+    color: #8a2c1c;
+    border-left: 5px solid #e0644d;
+  }
+  .feedback.hint {
+    background: #fff6e5;
+    color: #6b4408;
+    border-left: 5px solid #f2a03d;
+  }
+  @keyframes fadeIn { from { opacity: 0; transform: translateY(-4px); } to { opacity: 1; transform: none; } }
+
+  .badge-done {
+    display: none;
+    text-align: center;
+    font-size: 1.05rem;
+    color: #15623b;
+    background: #e3f9ec;
+    border: 1px solid #86efac;
+    border-radius: 16px;
+    padding: 1.1rem;
+    margin-top: 1rem;
+    font-weight: 600;
+  }
+  .badge-done.show { display: block; animation: fadeIn 0.3s ease-out; }
+
+  .actions { text-align: center; margin-top: 10px; }
+
+  /* ===== Адаптив ===== */
+  @media (max-width: 700px) {
+    body { padding: 1.2rem 0.7rem 5rem; }
+    .card { padding: 1.3rem 1.15rem; }
+    .fraction-task { font-size: 1.5rem; }
+    .big-frac { font-size: 1.3rem; margin: 0 6px; }
+    .btn-home .btn-home-txt { display: none; }
+    .btn-home { padding: 0.6rem 0.9rem; }
+    .btn-home::before { content: '🏠'; font-size: 1.1rem; }
+    .sec-title { font-size: 1.05rem; }
+    .theory h3 { font-size: 1rem; }
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <!-- ===== Шапка ===== -->
+  <div class="topbar">
+    <h1>✂️ Сокращение дробей</h1>
+    <a href="index.html" class="btn-home" title="На главную">
+      <span class="btn-home-txt">На главную</span>
+      <span aria-hidden="true">🏠</span>
+    </a>
+  </div>
+  <p class="subtitle">Теория с зачёркиванием + 40 уровней: числа, ряды, выражения и степени</p>
+
+  <!-- ================= ТЕОРИЯ ================= -->
+  <div class="card c-theory">
+    <div class="sec-head">
+      <div class="sec-badge b1">📖</div>
+      <div class="sec-title">
+        Теория
+        <small>Как сокращать дроби</small>
+      </div>
+    </div>
+
+    <div class="theory">
+      <p><b>Сократить дробь</b> — значит разделить её числитель и знаменатель на одно и то же число (общий делитель), не равное нулю. Величина дроби при этом не меняется.</p>
+
+      <div class="rule">
+        <b>Основное свойство дроби:</b><br>
+        <span style="font-size:1.1em">
+          <span class="frac"><span class="num">a</span><span class="den">b</span></span>
+          =
+          <span class="frac"><span class="num">a : k</span><span class="den">b : k</span></span>
+        </span>
+        — если <i>a</i> и <i>b</i> делятся на <i>k</i> (k ≠ 0).
+      </div>
+
+      <p>При записи сокращения удобно <b>зачёркивать</b> исходные числа и <b>подписывать рядом результат деления</b>.</p>
+
+      <h3>Пример 1. Сократим 12/18</h3>
+      <div class="example-box">
+        <span class="frac big-frac">
+          <span class="num"><span class="crossed">12</span><sup class="crossed-note">:6 = 2</sup></span>
+          <span class="den"><span class="crossed">18</span><sub class="crossed-note">:6 = 3</sub></span>
+        </span>
+        <span style="font-size:1.5rem">=</span>
+        <span class="frac big-frac">
+          <span class="num kept">2</span>
+          <span class="den kept">3</span>
+        </span>
+      </div>
+
+      <hr class="sep">
+
+      <h3>Пример 2. Числовой ряд (последовательное сокращение)</h3>
+      <div class="example-box" style="line-height:2.4">
+        <span class="frac big-frac">
+          <span class="num"><span class="crossed">48</span><sup class="crossed-note">:2 = 24</sup></span>
+          <span class="den"><span class="crossed">72</span><sub class="crossed-note">:2 = 36</sub></span>
+        </span>
+        <span style="font-size:1.5rem">=</span>
+        <span class="frac big-frac">
+          <span class="num"><span class="crossed">24</span><sup class="crossed-note">:2 = 12</sup></span>
+          <span class="den"><span class="crossed">36</span><sub class="crossed-note">:2 = 18</sub></span>
+        </span>
+        <span style="font-size:1.5rem">=</span>
+        <span class="frac big-frac">
+          <span class="num kept">2</span>
+          <span class="den kept">3</span>
+        </span>
+      </div>
+
+      <hr class="sep">
+
+      <h3>Пример 3. Выражения: сокращаем множители</h3>
+      <div class="example-box" style="line-height:2.4">
+        <span class="frac big-frac">
+          <span class="num"><span class="crossed">2</span> · <span class="crossed">3</span> · 5</span>
+          <span class="den"><span class="crossed">2</span> · <span class="crossed">3</span> · 7</span>
+        </span>
+        <span style="font-size:1.5rem">=</span>
+        <span class="frac big-frac">
+          <span class="num kept">5</span>
+          <span class="den kept">7</span>
+        </span>
+      </div>
+
+      <hr class="sep">
+
+      <h3>🔥 Пример 4. Буквенное сокращение со степенями</h3>
+      <p>При делении степеней с <b>одинаковым основанием</b> показатели <b>вычитаются</b>:</p>
+
+      <div class="rule" style="text-align:center;font-size:1.15em">
+        a<sup>m</sup> : a<sup>n</sup> = a<sup>m−n</sup> &nbsp;&nbsp;(a ≠ 0)
+      </div>
+
+      <p>Поэтому в дроби одинаковые основания сокращаются, а от степени остаётся <b>разность показателей</b>. Если показатели равны — множитель исчезает совсем (a<sup>0</sup> = 1).</p>
+
+      <div class="example-box" style="line-height:2.4">
+        <span class="frac big-frac">
+          <span class="num"><span class="base-crossed">a<sup>5</sup></span> · <span class="base-crossed">b<sup>3</sup></span></span>
+          <span class="den"><span class="base-crossed">a<sup>2</sup></span> · <span class="base-crossed">b<sup>3</sup></span></span>
+        </span>
+        <span style="font-size:1.5rem">=</span>
+        <span class="frac big-frac">
+          <span class="num kept">a<sup>3</sup></span>
+          <span class="den kept">1</span>
+        </span>
+        <span style="font-size:1.3rem;margin-left:8px">= a<sup>3</sup></span>
+      </div>
+      <p style="text-align:left">Разбор: a<sup>5</sup>/a<sup>2</sup> = a<sup>5−2</sup> = a<sup>3</sup>. Множители b<sup>3</sup> и b<sup>3</sup> одинаковы — они полностью сокращаются (b<sup>3−3</sup> = b<sup>0</sup> = 1).</p>
+
+      <div class="example-box" style="line-height:2.4">
+        <span class="frac big-frac">
+          <span class="num"><span class="base-crossed">x<sup>4</sup></span> · y<sup>2</sup></span>
+          <span class="den"><span class="base-crossed">x<sup>7</sup></span> · z</span>
+        </span>
+        <span style="font-size:1.5rem">=</span>
+        <span class="frac big-frac">
+          <span class="num kept">y<sup>2</sup></span>
+          <span class="den kept">x<sup>3</sup> · z</span>
+        </span>
+      </div>
+      <p style="text-align:left">Разбор: x<sup>4</sup>/x<sup>7</sup> = 1/x<sup>7−4</sup> = 1/x<sup>3</sup> (степень «переезжает» в знаменатель). y<sup>2</sup> и z сокращать не с чем — они остаются.</p>
+
+      <div class="warning">
+        <b>⚠️ Важно:</b> сокращать можно только <b>множители</b> с одинаковым основанием, а не слагаемые!<br>
+        <span class="frac"><span class="num">a + b</span><span class="den">a + c</span></span>
+        — «a» здесь слагаемое, зачёркивать нельзя.<br>
+        А вот <span class="frac"><span class="num">a · b</span><span class="den">a · c</span></span> = <span class="frac"><span class="num">b</span><span class="den">c</span></span> — можно.
+      </div>
+
+      <h3>📋 Таблица: как меняются степени</h3>
+      <table class="power-table">
+        <tr><th>Было</th><th>Действие</th><th>Стало</th></tr>
+        <tr><td>a<sup>5</sup> / a<sup>2</sup></td><td>5 − 2 = 3</td><td>a<sup>3</sup> (числитель)</td></tr>
+        <tr><td>a<sup>2</sup> / a<sup>5</sup></td><td>5 − 2 = 3</td><td>1 / a<sup>3</sup> (знаменатель)</td></tr>
+        <tr><td>a<sup>4</sup> / a<sup>4</sup></td><td>4 − 4 = 0</td><td>1 (исчезает)</td></tr>
+        <tr><td>a<sup>2</sup> / a<sup>6</sup></td><td>6 − 2 = 4</td><td>1 / a<sup>4</sup></td></tr>
+        <tr><td>b<sup>1</sup> / b<sup>3</sup></td><td>3 − 1 = 2</td><td>1 / b<sup>2</sup></td></tr>
+      </table>
+
+      <div class="rule">
+        <b>Как найти общий делитель?</b>
+        <ul class="hint-list">
+          <li>Признак делимости на 2 — число чётное.</li>
+          <li>На 3 — сумма цифр делится на 3.</li>
+          <li>На 5 — оканчивается на 0 или 5.</li>
+          <li>На 9 — сумма цифр делится на 9.</li>
+          <li>На 10 — оканчивается на 0.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <!-- ================= УРОВНИ ================= -->
+  <div class="card c-game" id="game">
+    <div class="sec-head">
+      <div class="sec-badge b2">🎯</div>
+      <div class="sec-title">
+        Тренажёр: сократи дробь
+        <small>40 уровней · числа, ряды, выражения, степени</small>
+      </div>
+    </div>
+
+    <p class="progress-info" id="progressInfo"></p>
+    <div id="taskArea"></div>
+
+    <div class="actions">
+      <button class="check-btn" id="checkBtn" onclick="checkAnswer()">Проверить</button>
+    </div>
+
+    <div class="feedback" id="feedback"></div>
+    <div class="badge-done" id="badgeDone"></div>
+  </div>
+
+</div>
+
+<script>
+/* ================================================================
+   ДАННЫЕ УРОВНЕЙ
+   ================================================================ */
+const levels = [
+  { type: "number", num: 6,  den: 8,  answer: [3, 4],  hint: "Оба числа делятся на 2." },
+  { type: "number", num: 10, den: 15, answer: [2, 3],  hint: "Оба делятся на 5." },
+  { type: "number", num: 9,  den: 12, answer: [3, 4],  hint: "Сумма цифр делится на 3." },
+  { type: "number", num: 14, den: 21, answer: [2, 3],  hint: "Общий множитель — 7." },
+  { type: "number", num: 8,  den: 12, answer: [2, 3],  hint: "Сократи на 2, потом ещё раз на 2." },
+  { type: "number", num: 15, den: 20, answer: [3, 4],  hint: "Оба делятся на 5." },
+  { type: "number", num: 12, den: 18, answer: [2, 3],  hint: "НОД(12, 18) = 6." },
+
+  { type: "number", num: 18, den: 24, answer: [3, 4],  hint: "Сократи на 6." },
+  { type: "number", num: 25, den: 40, answer: [5, 8],  hint: "Оба делятся на 5." },
+  { type: "number", num: 16, den: 40, answer: [2, 5],  hint: "Сократи на 8." },
+  { type: "number", num: 21, den: 28, answer: [3, 4],  hint: "Общий множитель — 7." },
+  { type: "number", num: 36, den: 48, answer: [3, 4],  hint: "НОД(36, 48) = 12." },
+  { type: "number", num: 45, den: 60, answer: [3, 4],  hint: "НОД = 15." },
+  { type: "number", num: 27, den: 36, answer: [3, 4],  hint: "Оба делятся на 9." },
+  { type: "number", num: 32, den: 48, answer: [2, 3],  hint: "НОД(32, 48) = 16." },
+  { type: "number", num: 42, den: 56, answer: [3, 4],  hint: "Общий множитель — 14." },
+
+  { type: "series", steps: [[48,72],[24,36],[12,18]], answer: [2,3], hint: "Сокращай: :2, :2, :6. Итог — 2/3." },
+  { type: "series", steps: [[60,90],[30,45],[10,15]], answer: [2,3], hint: ":2 → :3 → :5. Итог — 2/3." },
+  { type: "series", steps: [[72,96],[36,48],[18,24]], answer: [3,4], hint: ":2 → :2 → :6. Итог — 3/4." },
+  { type: "series", steps: [[80,120],[40,60],[20,30]], answer: [2,3], hint: ":2 → :2 → :10. Итог — 2/3." },
+  { type: "series", steps: [[54,72],[27,36],[9,12]], answer: [3,4], hint: ":2 → :3 → :3. Итог — 3/4." },
+  { type: "series", steps: [[100,150],[50,75],[10,15]], answer: [2,3], hint: ":2 → :5 → :5. Итог — 2/3." },
+
+  { type: "expr", numExpr: "2 · 3 · 5", denExpr: "2 · 3 · 7", answer: ["5","7"], hint: "Сократи 2 и 3. Останется 5/7." },
+  { type: "expr", numExpr: "3 · 4 · 5", denExpr: "3 · 4 · 9", answer: ["5","9"], hint: "Сократи 3 и 4. Останется 5/9." },
+  { type: "expr", numExpr: "2 · 5 · 7", denExpr: "2 · 5 · 11", answer: ["7","11"], hint: "Сократи 2 и 5. Останется 7/11." },
+  { type: "expr", numExpr: "a · b · c", denExpr: "a · c · d", answer: ["b","d"], hint: "Сократи a и c. Останется b/d." },
+  { type: "expr", numExpr: "x · y · 3", denExpr: "x · y · 5", answer: ["3","5"], hint: "Сократи x и y. Останется 3/5." },
+  { type: "expr", numExpr: "2 · 2 · 3 · 5", denExpr: "2 · 3 · 3 · 5", answer: ["2","3"], hint: "Сократи одну 2, одну 3 и 5. Останется 2/3." },
+  { type: "expr", numExpr: "4 · 6 · 2", denExpr: "8 · 3 · 2", answer: ["1","1"], hint: "Разложи: 4=2·2, 6=2·3, 8=2·2·2. Всё сокращается — 1/1." },
+  { type: "expr", numExpr: "m · n · 4", denExpr: "m · n · 6", answer: ["2","3"], hint: "Сократи m, n и 4/6 на 2. Останется 2/3." },
+
+  { type: "power", numExpr: "a<sup>5</sup>", denExpr: "a<sup>2</sup>", answer: ["a^3","1"],
+    hint: "a⁵/a² = a⁵⁻² = a³. Знаменатель станет 1." },
+  { type: "power", numExpr: "x<sup>4</sup>", denExpr: "x<sup>7</sup>", answer: ["1","x^3"],
+    hint: "x⁴/x⁷ = 1/x⁷⁻⁴ = 1/x³. Степень уходит в знаменатель." },
+  { type: "power", numExpr: "b<sup>6</sup>", denExpr: "b<sup>6</sup>", answer: ["1","1"],
+    hint: "b⁶/b⁶ = b⁰ = 1. Дробь равна 1." },
+  { type: "power", numExpr: "a<sup>5</sup> · b<sup>3</sup>", denExpr: "a<sup>2</sup> · b<sup>3</sup>", answer: ["a^3","1"],
+    hint: "a⁵/a² = a³, b³/b³ = 1. Останется a³/1." },
+  { type: "power", numExpr: "x<sup>4</sup> · y<sup>2</sup>", denExpr: "x<sup>7</sup> · z", answer: ["y^2","x^3 · z"],
+    hint: "x⁴/x⁷ = 1/x³. y² и z не сокращаются. Ответ: y²/(x³·z)." },
+  { type: "power", numExpr: "m<sup>3</sup> · n<sup>5</sup>", denExpr: "m<sup>3</sup> · n<sup>2</sup>", answer: ["n^3","1"],
+    hint: "m³/m³ = 1, n⁵/n² = n³. Останется n³/1." },
+  { type: "power", numExpr: "a<sup>2</sup> · c<sup>4</sup>", denExpr: "a<sup>5</sup> · c<sup>2</sup>", answer: ["c^2","a^3"],
+    hint: "a²/a⁵ = 1/a³, c⁴/c² = c². Ответ: c²/a³." },
+  { type: "power", numExpr: "x<sup>8</sup> · y<sup>3</sup>", denExpr: "x<sup>5</sup> · y<sup>7</sup>", answer: ["x^3","y^4"],
+    hint: "x⁸/x⁵ = x³, y³/y⁷ = 1/y⁴. Ответ: x³/y⁴." },
+  { type: "power", numExpr: "p<sup>4</sup> · q<sup>6</sup>", denExpr: "p<sup>2</sup> · q<sup>6</sup> · r", answer: ["p^2","r"],
+    hint: "p⁴/p² = p², q⁶/q⁶ = 1, r остаётся. Ответ: p²/r." },
+  { type: "power", numExpr: "2 · a<sup>5</sup> · b<sup>2</sup>", denExpr: "4 · a<sup>2</sup> · b<sup>5</sup>", answer: ["a^3","2 · b^3"],
+    hint: "2/4 = 1/2, a⁵/a² = a³, b²/b⁵ = 1/b³. Ответ: a³/(2·b³)." }
+];
+
+let current = 0;
+let mistakes = 0;
+let solved = false;
+let hintShown = false;
+
+const taskArea   = document.getElementById('taskArea');
+const feedbackEl = document.getElementById('feedback');
+const checkBtn   = document.getElementById('checkBtn');
+const badgeDone  = document.getElementById('badgeDone');
+const progressEl = document.getElementById('progressInfo');
+
+function normalizePower(str) {
+  if (!str) return "";
+  let s = str.toLowerCase().replace(/\s+/g, "");
+  s = s.replace(/[·*]/g, "");
+  const supMap = { '⁰':'0','¹':'1','²':'2','³':'3','⁴':'4','⁵':'5','⁶':'6','⁷':'7','⁸':'8','⁹':'9' };
+  s = s.replace(/[⁰¹²³⁴⁵⁶⁷⁸⁹]+/g, m => '^' + m.split('').map(c => supMap[c]).join(''));
+  s = s.replace(/([a-z])\^?(\d+)/g, '$1^$2');
+  s = s.replace(/([a-z])\^0/g, '1');
+  s = s.replace(/([a-z])\^1\b/g, '$1');
+  return s;
+}
+
+function canonicalPower(str) {
+  let s = normalizePower(str);
+  if (s === "" || s === "0") return "1";
+  if (s === "1") return "1";
+  let tokens = s.match(/[a-z]\^\d+|[a-z]|\d+/g) || [s];
+  let map = {};
+  let numbers = [];
+  tokens.forEach(t => {
+    let m = t.match(/^([a-z])(?:\^(\d+))?$/);
+    if (m) {
+      let base = m[1], exp = m[2] ? parseInt(m[2], 10) : 1;
+      map[base] = (map[base] || 0) + exp;
+    } else if (/^\d+$/.test(t)) {
+      numbers.push(t);
+    }
+  });
+  let letterPart = Object.keys(map).sort().map(b => map[b] === 1 ? b : `${b}^${map[b]}`).join("·");
+  let numPart = numbers.length ? numbers.join("·") : "";
+  let result = [numPart, letterPart].filter(Boolean).join("·");
+  if (!result) result = "1";
+  return result;
+}
+
+function powerEqual(userStr, correctStr) {
+  return canonicalPower(userStr) === canonicalPower(correctStr);
+}
+
+function renderLevel() {
+  if (current >= levels.length) {
+    taskArea.innerHTML = "<p style='text-align:center;font-size:1.05rem;color:#15623b;font-weight:600'>🎉 Все 40 уровней пройдены! Отличная работа!</p>";
+    checkBtn.style.display = 'none';
+    progressEl.textContent = "";
+    badgeDone.className = 'badge-done show';
+    badgeDone.textContent = '🏆 Поздравляем! Ты освоил сокращение дробей, включая степени!';
+    return;
+  }
+
+  const L = levels[current];
+  mistakes = 0;
+  solved = false;
+  hintShown = false;
+  feedbackEl.className = 'feedback';
+  feedbackEl.textContent = '';
+  badgeDone.className = 'badge-done';
+  checkBtn.disabled = false;
+  checkBtn.textContent = 'Проверить';
+  checkBtn.style.display = '';
+
+  const typeLabel = L.type === 'series' ? ' (числовой ряд)'
+                  : L.type === 'expr'   ? ' (выражение)'
+                  : L.type === 'power'  ? ' (степени)'
+                  : '';
+  progressEl.textContent = `Уровень ${current + 1} из ${levels.length}${typeLabel}`;
+
+  if (L.type === 'number') {
+    taskArea.innerHTML = `
+      <div class="fraction-task">
+        <div class="task-fraction">
+          <span class="num">${L.num}</span>
+          <span class="den">${L.den}</span>
+        </div>
+        <span style="font-size:1.6rem">=</span>
+        <div class="task-fraction">
+          <input type="number" id="inpNum" placeholder="?" min="1">
+          <span class="den" style="border-top:3px solid #1d2b3a; padding-top:2px"></span>
+        </div>
+      </div>
+      <div class="fraction-task" style="margin-top:-10px">
+        <div class="task-fraction" style="visibility:hidden">
+          <span class="num">${L.num}</span>
+          <span class="den">${L.den}</span>
+        </div>
+        <span style="font-size:1.6rem;visibility:hidden">=</span>
+        <div class="task-fraction">
+          <span class="num" style="border-bottom:3px solid #1d2b3a; padding-bottom:2px"></span>
+          <input type="number" id="inpDen" placeholder="?" min="1">
+        </div>
+      </div>
+    `;
+  }
+
+  else if (L.type === 'series') {
+    let chain = '';
+    L.steps.forEach(s => {
+      chain += `<span class="frac big-frac"><span class="num">${s[0]}</span><span class="den">${s[1]}</span></span>`;
+      chain += `<span style="font-size:1.4rem;margin:0 6px">=</span>`;
+    });
+    chain += `<span class="frac big-frac">
+        <span class="num"><input type="number" id="inpNum" placeholder="?" min="1" style="width:70px;height:44px;font-size:1.2rem;text-align:center;border:2px solid #bcd4f0;border-radius:10px;font-family:'Rubik',sans-serif;font-weight:600"></span>
+        <span class="den"><input type="number" id="inpDen" placeholder="?" min="1" style="width:70px;height:44px;font-size:1.2rem;text-align:center;border:2px solid #bcd4f0;border-radius:10px;font-family:'Rubik',sans-serif;font-weight:600"></span>
+      </span>`;
+    taskArea.innerHTML = `
+      <p style="text-align:center;color:#4a5f78;margin-bottom:8px;font-size:0.95rem">Продолжи числовой ряд — введи конечную несократимую дробь:</p>
+      <div class="fraction-task" style="flex-wrap:wrap;line-height:2.2">${chain}</div>
+    `;
+  }
+
+  else if (L.type === 'expr') {
+    taskArea.innerHTML = `
+      <div class="fraction-task">
+        <div class="task-fraction">
+          <span class="num expr">${L.numExpr}</span>
+          <span class="den expr">${L.denExpr}</span>
+        </div>
+        <span style="font-size:1.6rem">=</span>
+        <div class="task-fraction">
+          <input type="text" id="inpNum" placeholder="?" style="width:90px">
+          <span class="den" style="border-top:3px solid #1d2b3a; padding-top:2px"></span>
+        </div>
+      </div>
+      <div class="fraction-task" style="margin-top:-10px">
+        <div class="task-fraction" style="visibility:hidden">
+          <span class="num expr">${L.numExpr}</span>
+          <span class="den expr">${L.denExpr}</span>
+        </div>
+        <span style="font-size:1.6rem;visibility:hidden">=</span>
+        <div class="task-fraction">
+          <span class="num" style="border-bottom:3px solid #1d2b3a; padding-bottom:2px"></span>
+          <input type="text" id="inpDen" placeholder="?" style="width:90px">
+        </div>
+      </div>
+      <p class="input-help">Вводи числа или буквы</p>
+    `;
+  }
+
+  else if (L.type === 'power') {
+    taskArea.innerHTML = `
+      <div class="fraction-task">
+        <div class="task-fraction">
+          <span class="num expr">${L.numExpr}</span>
+          <span class="den expr">${L.denExpr}</span>
+        </div>
+        <span style="font-size:1.6rem">=</span>
+        <div class="task-fraction">
+          <input type="text" id="inpNum" placeholder="?" style="width:110px">
+          <span class="den" style="border-top:3px solid #1d2b3a; padding-top:2px"></span>
+        </div>
+      </div>
+      <div class="fraction-task" style="margin-top:-10px">
+        <div class="task-fraction" style="visibility:hidden">
+          <span class="num expr">${L.numExpr}</span>
+          <span class="den expr">${L.denExpr}</span>
+        </div>
+        <span style="font-size:1.6rem;visibility:hidden">=</span>
+        <div class="task-fraction">
+          <span class="num" style="border-bottom:3px solid #1d2b3a; padding-bottom:2px"></span>
+          <input type="text" id="inpDen" placeholder="?" style="width:110px">
+        </div>
+      </div>
+      <p class="input-help">
+        Пиши степени как <code>a^3</code> или <code>a3</code>. Единицу — как <code>1</code>.
+      </p>
+    `;
+  }
+
+  setTimeout(() => document.getElementById('inpNum')?.focus(), 50);
+}
+
+function checkAnswer() {
+  if (solved) return;
+
+  const L = levels[current];
+  const numInput = document.getElementById('inpNum');
+  const denInput = document.getElementById('inpDen');
+
+  if (L.type === 'expr') {
+    const uNum = (numInput.value || '').trim().toLowerCase();
+    const uDen = (denInput.value || '').trim().toLowerCase();
+    if (!uNum || !uDen) { showFeedback('error', 'Введи оба значения.'); return; }
+    const cNum = String(L.answer[0]).toLowerCase();
+    const cDen = String(L.answer[1]).toLowerCase();
+    const numOk = uNum === cNum;
+    const denOk = uDen === cDen;
+    numInput.classList.toggle('correct', numOk);
+    numInput.classList.toggle('wrong', !numOk);
+    denInput.classList.toggle('correct', denOk);
+    denInput.classList.toggle('wrong', !denOk);
+    if (numOk && denOk) {
+      solved = true; checkBtn.disabled = true;
+      showFeedback('success', `✅ Верно! ${L.answer[0]}/${L.answer[1]}.`);
+      setTimeout(() => { current++; renderLevel(); }, 1400);
+      return;
+    }
+    mistakes++;
+    showFeedback('error', '❌ Не совсем. Проверь, все ли одинаковые множители сокращены.');
+    if (mistakes >= 1 && !hintShown) setTimeout(() => { if (!solved) { hintShown = true; showFeedback('hint', '💡 ' + L.hint, true); } }, 900);
+    if (mistakes >= 3) setTimeout(() => { if (!solved) showFeedback('hint', `💡 Ответ: ${L.answer[0]}/${L.answer[1]}.`); }, 1500);
+    return;
+  }
+
+  if (L.type === 'power') {
+    const uNum = numInput.value || '';
+    const uDen = denInput.value || '';
+    if (!uNum.trim() || !uDen.trim()) { showFeedback('error', 'Введи оба выражения.'); return; }
+    const numOk = powerEqual(uNum, L.answer[0]);
+    const denOk = powerEqual(uDen, L.answer[1]);
+    numInput.classList.toggle('correct', numOk);
+    numInput.classList.toggle('wrong', !numOk);
+    denInput.classList.toggle('correct', denOk);
+    denInput.classList.toggle('wrong', !denOk);
+    if (numOk && denOk) {
+      solved = true; checkBtn.disabled = true;
+      showFeedback('success', `✅ Верно! Ответ: ${L.answer[0]}/${L.answer[1]}.`);
+      setTimeout(() => { current++; renderLevel(); }, 1400);
+      return;
+    }
+    mistakes++;
+    showFeedback('error', '❌ Не совсем. Проверь показатели: при делении степеней с одинаковым основанием показатели вычитаются.');
+    if (mistakes >= 1 && !hintShown) setTimeout(() => { if (!solved) { hintShown = true; showFeedback('hint', '💡 ' + L.hint, true); } }, 900);
+    if (mistakes >= 3) setTimeout(() => { if (!solved) showFeedback('hint', `💡 Напомню: a<sup>m</sup>/a<sup>n</sup> = a<sup>m−n</sup>. Ответ: ${L.answer[0]}/${L.answer[1]}.`); }, 1500);
+    if (mistakes >= 5) setTimeout(() => { if (!solved) showFeedback('hint', `💡 Введи: числитель <code>${L.answer[0]}</code>, знаменатель <code>${L.answer[1]}</code>.`); }, 1500);
+    return;
+  }
+
+  const userNum = parseInt(numInput.value, 10);
+  const userDen = parseInt(denInput.value, 10);
+  if (isNaN(userNum) || isNaN(userDen) || userNum <= 0 || userDen <= 0) {
+    showFeedback('error', 'Введи оба числа (целые положительные).');
+    return;
+  }
+  const correctNum = L.answer[0];
+  const correctDen = L.answer[1];
+  const numOk = userNum === correctNum;
+  const denOk = userDen === correctDen;
+
+  let startNum, startDen;
+  if (L.type === 'series') { startNum = L.steps[0][0]; startDen = L.steps[0][1]; }
+  else { startNum = L.num; startDen = L.den; }
+  const valueOk = userNum * startDen === userDen * startNum;
+
+  numInput.classList.toggle('correct', numOk);
+  numInput.classList.toggle('wrong', !numOk);
+  denInput.classList.toggle('correct', denOk);
+  denInput.classList.toggle('wrong', !denOk);
+
+  if (numOk && denOk) {
+    solved = true; checkBtn.disabled = true;
+    showFeedback('success', `✅ Верно! ${startNum}/${startDen} = ${correctNum}/${correctDen}.`);
+    setTimeout(() => { current++; renderLevel(); }, 1400);
+    return;
+  }
+
+  mistakes++;
+  if (!valueOk) {
+    showFeedback('error', '❌ Дроби не равны. Нужно делить числитель и знаменатель на <b>одно и то же</b> число.');
+  } else {
+    showFeedback('error', '❌ Значение верное, но дробь не сокращена до конца. Найди больший общий делитель.');
+  }
+  if (mistakes >= 1 && !hintShown) setTimeout(() => { if (!solved) { hintShown = true; showFeedback('hint', '💡 Подсказка: ' + L.hint, true); } }, 900);
+  if (mistakes >= 3) setTimeout(() => { if (!solved) showFeedback('hint', `💡 НОД(${startNum}, ${startDen}) — раздели на него.`); }, 1500);
+  if (mistakes >= 5) setTimeout(() => { if (!solved) showFeedback('hint', `💡 Ответ: ${startNum}/${startDen} = ${L.answer[0]}/${L.answer[1]}.`); }, 1500);
+}
+
+function showFeedback(type, text, append) {
+  feedbackEl.className = 'feedback show ' + type;
+  if (append) feedbackEl.innerHTML += '<br>' + text;
+  else feedbackEl.innerHTML = text;
+}
+
+document.addEventListener('keydown', e => {
+  if (e.key === 'Enter') checkAnswer();
+});
+
+renderLevel();
+</script>
+</body>
+</html>
