@@ -1,0 +1,1133 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Отношения — математика 6 класс</title>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700;800&family=Rubik:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    background: linear-gradient(140deg, #eef4ff 0%, #f9f0ff 50%, #e8fbff 100%);
+    font-family: 'Rubik', sans-serif;
+    color: #1d2b3a;
+    padding: 2rem 1.2rem 6rem;
+    display: flex;
+    justify-content: center;
+    line-height: 1.55;
+    min-height: 100vh;
+  }
+  .wrap { max-width: 1000px; width: 100%; }
+
+  /* ===== Шапка ===== */
+  .topbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 0.4rem;
+    flex-wrap: wrap;
+  }
+  .topbar h1 {
+    font-family: 'Montserrat', sans-serif;
+    font-weight: 800;
+    font-size: clamp(1.6rem, 3.6vw, 2.2rem);
+    background: linear-gradient(135deg, #2b3a8c, #1e8f9e);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    line-height: 1.1;
+  }
+  .btn-home {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    background: linear-gradient(135deg, #2fbf71, #1f9e58);
+    color: #fff;
+    padding: 0.65rem 1.3rem;
+    border-radius: 16px;
+    font-size: 0.95rem;
+    font-weight: 700;
+    text-decoration: none;
+    box-shadow: 0 4px 0 #157040;
+    border: 1px solid #6effb0;
+    transition: 0.15s;
+    white-space: nowrap;
+    font-family: 'Rubik', sans-serif;
+  }
+  .btn-home:hover { transform: translateY(-1px); box-shadow: 0 5px 0 #157040; }
+  .btn-home:active { transform: translateY(3px); box-shadow: 0 1px 0 #157040; }
+  .btn-home:focus-visible { outline: 3px solid #be80e6; outline-offset: 2px; }
+  .subtitle {
+    color: #4a5f78;
+    font-size: 1rem;
+    margin-bottom: 1.4rem;
+    font-weight: 500;
+  }
+
+  /* ===== Верхнее меню ===== */
+  .nav-tabs {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+    margin-bottom: 1.6rem;
+  }
+  .nav-tab {
+    background: #ffffffdd;
+    backdrop-filter: blur(8px);
+    border: 2px solid #cfe2ff;
+    border-radius: 14px;
+    padding: 0.6rem 1.15rem;
+    font-family: 'Rubik', sans-serif;
+    font-weight: 600;
+    font-size: 0.95rem;
+    color: #173a5e;
+    cursor: pointer;
+    transition: 0.15s;
+  }
+  .nav-tab:hover { border-color: #4a90e2; background: #f0f7ff; }
+
+  /* ===== Карточки ===== */
+  .card {
+    background: #ffffffdd;
+    backdrop-filter: blur(10px);
+    border-radius: 26px;
+    padding: 1.7rem 1.9rem;
+    border: 1px solid #cfe2ff;
+    box-shadow: 0 14px 30px -14px rgba(20, 60, 120, 0.25);
+    position: relative;
+    overflow: hidden;
+    margin-bottom: 1.4rem;
+  }
+  .card::before {
+    content: "";
+    position: absolute;
+    top: 0; left: 0;
+    width: 100%; height: 5px;
+    background: linear-gradient(90deg, #a1c4fd, #c2e9fb);
+  }
+  .card.c-theory::before  { background: linear-gradient(90deg, #a1c4fd, #c2e9fb); }
+  .card.c-methods::before { background: linear-gradient(90deg, #b06ab3, #8b5cf6); }
+  .card.c-train::before   { background: linear-gradient(90deg, #84fab0, #2fbf71); }
+
+  .sec-head {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding-bottom: 0.9rem;
+    border-bottom: 2px dashed #cdd9e5;
+    margin-bottom: 1.1rem;
+  }
+  .sec-badge {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 42px; height: 42px;
+    border-radius: 14px;
+    color: #fff;
+    font-family: 'Montserrat', sans-serif;
+    font-weight: 800;
+    font-size: 1.15rem;
+    box-shadow: 0 4px 0 rgba(0, 0, 0, 0.15);
+    flex-shrink: 0;
+  }
+  .b1 { background: linear-gradient(135deg, #4a90e2, #2a5f9e); }
+  .b2 { background: linear-gradient(135deg, #8b5cf6, #6d28d9); }
+  .b3 { background: linear-gradient(135deg, #2fbf71, #1e8a4f); }
+
+  .sec-title {
+    font-family: 'Montserrat', sans-serif;
+    font-weight: 800;
+    font-size: 1.2rem;
+    color: #173a5e;
+    line-height: 1.2;
+  }
+  .sec-title small {
+    display: block;
+    font-family: 'Rubik', sans-serif;
+    font-size: 0.85rem;
+    font-weight: 500;
+    color: #6b7f95;
+    margin-top: 2px;
+  }
+
+  /* ===== Теория ===== */
+  .card h3 {
+    font-family: 'Montserrat', sans-serif;
+    font-weight: 700;
+    font-size: 1.05rem;
+    color: #173a5e;
+    margin: 1.1rem 0 0.5rem;
+  }
+  .card h3:first-of-type { margin-top: 0; }
+  .card p { margin: 0.5rem 0; color: #2c3e50; font-size: 0.98rem; }
+  .card ul { margin: 0.5rem 0 0.5rem 1.3rem; color: #2c3e50; font-size: 0.96rem; }
+  .card ul li { margin: 0.3rem 0; }
+  .card b { color: #0b4a7a; }
+
+  .note {
+    background: #eef6ff;
+    border-left: 5px solid #4a90e2;
+    border-radius: 10px;
+    padding: 0.8rem 1.1rem;
+    margin: 0.9rem 0;
+    font-size: 0.95rem;
+    color: #173a5e;
+  }
+  .warn {
+    background: #fff6e5;
+    border-left: 5px solid #f2a03d;
+    border-radius: 10px;
+    padding: 0.8rem 1.1rem;
+    margin: 0.9rem 0;
+    font-size: 0.94rem;
+    color: #6b4408;
+    line-height: 1.7;
+  }
+
+  /* Дроби */
+  .fr {
+    display: inline-flex;
+    flex-direction: column;
+    align-items: center;
+    vertical-align: -0.6em;
+    line-height: 1.12;
+    margin: 0 3px;
+    font-size: 0.96em;
+    color: #0b4a7a;
+  }
+  .fr .fn { padding: 0 5px; border-bottom: 1.7px solid currentColor; }
+  .fr .fd { padding: 0 5px; }
+
+  /* Таблицы */
+  table {
+    border-collapse: collapse;
+    width: 100%;
+    margin: 0.8rem 0;
+    font-size: 0.94rem;
+  }
+  th, td {
+    border: 1px solid #dce8f5;
+    padding: 0.5rem 0.7rem;
+    text-align: center;
+  }
+  th {
+    background: #eef6ff;
+    color: #173a5e;
+    font-family: 'Montserrat', sans-serif;
+    font-weight: 700;
+  }
+
+  details {
+    margin: 0.7rem 0;
+    padding: 0.7rem 1rem;
+    background: #f9fcff;
+    border: 1px solid #dce8f5;
+    border-radius: 12px;
+  }
+  details summary {
+    cursor: pointer;
+    color: #4a90e2;
+    font-weight: 600;
+    font-size: 0.95rem;
+  }
+  details p { margin-top: 0.5rem; font-size: 0.94rem; }
+
+  /* ===== Методики — табы ===== */
+  .mtabs {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin: 0 0 1.2rem 0;
+  }
+  .mtab {
+    background: #f9fcff;
+    border: 2px solid #dce8f5;
+    border-radius: 20px;
+    padding: 0.5rem 1rem;
+    cursor: pointer;
+    font-size: 0.9rem;
+    font-family: 'Rubik', sans-serif;
+    font-weight: 500;
+    color: #173a5e;
+    transition: 0.15s;
+  }
+  .mtab:hover { border-color: #8b5cf6; }
+  .mtab.active {
+    background: linear-gradient(135deg, #8b5cf6, #6d28d9);
+    color: #fff;
+    border-color: #6d28d9;
+    box-shadow: 0 3px 0 #4c1d95;
+  }
+  .mpanel { display: none; }
+  .mpanel.active { display: block; }
+  .mpanel .card {
+    border-radius: 16px;
+    padding: 1.1rem 1.4rem;
+    margin: 0;
+  }
+  .mpanel .card::before { display: none; }
+
+  /* ===== Тренажёр ===== */
+  .tabs {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin: 12px 0;
+  }
+  .tabs .tab {
+    background: #f9fcff;
+    border: 2px solid #dce8f5;
+    border-radius: 14px;
+    padding: 0.55rem 0.95rem;
+    cursor: pointer;
+    font-size: 0.88rem;
+    font-family: 'Rubik', sans-serif;
+    font-weight: 500;
+    color: #173a5e;
+    transition: 0.15s;
+  }
+  .tabs .tab:hover { border-color: #4a90e2; }
+  .tabs .tab.active {
+    background: linear-gradient(135deg, #4a90e2, #2a5f9e);
+    color: #fff;
+    border-color: #2a5f9e;
+    box-shadow: 0 3px 0 #1e4578;
+  }
+
+  .levels {
+    display: flex;
+    gap: 8px;
+    align-items: center;
+    margin: 12px 0;
+    flex-wrap: wrap;
+  }
+  .lvl {
+    background: #fff;
+    border: 2px solid #bcd4f0;
+    border-radius: 12px;
+    padding: 0.5rem 1.1rem;
+    cursor: pointer;
+    font-weight: 700;
+    font-size: 0.95rem;
+    font-family: 'Rubik', sans-serif;
+    color: #173a5e;
+    transition: 0.15s;
+  }
+  .lvl:hover { border-color: #8b5cf6; }
+  .lvl.active {
+    background: linear-gradient(135deg, #8b5cf6, #6d28d9);
+    color: #fff;
+    border-color: #6d28d9;
+    box-shadow: 0 3px 0 #4c1d95;
+  }
+  .lvlhint { font-size: 0.82rem; color: #6b7f95; margin-left: 6px; }
+
+  .stats {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin: 14px 0;
+    flex-wrap: wrap;
+    font-size: 0.95rem;
+  }
+  .pbar {
+    flex: 1;
+    min-width: 140px;
+    height: 10px;
+    background: #e3dfed;
+    border-radius: 6px;
+    overflow: hidden;
+  }
+  .pbar > div {
+    height: 100%;
+    background: linear-gradient(90deg, #2fbf71, #4a90e2);
+    width: 0%;
+    transition: width 0.3s;
+  }
+  #moreBtn {
+    background: linear-gradient(135deg, #2fbf71, #1f9e58);
+    color: #fff;
+    border: none;
+    border-radius: 14px;
+    padding: 0.65rem 1.3rem;
+    font-size: 0.95rem;
+    font-family: 'Rubik', sans-serif;
+    font-weight: 700;
+    cursor: pointer;
+    box-shadow: 0 4px 0 #157040;
+    transition: 0.1s;
+  }
+  #moreBtn:hover { transform: translateY(-1px); box-shadow: 0 5px 0 #157040; }
+  #moreBtn:active { transform: translateY(2px); box-shadow: 0 2px 0 #157040; }
+
+  /* Задача */
+  .task {
+    background: #f9fcff;
+    border: 2px solid #dce8f5;
+    border-radius: 16px;
+    padding: 1.1rem 1.3rem;
+    margin: 0.9rem 0;
+    position: relative;
+    transition: 0.2s;
+  }
+  .task.ok { border-color: #86efac; background: #f0fdf4; }
+  .task.bad { border-color: #fca5a5; background: #fff5f3; }
+
+  .tnum {
+    display: inline-block;
+    background: linear-gradient(135deg, #4a90e2, #2a5f9e);
+    color: #fff;
+    border-radius: 10px;
+    padding: 3px 12px;
+    font-size: 0.78rem;
+    font-weight: 700;
+    margin-bottom: 8px;
+    box-shadow: 0 3px 0 #1e4578;
+  }
+  .task.ok .tnum { background: linear-gradient(135deg, #2fbf71, #1e8a4f); box-shadow: 0 3px 0 #157040; }
+  .task.bad .tnum { background: linear-gradient(135deg, #e0644d, #b53f30); box-shadow: 0 3px 0 #8a2c1c; }
+
+  .tbody {
+    font-size: 1rem;
+    color: #173a5e;
+    margin-bottom: 10px;
+    line-height: 1.55;
+  }
+  .tbody b { color: #0b4a7a; }
+
+  .ans {
+    padding: 0.6rem 0.9rem;
+    border: 2px solid #bcd4f0;
+    border-radius: 12px;
+    font-size: 1rem;
+    width: 220px;
+    font-family: 'Rubik', sans-serif;
+    outline: none;
+    transition: 0.15s;
+  }
+  .ans:focus { border-color: #4a90e2; box-shadow: 0 0 0 3px #4a90e233; }
+  .ans:disabled { background: #f4f2fa; color: #555; }
+
+  .opts {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin: 8px 0;
+  }
+  .optbtn {
+    background: #fff;
+    border: 2px solid #bcd4f0;
+    border-radius: 12px;
+    padding: 0.55rem 1rem;
+    cursor: pointer;
+    font-size: 0.95rem;
+    font-family: 'Rubik', sans-serif;
+    color: #173a5e;
+    font-weight: 500;
+    transition: 0.15s;
+  }
+  .optbtn:hover:not(:disabled) { border-color: #4a90e2; background: #f0f7ff; }
+  .optbtn.sel { border-color: #4a90e2; background: #eef6ff; color: #0b4a7a; font-weight: 700; }
+  .optbtn.right { border-color: #86efac; background: #ecfdf5; color: #15623b; font-weight: 700; }
+  .optbtn.wrong { border-color: #fca5a5; background: #fef2f2; color: #8a2c1c; font-weight: 700; }
+  .optbtn:disabled { cursor: default; opacity: 0.95; }
+
+  .tbtns {
+    display: flex;
+    gap: 8px;
+    margin-top: 10px;
+    flex-wrap: wrap;
+  }
+  button.check {
+    background: linear-gradient(135deg, #2fbf71, #1f9e58);
+    color: #fff;
+    border: none;
+    border-radius: 12px;
+    padding: 0.6rem 1.2rem;
+    cursor: pointer;
+    font-size: 0.93rem;
+    font-weight: 700;
+    font-family: 'Rubik', sans-serif;
+    box-shadow: 0 4px 0 #157040;
+    transition: 0.1s;
+  }
+  button.check:hover { transform: translateY(-1px); box-shadow: 0 5px 0 #157040; }
+  button.check:active { transform: translateY(2px); box-shadow: 0 2px 0 #157040; }
+
+  button.hintb {
+    background: #fff;
+    color: #f2a03d;
+    border: 2px solid #f2a03d;
+    border-radius: 12px;
+    padding: 0.55rem 1.1rem;
+    cursor: pointer;
+    font-size: 0.9rem;
+    font-weight: 600;
+    font-family: 'Rubik', sans-serif;
+    transition: 0.15s;
+  }
+  button.hintb:hover { background: #fff6e5; }
+
+  .feed {
+    margin-top: 10px;
+    padding: 0.8rem 1rem;
+    border-radius: 12px;
+    font-size: 0.94rem;
+    line-height: 1.55;
+  }
+  .feed.ok { background: #e3f9ec; border-left: 5px solid #2fbf71; color: #15623b; }
+  .feed.bad { background: #ffefec; border-left: 5px solid #e0644d; color: #8a2c1c; }
+  .feed.fmt { background: #fff6e5; border-left: 5px solid #f2a03d; color: #6b4408; }
+
+  .hintbox {
+    margin-top: 8px;
+    background: #fff6e5;
+    border-left: 5px solid #f2a03d;
+    padding: 0.7rem 1rem;
+    border-radius: 12px;
+    color: #6b4408;
+    font-size: 0.93rem;
+    line-height: 1.6;
+  }
+
+  footer {
+    text-align: center;
+    color: #6b7f95;
+    padding: 1.5rem 0;
+    font-size: 0.85rem;
+  }
+
+  /* ===== Адаптив ===== */
+  @media (max-width: 700px) {
+    body { padding: 1.2rem 0.7rem 5rem; }
+    .card { padding: 1.3rem 1.15rem; }
+    .task { padding: 0.9rem 1rem; }
+    .ans { width: 100%; }
+    .fr { font-size: 0.9em; }
+    .btn-home .btn-home-txt { display: none; }
+    .btn-home { padding: 0.6rem 0.9rem; }
+    .btn-home::before { content: '🏠'; font-size: 1.1rem; }
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <!-- ===== Шапка ===== -->
+  <div class="topbar">
+    <h1>📏 Отношения</h1>
+    <a href="index.html" class="btn-home" title="На главную">
+      <span class="btn-home-txt">На главную</span>
+      <span aria-hidden="true">🏠</span>
+    </a>
+  </div>
+  <p class="subtitle">Математика 6 класс · по учебнику Г. В. Петерсон · теория, методики и тренажёр на 900 заданий</p>
+
+  <!-- ===== Верхнее меню ===== -->
+  <div class="nav-tabs">
+    <button class="nav-tab" onclick="document.getElementById('theory').scrollIntoView({behavior:'smooth'})">🧠 Теория</button>
+    <button class="nav-tab" onclick="document.getElementById('methods').scrollIntoView({behavior:'smooth'})">🔧 Методики</button>
+    <button class="nav-tab" onclick="document.getElementById('train').scrollIntoView({behavior:'smooth'})">✏️ Тренажёр</button>
+  </div>
+
+  <!-- ================= ТЕОРИЯ ================= -->
+  <section id="theory">
+    <div class="card c-theory">
+      <div class="sec-head">
+        <div class="sec-badge b1">🧠</div>
+        <div class="sec-title">
+          Теория: что такое отношение
+          <small>Определение, свойства, факты</small>
+        </div>
+      </div>
+
+      <h3>Определение</h3>
+      <p><b>Отношением</b> двух чисел называют <b>частное</b> этих чисел. Отношение чисел a и b записывают <b>в виде дроби</b>:</p>
+      <p style="text-align:center;font-size:1.4rem">
+        <span class="fr"><span class="fn">a</span><span class="fd">b</span></span>
+      </p>
+      <p>Число <b>a</b> — <b>предыдущий член</b> отношения (числитель), число <b>b</b> — <b>последующий член</b> (знаменатель).</p>
+      <div class="note">Если числа натуральные или десятичные — их отношение удобно записывать именно дробью. Знак двоеточия остаётся в масштабе (1 : 1000) и в пропорциях.</div>
+
+      <h3>Что показывает отношение?</h3>
+      <p>Отношение показывает, <b>во сколько раз</b> первое число больше второго (если a &gt; b) или <b>какую часть</b> первое число составляет от второго (если a &lt; b).</p>
+      <table>
+        <tr><th>Отношение</th><th>Что показывает</th></tr>
+        <tr><td><span class="fr"><span class="fn">15</span><span class="fd">5</span></span> = 3</td><td>15 в <b>3 раза</b> больше, чем 5</td></tr>
+        <tr><td><span class="fr"><span class="fn">5</span><span class="fd">15</span></span> = <span class="fr"><span class="fn">1</span><span class="fd">3</span></span></td><td>5 составляет <b>треть</b> от 15</td></tr>
+      </table>
+
+      <h3>Главное свойство отношения</h3>
+      <p>Отношение <b>не изменится</b>, если его члены <b>умножить или разделить</b> на одно и то же число, не равное нулю.</p>
+      <p style="text-align:center;font-size:1.1rem">
+        <span class="fr"><span class="fn">12</span><span class="fd">8</span></span> =
+        <span class="fr"><span class="fn">12·5</span><span class="fd">8·5</span></span> =
+        <span class="fr"><span class="fn">60</span><span class="fd">40</span></span> =
+        <span class="fr"><span class="fn">3</span><span class="fd">2</span></span>
+      </p>
+      <p>Поэтому отношения принято <b>сокращать</b> — приводить к виду, где числитель и знаменатель взаимно простые.</p>
+
+      <h3>Отношения величин и важные факты</h3>
+      <ul>
+        <li>Если величины <b>одного рода</b> (обе — длины), отношение — безразмерное число: <span class="fr"><span class="fn">2 м</span><span class="fd">50 см</span></span> = <span class="fr"><span class="fn">200 см</span><span class="fd">50 см</span></span> = 4.</li>
+        <li>Если величины <b>разных родов</b>, получается новая величина: путь : время = скорость.</li>
+        <li><b>Взаимно обратные отношения:</b> если <span class="fr"><span class="fn">a</span><span class="fd">b</span></span> = <span class="fr"><span class="fn">3</span><span class="fd">2</span></span>, то <span class="fr"><span class="fn">b</span><span class="fd">a</span></span> = <span class="fr"><span class="fn">2</span><span class="fd">3</span></span>.</li>
+        <li><b>Масштаб</b> 1 : 1000 — 1 см на карте отвечает 1000 см (10 м) на местности.</li>
+        <li><b>Проценты</b> — отношение к числу 100: 25% = <span class="fr"><span class="fn">25</span><span class="fd">100</span></span> = <span class="fr"><span class="fn">1</span><span class="fd">4</span></span>.</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- ================= МЕТОДИКИ ================= -->
+  <section id="methods">
+    <div class="card c-methods">
+      <div class="sec-head">
+        <div class="sec-badge b2">🔧</div>
+        <div class="sec-title">
+          Методики решения
+          <small>6 типов задач с примерами</small>
+        </div>
+      </div>
+
+      <div class="mtabs" id="mtabs">
+        <button class="mtab active" data-m="0">1. Вычисление</button>
+        <button class="mtab" data-m="1">2. «Часть / во сколько раз»</button>
+        <button class="mtab" data-m="2">3. Соответствие</button>
+        <button class="mtab" data-m="3">4. Сдвиги и изменения</button>
+        <button class="mtab" data-m="4">5. Масштаб</button>
+        <button class="mtab" data-m="5">6. Проценты</button>
+      </div>
+
+      <div class="mpanel active" data-m="0"><div class="card">
+        <h3>Вычисление отношения</h3>
+        <p><b>Алгоритм:</b> 1) записываем частное в виде дроби; 2) сокращаем; 3) при необходимости приводим величины к одним единицам.</p>
+        <p><b>Пример.</b> Найти отношение 42 к 28.</p>
+        <p style="text-align:center;font-size:1.2rem">
+          <span class="fr"><span class="fn">42</span><span class="fd">28</span></span> =
+          <span class="fr"><span class="fn">42 : 14</span><span class="fd">28 : 14</span></span> =
+          <span class="fr"><span class="fn">3</span><span class="fd">2</span></span>
+        </p>
+        <details><summary>Показать решение подробно</summary>
+          <p>Числитель и знаменатель делятся на 14 (а можно сначала на 7, потом на 2). Делим оба числа: получаем <span class="fr"><span class="fn">3</span><span class="fd">2</span></span>. Это и есть несократимая запись отношения.</p>
+        </details>
+      </div></div>
+
+      <div class="mpanel" data-m="1"><div class="card">
+        <h3>Составление отношения по задаче</h3>
+        <p><b>Правило:</b> смотрите на <b>порядок слов</b> в вопросе — «что к чему». Если спрашивают «какую часть А составляет от Б» — числитель это А, знаменатель — Б.</p>
+        <p><b>Пример.</b> У Маши 15 наклеек, у Даши 10. Какую часть наклеек Маши составляют наклейки Даши?</p>
+        <p>«Наклейки Даши от наклеек Маши» → <span class="fr"><span class="fn">10</span><span class="fd">15</span></span> = <span class="fr"><span class="fn">2</span><span class="fd">3</span></span>.</p>
+        <details><summary>Показать решение подробно</summary>
+          <p>То, о чём спрашивают «какую часть», идёт <b>первым</b> (в числителе). Значит, Даша — числитель, Маша — знаменатель: <span class="fr"><span class="fn">10</span><span class="fd">15</span></span>, сокращаем на 5 → <span class="fr"><span class="fn">2</span><span class="fd">3</span></span>. А если бы спросили «во сколько раз у Маши больше» — было бы <span class="fr"><span class="fn">15</span><span class="fd">10</span></span> = 1,5 раза.</p>
+        </details>
+      </div></div>
+
+      <div class="mpanel" data-m="2"><div class="card">
+        <h3>Соответствие: равные отношения</h3>
+        <p><b>Идея:</b> два отношения равны, если одно получается из другого умножением или делением обоих членов на одно и то же число. Сокращаем каждое отношение до простейшего вида и сравниваем.</p>
+        <p><b>Пример.</b> Какая дробь равна отношению 4 : 6?</p>
+        <p><span class="fr"><span class="fn">4</span><span class="fd">6</span></span> = <span class="fr"><span class="fn">2</span><span class="fd">3</span></span> — значит, верный ответ <span class="fr"><span class="fn">2</span><span class="fd">3</span></span>, а <span class="fr"><span class="fn">3</span><span class="fd">2</span></span> не подходит (это обратное отношение).</p>
+        <details><summary>Показать решение подробно</summary>
+          <p>Делим числитель и знаменатель на НОД (здесь 2): получаем <span class="fr"><span class="fn">2</span><span class="fd">3</span></span>. Равным ему будет любое отношение вида 2k : 3k, например <span class="fr"><span class="fn">8</span><span class="fd">12</span></span>.</p>
+        </details>
+      </div></div>
+
+      <div class="mpanel" data-m="3"><div class="card">
+        <h3>Сдвиги и изменения</h3>
+        <table>
+          <tr><th>Действие с обоими числами</th><th>Что с отношением</th></tr>
+          <tr><td>Умножить или разделить на одно и то же число</td><td><b>Не изменится</b></td></tr>
+          <tr><td>Прибавить одно и то же число</td><td><b>Изменится!</b> <span class="fr"><span class="fn">8</span><span class="fd">12</span></span> = <span class="fr"><span class="fn">2</span><span class="fd">3</span></span>, но <span class="fr"><span class="fn">8+4</span><span class="fd">12+4</span></span> = <span class="fr"><span class="fn">12</span><span class="fd">16</span></span> = <span class="fr"><span class="fn">3</span><span class="fd">4</span></span></td></tr>
+          <tr><td>Поменять члены местами</td><td>Получим <b>обратное</b> отношение</td></tr>
+        </table>
+        <p><b>Пример.</b> Отношение чисел 2 и 5. Оба числа увеличили в 4 раза. Новое отношение?</p>
+        <p><span class="fr"><span class="fn">2·4</span><span class="fd">5·4</span></span> = <span class="fr"><span class="fn">8</span><span class="fd">20</span></span> = <span class="fr"><span class="fn">2</span><span class="fd">5</span></span> — <b>не изменилось!</b></p>
+        <details><summary>Показать решение подробно</summary>
+          <p>Множитель 4 сокращается: <span class="fr"><span class="fn">8</span><span class="fd">20</span></span> = <span class="fr"><span class="fn">2</span><span class="fd">5</span></span>. Это и есть суть главного свойства отношения.</p>
+        </details>
+      </div></div>
+
+      <div class="mpanel" data-m="4"><div class="card">
+        <h3>Масштаб</h3>
+        <p><b>Масштаб</b> 1 : 1000 означает: 1 см на карте — это 1000 см (то есть 10 м) на местности.</p>
+        <p style="font-size:1.05rem;text-align:center;margin:0.8rem 0">🗺️ 1 см ⟶ 🏠 10 м</p>
+        <p><b>Пример.</b> Отрезок на карте с масштабом 1 : 5000 равен 6 см. Какова длина на местности?</p>
+        <p>6 · 5000 = 30 000 см = <b>300 м</b> (сантиметры делим на 100, чтобы получить метры).</p>
+        <details><summary>Показать решение подробно</summary>
+          <p>Длина на местности = длина на карте × число масштаба: 6 см × 5000 = 30 000 см. Переводим в метры: 30 000 : 100 = 300 м.</p>
+        </details>
+      </div></div>
+
+      <div class="mpanel" data-m="5"><div class="card">
+        <h3>Отношения и проценты</h3>
+        <p>Процент — это доля от 100. Отношение удобно переводить в проценты и обратно.</p>
+        <p><b>Пример.</b> В классе 25 учеников, из них 10 — девочки. Какую часть класса составляют девочки? Сколько это процентов?</p>
+        <p>Доля девочек = <span class="fr"><span class="fn">10</span><span class="fd">25</span></span> = <span class="fr"><span class="fn">2</span><span class="fd">5</span></span>. Проценты: <span class="fr"><span class="fn">2</span><span class="fd">5</span></span> · 100 = <b>40%</b>.</p>
+        <details><summary>Показать решение подробно</summary>
+          <p>Составляем дробь <span class="fr"><span class="fn">10</span><span class="fd">25</span></span>, сокращаем на 5 → <span class="fr"><span class="fn">2</span><span class="fd">5</span></span>. Чтобы найти процент, умножаем дробь на 100: <span class="fr"><span class="fn">2</span><span class="fd">5</span></span> × 100 = 40%.</p>
+        </details>
+      </div></div>
+    </div>
+  </section>
+
+  <!-- ================= ТРЕНАЖЁР ================= -->
+  <section id="train">
+    <div class="card c-train">
+      <div class="sec-head">
+        <div class="sec-badge b3">✏️</div>
+        <div class="sec-title">
+          Тренажёр
+          <small>6 разделов · 3 уровня · 900 заданий</small>
+        </div>
+      </div>
+
+      <p style="margin-bottom:0.7rem">Выберите раздел и уровень. Задания выдаются <b>по 5 штук</b>, кнопка «Ещё задания» добавляет следующие.</p>
+      <div class="note">📄 Как вводить ответ: дробь — <b>2/3</b>, десятичная — <b>0,75</b>, отношение — <b>3:4</b> или <b>3/4</b>. В каждом разделе по 3 уровня (А, В, С) × 50 заданий — всего <b>900</b>.</div>
+
+      <div class="tabs" id="secTabs"></div>
+
+      <div class="levels">
+        <span>Уровень:</span>
+        <button class="lvl active" data-l="A">А</button>
+        <button class="lvl" data-l="B">В</button>
+        <button class="lvl" data-l="C">С</button>
+        <span class="lvlhint" id="lvlhint">А — базовый · В — средний · С — сложный</span>
+      </div>
+
+      <div class="stats">
+        <span id="stats"></span>
+        <div class="pbar"><div id="pbarfill"></div></div>
+        <button id="moreBtn">📄 Ещё задания</button>
+      </div>
+
+      <div id="tasks"></div>
+    </div>
+  </section>
+
+  <footer>Сделано с ❤️ для шестиклассников и их родителей</footer>
+</div>
+
+<script>
+const RI=(a,b)=>a+Math.floor(Math.random()*(b-a+1));
+const pick=a=>a[RI(0,a.length-1)];
+function shuffle(a){for(let i=a.length-1;i>0;i--){const j=RI(0,i);[a[i],a[j]]=[a[j],a[i]];}return a;}
+function gcd(a,b){a=Math.abs(a);b=Math.abs(b);while(b){const t=a%b;a=b;b=t;}return a||1;}
+function red(n,d){const g=gcd(n,d);return[n/g,d/g];}
+function F(n,d){
+  if(d===1)return String(n);
+  const g=gcd(n,d);n/=g;d/=g;
+  const s=n<0?'−':'';n=Math.abs(n);
+  return s+'<span class="fr"><span class="fn">'+n+'</span><span class="fd">'+d+'</span></span>';
+}
+function FXs(n,d){return '<span class="fr"><span class="fn">'+n+'</span><span class="fd">'+d+'</span></span>';}
+function fmtN(x){const r=Math.round(x*100)/100;return Number.isInteger(r)?String(r):String(r).replace('.',',');}
+function parseAns(s){
+  if(s==null)return null;
+  s=String(s).trim().replace(',','.');
+  if(!s)return null;
+  let m=s.match(/^(-?\d+(?:\.\d+)?)\s*[:\/]\s*(-?\d+(?:\.\d+)?)$/);
+  if(m)return{n:+m[1],d:+m[2]};
+  if(/^-?\d+(?:\.\d+)?$/.test(s))return{n:+s,d:1};
+  return null;
+}
+function sameVal(a,b){if(!a||!b)return false;if(Array.isArray(b))b=b.length>1?{n:b[0],d:b[1]}:{n:b[0],d:1};if(typeof b!=='object'||b===null)b={n:+b,d:1};return Math.abs(a.n*b.d-b.n*a.d)<1e-6;}
+
+const NAMES=['Аня','Боря','Вера','Гоша','Дина','Егор','Ира','Коля','Лена','Миша','Ната','Олег'];
+const THINGS=[['конфет'],['наклеек'],['марок'],['открыток'],['орехов'],['тетрадей'],['фломастеров'],['значков']];
+const UNITS=[['м','см',100],['кг','г',1000],['ч','мин',60],['дм','см',10],['км','м',1000],['ц','кг',100],['мин','с',60],['т','кг',1000]];
+const SMALLS=[2,4,5,8,10,15,16,20,25,30,40,45,50,60,75,90,120,150,200,250,300,500];
+const PCTPAIRS=[[1,3],[1,4],[3,2],[2,3],[1,1],[1,9],[3,7],[7,3],[4,1],[9,1]];
+const CTX6=[['В классе','учеников','спортсмены'],['В классе','учеников','дежурные'],['В библиотеке','книг','сказки'],['В саду','деревьев','яблони'],['В парке','деревьев','берёзы'],['В хоре','детей','девочки'],['В оркестре','музыкантов','скрипачи'],['В коллекции','марок','марки России']];
+
+function s1a(){
+  const g=RI(2,7),p=RI(2,12),q=RI(2,12);
+  const a=p*g,b=q*g;
+  return {t:'Найдите отношение <b>'+a+' к '+b+'</b>. Ответ запишите в виде несократимой дроби (например, 2/3).',
+    kind:'input',ans:[p,q],
+    hint:'Найдите наибольшее число, на которое делятся оба, и разделите на него числитель и знаменатель.',
+    expl:'Отношение — это дробь '+F(a,b)+'. Числа '+a+' и '+b+' делятся на '+g+', поэтому после сокращения получаем '+F(p,q)+'.'};
+}
+function s1b(){
+  const u=pick(UNITS);const big=RI(1,12);const small=pick(SMALLS);
+  const rev=Math.random()<0.5;
+  let x,xu,y,yu;
+  if(rev){x=small;xu=u[1];y=big;yu=u[0];}else{x=big;xu=u[0];y=small;yu=u[1];}
+  const num=xu===u[0]?x*u[2]:x;
+  const den=yu===u[0]?y*u[2]:y;
+  if(num===den)return s1b();
+  const g=gcd(num,den);
+  const step1=xu===u[0]?(x+' '+xu+' = '+num+' '+yu):(y+' '+yu+' = '+den+' '+xu);
+  const tail=g>1?('Числитель и знаменатель делятся на '+g+': ответ '+F(num,den)+'.'):('Ответ: '+F(num,den)+'.');
+  return {t:'Найдите отношение <b>'+x+' '+xu+' к '+y+' '+yu+'</b>. Запишите в виде несократимой дроби (или целым числом).',
+    kind:'input',ans:[num,den],
+    hint:'Сначала выразите обе величины в одних единицах, затем сократите дробь.',
+    expl:'Приводим к одинаковым единицам: '+step1+'. Получаем дробь '+num+'/'+den+'. '+tail};
+}
+function s1c(){
+  const p=RI(2,9),q=RI(2,9);
+  if(p===q)return s1c();
+  const k=RI(2,9);
+  if(Math.random()<0.5){
+    const m=p*k;
+    return {t:'Отношение чисел m и n равно <b>'+F(p,q)+'</b>. Найдите <b>n</b>, если m = '+m+'.',kind:'input',ans:[k*q,1],
+      hint:'m стоит в числителе: '+F(p,q)+' — это '+p+'/'+q+'. Во сколько раз m больше числителя '+p+'?',
+      expl:'m = '+p+'·'+k+', значит n = '+q+'·'+k+' = '+(k*q)+'.'};
+  }
+  const n=q*k;
+  return {t:'Отношение чисел m и n равно <b>'+F(p,q)+'</b>. Найдите <b>m</b>, если n = '+n+'.',kind:'input',ans:[k*p,1],
+    hint:'n стоит в знаменателе: '+F(p,q)+' — это '+p+'/'+q+'. Во сколько раз n больше знаменателя '+q+'?',
+    expl:'n = '+q+'·'+k+', значит m = '+p+'·'+k+' = '+(k*p)+'.'};
+}
+function s2a(){
+  const n1=pick(NAMES),n2=pick(NAMES.filter(x=>x!==n1));
+  const th=pick(THINGS)[0];
+  const a=RI(6,30),b=RI(1,Math.min(a-1,15));
+  if(a%b===0&&Math.random()<0.55){
+    return {t:'У '+n1+' — <b>'+a+'</b> '+th+', у '+n2+' — <b>'+b+'</b> '+th+'. Во сколько раз у '+n1+' больше '+th+', чем у '+n2+'? (если ответ не целый — дробью)',kind:'input',ans:[a/b,1],
+      hint:'«Во сколько раз больше» — отношение большего числа к меньшему: делим '+a+' на '+b+'.',
+      expl:'Во сколько раз больше — это '+F(a,b)+' = '+(a/b)+'. А вот «какую часть» было бы наоборот: '+F(b,a)+'.'};
+  }
+  return {t:'У '+n1+' — <b>'+a+'</b> '+th+', у '+n2+' — <b>'+b+'</b> '+th+'. Какую часть '+th+' '+n1+' составляют '+th+' '+n2+'? (несократимая дробь)',kind:'input',ans:[b,a],
+    hint:'«Какую часть ... составляют ...» — то, о чём спрашивают, идёт в числителе: '+b+'/'+a+'.',
+    expl:'Дробь: '+F(b,a)+'. Если бы спросили «во сколько раз у '+n1+' больше», ответ был бы '+F(a,b)+' — порядок важен!'};
+}
+function s2b(){
+  const c=[RI(2,12),RI(2,12),RI(2,12)];
+  const total=c[0]+c[1]+c[2];
+  const names=['красные','синие','зелёные'];
+  const w=RI(0,2);
+  if(Math.random()<0.6){
+    return {t:'В корзине <b>'+c[0]+'</b> красных, <b>'+c[1]+'</b> синих и <b>'+c[2]+'</b> зелёных шаров. Какую часть всех шаров составляют '+names[w]+'? (несократимая дробь)',kind:'input',ans:[c[w],total],
+      hint:'Сначала найдите, сколько всего шаров, затем составьте дробь «часть / всего».',
+      expl:'Всего шаров: '+c[0]+' + '+c[1]+' + '+c[2]+' = '+total+'. '+names[w]+' — '+c[w]+' из '+total+': '+F(c[w],total)+'.'};
+  }
+  const j=(w+RI(1,2))%3;
+  return {t:'В корзине <b>'+c[0]+'</b> красных, <b>'+c[1]+'</b> синих и <b>'+c[2]+'</b> зелёных шаров. Какую часть '+names[j]+' шаров составляют '+names[w]+'? (несократимая дробь)',kind:'input',ans:[c[w],c[j]],
+    hint:'То, о чём спрашивают («составляют ...»), — в числителе; то, от чего считают, — в знаменателе.',
+    expl:'Дробь: '+F(c[w],c[j])+' — сравниваем с количеством '+names[j]+' шаров ('+c[j]+' шт.).'};
+}
+function s2c(){
+  const v=RI(0,2);
+  if(v===0){
+    const d=pick([10,20,25,50,75,100,150,200]);const old=RI(200,900);
+    if(d>=old)return s2c();
+    const neu=old-d;
+    return {t:'Товар стоил <b>'+old+'</b> руб., после уценки его цена стала <b>'+neu+'</b> руб. Какую часть старой цены составляет новая цена? (несократимая дробь)',kind:'input',ans:[neu,old],
+      hint:'Новая цена идёт в числителе: новая / старая.',
+      expl:'«Какую часть старой цены» — это '+F(neu,old)+'. Не перепутайте с разницей цен ('+d+' руб.) — здесь она не нужна.'};
+  }
+  if(v===1){
+    const n=RI(18,30),dv=RI(6,n-8);const boys=n-dv;
+    return {t:'В классе <b>'+n+'</b> учеников, из них <b>'+dv+'</b> — девочки. Какую часть числа мальчиков составляют девочки? (несократимая дробь)',kind:'input',ans:[dv,boys],
+      hint:'Сначала найдите мальчиков, затем составьте дробь «девочки / мальчики».',
+      expl:'Мальчиков: '+n+' − '+dv+' = '+boys+'. Девочки от мальчиков: '+F(dv,boys)+'.'};
+  }
+  const total=RI(15,40),k=RI(3,total-3);
+  return {t:'В домашней библиотеке <b>'+total+'</b> книг, из них <b>'+k+'</b> уже прочитано. Какую часть непрочитанных книг составляют прочитанные? (несократимая дробь)',kind:'input',ans:[k,total-k],
+    hint:'Найдите непрочитанные книги, затем составьте дробь «прочитанные / непрочитанные».',
+    expl:'Непрочитанных: '+total+' − '+k+' = '+(total-k)+'. Прочитанные от непрочитанных: '+F(k,total-k)+'.'};
+}
+function s3a(){
+  const p=RI(2,9),q=RI(2,9);if(p===q)return s3a();
+  const g=RI(2,5);const a=p*g,b=q*g;
+  const cands=[[q,p],[p,q+1],[p+1,q],[p+2,q+2],[p*2+1,q*2+1]];
+  const dis=[];
+  for(const c of cands){
+    const r=red(c[0],c[1]);
+    if(sameVal({n:r[0],d:r[1]},{n:p,d:q}))continue;
+    if(dis.some(d=>sameVal({n:d[0],d:d[1]},{n:c[0],d:c[1]})))continue;
+    dis.push(c);if(dis.length===3)break;
+  }
+  const opts=[F(p,q),...dis.map(c=>F(c[0],c[1]))];
+  const order=shuffle([0,1,2,3]);const shown=order.map(i=>opts[i]);const correct=order.indexOf(0);
+  return {t:'Какая дробь равна отношению <b>'+a+' : '+b+'</b>? Выберите верный ответ.',kind:'mc',opts:shown,correct,
+    hint:'Сократите '+a+' и '+b+' на их наибольший общий делитель. Помните про порядок чисел!',
+    expl:a+' : '+b+' = '+F(a,b)+' = '+F(p,q)+'. Дробь '+F(q,p)+' — это обратное отношение, она не равна исходному.'};
+}
+function s3b(){
+  const p=RI(2,9),q=RI(2,9);if(p===q)return s3b();
+  const k=RI(2,6);
+  if(Math.random()<0.5){
+    return {t:'Найдите число x, чтобы равенство было верным: &nbsp;'+FXs(p*k,'x')+' = '+F(p,q),kind:'input',ans:[q*k,1],
+      hint:'Числитель умножили на '+k+': '+p+' · '+k+' = '+p*k+'. Значит, и знаменатель нужно умножить на '+k+'.',
+      expl:'Умножаем числитель и знаменатель на одно и то же число '+k+': x = '+q+'·'+k+' = '+(q*k)+'.'};
+  }
+  return {t:'Найдите число x, чтобы равенство было верным: &nbsp;'+FXs('x',q*k)+' = '+F(p,q),kind:'input',ans:[p*k,1],
+    hint:'Знаменатель умножили на '+k+'. Что должно случиться с числителем?',
+    expl:'Чтобы дробь не изменилась, числитель тоже умножаем на '+k+': x = '+p+'·'+k+' = '+(p*k)+'.'};
+}
+function s3c(){
+  const p=RI(2,9),q=RI(2,9);if(p===q)return s3c();
+  const items=[];
+  [RI(2,4),RI(5,8)].forEach(k=>{items.push({lab:p*k+' : '+q*k,val:[p*k,q*k],ok:true});});
+  const cands=[[q*RI(2,3),p*RI(2,3)],[p,q*2],[p+3,q+3],[p*2+1,q*2+1],[q+1,p+1],[p*3,q*2]];
+  let need=3;
+  for(const c of cands){
+    if(need===0)break;
+    const r=red(c[0],c[1]);
+    if(sameVal({n:r[0],d:r[1]},{n:p,d:q}))continue;
+    if(items.some(it=>sameVal({n:it.val[0],d:it.val[1]},{n:c[0],d:c[1]})))continue;
+    items.push({lab:c[0]+' : '+c[1],val:[c[0],c[1]],ok:false});need--;
+  }
+  const order=shuffle(items.map((_,i)=>i));
+  const opts=order.map(i=>items[i].lab);
+  const correct=order.map((oi,i)=>items[oi].ok?i:-1).filter(i=>i>=0);
+  return {t:'Отметьте <b>все</b> отношения, равные '+F(p,q)+'.',kind:'multi',opts,correct,
+    hint:'Равные отношения получаются умножением или делением обоих членов на одно и то же число. Перевёрнутая дробь не подходит!',
+    expl:'Верные варианты: '+correct.map(i=>opts[i]).join(', ')+' — в них оба члена умножены на одно и то же число, и дробь равна '+F(p,q)+'. Остальные либо обратные, либо члены умножены на разные числа.'};
+}
+function s4a(){
+  const g=RI(2,6),p=RI(2,9),q=RI(2,9);if(p===q)return s4a();
+  const a=p*g,b=q*g;const k=RI(2,6);
+  let act,newA,newB;
+  if(Math.random()<0.6||a%k!==0||b%k!==0){act='умножили на '+k;newA=a*k;newB=b*k;}
+  else{act='разделили на '+k;newA=a/k;newB=b/k;}
+  return {t:'Отношение чисел <b>'+a+'</b> и <b>'+b+'</b> равно '+F(a,b)+'. Оба числа '+act+'. Чему равно новое отношение? (несократимая дробь)',kind:'input',ans:[p,q],
+    hint:'Главное свойство отношения: при умножении или делении обоих членов на одно и то же число отношение не меняется.',
+    expl:'Новое отношение: '+F(newA,newB)+' = '+F(p,q)+'. Отношение не изменилось — в этом и есть главное свойство.'};
+}
+function s4b(){
+  const p=RI(2,9),q=RI(2,9);if(p===q)return s4b();
+  if(Math.random()<0.5){
+    return {t:'Отношение двух чисел равно <b>'+F(p,q)+'</b>. Члены отношения поменяли местами. Чему равно новое отношение? (несократимая дробь)',kind:'input',ans:[q,p],
+      hint:'Получится взаимно обратное отношение.',
+      expl:'После перестановки членов получится обратное отношение: '+F(q,p)+'. Проверка: '+F(p,q)+' · '+F(q,p)+' = 1.'};
+  }
+  const m=RI(2,5);
+  return {t:'Отношение двух чисел равно <b>'+F(p,q)+'</b>. Первое число умножили на '+m+', а второе оставили без изменений. Во сколько раз изменилось отношение? (число или дробь)',kind:'input',ans:[m,1],
+    hint:'Что произойдёт с дробью, если её числитель увеличить в '+m+' раз?',
+    expl:'Отношение стало '+F(p*m,q)+', то есть выросло в '+m+' раз: '+F(p*m,q)+' = '+F(p,q)+' · '+m+'.'};
+}
+function s4c(){
+  const g=RI(2,5),p=RI(2,9),q=RI(2,9);if(p===q)return s4c();
+  const a=p*g,b=q*g;const k=RI(2,9);
+  const sub=Math.min(a,b)>k&&Math.random()<0.4;
+  const A=sub?a-k:a+k,B=sub?b-k:b+k;
+  const g2=gcd(A,B);
+  const tail=g2>1?('Числитель и знаменатель делятся на '+g2+', поэтому ответ '+F(A,B)+'.'):('Дробь уже несократима: '+F(A,B)+'.');
+  return {t:'Отношение чисел равно <b>'+F(a,b)+'</b> (сами числа — '+a+' и '+b+'). '+(sub?'Из каждого числа вычли ':'К каждому числу прибавили ')+k+'. Найдите новое отношение (несократимая дробь).',kind:'input',ans:[A,B],
+    hint:'Прибавление одного и того же числа к обоим членам, в отличие от умножения, меняет отношение. Считаем честно.',
+    expl:'('+(sub?(a+' − '+k):(a+' + '+k))+') : ('+(sub?(b+' − '+k):(b+' + '+k))+') = '+F(A,B)+'. '+tail+' Было '+F(p,q)+' — стало иначе!'};
+}
+// ⚠️ ИСПРАВЛЕНО: в первой ветке использовалось km=cm*r вместо km=cm/r
+function s5a(){
+  const n=pick([100,200,500,1000,2000,5000,10000]);
+  const cm=RI(1,15);const m=cm*n/100;
+  return {t:'На карте с масштабом <b>1 : '+n+'</b> отрезок равен <b>'+cm+' см</b>. Какова длина этого отрезка на местности? Ответ — в метрах (только число).',kind:'input',ans:[m,1],
+    hint:'1 см на карте = '+n+' см на местности. Умножьте, затем переведите сантиметры в метры (разделите на 100).',
+    expl:cm+' см × '+n+' = '+(cm*n).toLocaleString('ru-RU')+' см на местности. Переводим в метры: '+(cm*n).toLocaleString('ru-RU')+' : 100 = '+fmtN(m)+' м.'};
+}
+function s5b(){
+  const n=pick([100,200,500,1000,2000,5000,10000]);
+  const cm=Math.random()<0.4?RI(1,19)+0.5:RI(1,20);
+  const m=cm*n/100;
+  return {t:'Отрезок на местности равен <b>'+fmtN(m)+' м</b>. Какой длины он будет на карте с масштабом <b>1 : '+n+'</b>? Ответ — в сантиметрах.',kind:'input',ans:[cm,1],
+    hint:'1 см на карте — это '+(n/100)+' м на местности. Разделите метры на '+(n/100)+'.',
+    expl:'1 см на карте = '+(n/100)+' м на местности. Значит: '+fmtN(m)+' : '+(n/100)+' = '+fmtN(cm)+' см. Проверка: '+fmtN(cm)+' см × '+n+' = '+(cm*n).toLocaleString('ru-RU')+' см = '+fmtN(m)+' м.'};
+}
+function s5c(){
+  const n=pick([25000,50000,100000,200000,500000,1000000]);
+  const r=100000/n;
+  if(Math.random()<0.5){
+    const cm=RI(1,15);
+    // ⚠️ БЫЛО: const km=cm*r  (неверно!)
+    // ✅ СТАЛО: km = cm·n/100000 = cm/r
+    const km=cm/r;
+    return {t:'На карте с масштабом <b>1 : '+n+'</b> отрезок равен <b>'+cm+' см</b>. Найдите это расстояние на местности. Ответ — в километрах (только число).',kind:'input',ans:[km,1],
+      hint:'Сначала получите сантиметры: см × '+n+'. Потом переведите в километры: разделите на 100 000.',
+      expl:cm+' см × '+n+' = '+(cm*n).toLocaleString('ru-RU')+' см. В километрах: делим на 100 000 → '+fmtN(km)+' км.'};
+  }
+  let km=RI(1,60),tries=0,cm=km*r;
+  while(tries<40){km=RI(1,60);cm=km*r;if(Math.abs(cm*2-Math.round(cm*2))<1e-9)break;tries++;}
+  return {t:'Расстояние между городами на местности — <b>'+fmtN(km)+' км</b>. Каким оно будет на карте с масштабом <b>1 : '+n+'</b>? Ответ — в сантиметрах.',kind:'input',ans:[cm,1],
+    hint:'Переведите километры в сантиметры (× 100 000) и разделите на '+n+'.',
+    expl:fmtN(km)+' км = '+(km*100000).toLocaleString('ru-RU')+' см. Делим на '+n+': '+fmtN(cm)+' см.'};
+}
+function s6a(){
+  const c=pick(CTX6);
+  const total=pick([4,5,8,10,16,20,25,40,50,100]);
+  const g=gcd(total,100);const step=total/g;
+  const part=step*RI(1,g-1);
+  const pct=part*100/total;
+  return {t:c[0]+' <b>'+total+'</b> '+c[1]+', из них <b>'+part+'</b> — '+c[2]+'. Сколько процентов '+c[1]+' составляют '+c[2]+'? (только число)',kind:'input',ans:[pct,1],
+    hint:'Составьте дробь '+part+'/'+total+' и умножьте на 100%.',
+    expl:'Доля: '+F(part,total)+'. Умножаем на 100%: '+F(part,total)+' · 100 = '+pct+'%.'};
+}
+function s6b(){
+  const pct=pick([5,10,20,25,50,75]);
+  const step=100/gcd(pct,100);
+  const whole=step*RI(3,40);const part=whole*pct/100;
+  return {t:'<b>'+pct+'%</b> участников конкурса — это <b>'+part+'</b> человек. Сколько всего человек участвует в конкурсе? (только число)',kind:'input',ans:[whole,1],
+    hint:pct+'% — это дробь '+pct+'/100 от всего числа. Чтобы найти целое по известной части, разделите часть на эту дробь.',
+    expl:'Ищем целое по известной части: '+part+' : '+F(pct,100)+' = '+part+' · '+F(100,pct)+' = '+whole+' чел.'};
+}
+function s6c(){
+  if(Math.random()<0.5){
+    const pr=pick(PCTPAIRS);const p=pr[0],q=pr[1];const pct=p*100/(p+q);
+    const ctx=pick([['мальчиков к числу девочек в классе','мальчики','учеников'],['яблонь к числу вишен в саду','яблони','деревьев']]);
+    return {t:'Отношение числа '+ctx[0]+' равно <b>'+F(p,q)+'</b>. Сколько процентов всех '+ctx[2]+' составляют '+ctx[1]+'? (только число)',kind:'input',ans:[pct,1],
+      hint:'Всего частей '+(p+q)+'. Одна часть — это 100% : '+(p+q)+'. Умножьте на '+p+'.',
+      expl:'Всего частей: '+p+' + '+q+' = '+(p+q)+'. Одна часть = 100% : '+(p+q)+' = '+(100/(p+q))+'%. '+ctx[1]+' — это '+p+' частей: '+p+' · '+(100/(p+q))+' = '+pct+'%.'};
+  }
+  const pc=pick([10,20,25,50,75,80,90]);const r=red(100-pc,100);
+  return {t:'Цена товара снизилась на <b>'+pc+'%</b>. Какую часть старой цены составляет новая цена? (несократимая дробь)',kind:'input',ans:[100-pc,100],
+    hint:'Новая цена — это (100 − '+pc+')% = '+(100-pc)+'% старой. Переведите проценты в дробь.',
+    expl:'Новая цена = '+(100-pc)+'% старой = '+F(100-pc,100)+' = '+F(r[0],r[1])+'.'};
+}
+
+const SECTIONS=[
+ {name:'Вычисление отношения',icon:'✳️',gens:{A:s1a,B:s1b,C:s1c}},
+ {name:'Часть и «во сколько раз»',icon:'🧮',gens:{A:s2a,B:s2b,C:s2c}},
+ {name:'Равные отношения',icon:'⚖️',gens:{A:s3a,B:s3b,C:s3c}},
+ {name:'Сдвиги и изменения',icon:'🔄',gens:{A:s4a,B:s4b,C:s4c}},
+ {name:'Масштаб',icon:'🗺️',gens:{A:s5a,B:s5b,C:s5c}},
+ {name:'Проценты',icon:'💯',gens:{A:s6a,B:s6b,C:s6c}}
+];
+
+/* Методики: табы */
+document.querySelectorAll('.mtab').forEach(b=>b.addEventListener('click',()=>{
+  document.querySelectorAll('.mtab').forEach(x=>x.classList.remove('active'));
+  document.querySelectorAll('.mpanel').forEach(x=>x.classList.remove('active'));
+  b.classList.add('active');
+  document.querySelector('.mpanel[data-m="'+b.dataset.m+'"]').classList.add('active');
+}));
+
+/* Тренажёр */
+const cur={sec:0,lvl:'A'};
+const store={};
+function key(){return cur.sec+cur.lvl;}
+// ⚠️ ИСПРАВЛЕНО: было shown:0 — при первом входе не отображалось ни одного задания
+// ✅ СТАЛО: shown:5 — сразу видно первые 5 заданий
+function newBatch(){
+  const g=SECTIONS[cur.sec].gens[cur.lvl];
+  const tasks=[];
+  for(let i=0;i<50;i++)tasks.push(g());
+  store[key()]={tasks,shown:5,ok:0};
+  renderAll();
+}
+function renderAll(){
+  const st=store[key()];
+  const cont=document.getElementById('tasks');
+  cont.innerHTML='';
+  for(let i=0;i<st.shown;i++)cont.appendChild(buildCard(st.tasks[i],i,st));
+  updStats();
+}
+function showMore(){
+  const st=store[key()];
+  const cont=document.getElementById('tasks');
+  if(st.shown>=50){newBatch();return;}
+  const end=Math.min(st.shown+5,50);
+  for(let i=st.shown;i<end;i++)cont.appendChild(buildCard(st.tasks[i],i,st));
+  st.shown=end;
+  updStats();
+}
+function updStats(){
+  const st=store[key()];
+  document.getElementById('stats').innerHTML='<b>Показано '+st.shown+' из 50</b> · Верно с первой попытки: '+st.ok;
+  document.getElementById('pbarfill').style.width=(st.shown/50*100)+'%';
+  document.getElementById('moreBtn').textContent=st.shown>=50?'🔄 Новая партия (50 новых заданий)':'📄 Ещё задания';
+}
+function buildCard(t,idx,st){
+  const card=document.createElement('div');
+  card.className='task'+(t.st==='ok'?' ok':t.st==='bad'?' bad':'');
+  let inner='<div class="tnum">Задание '+(idx+1)+'</div><div class="tbody">'+t.t+'</div><div class="ctl">';
+  if(t.kind==='input'){
+    inner+='<input class="ans" placeholder="например, 2/3" value="'+(t.val||'').replace(/"/g,'&quot;')+'"'+(t.st==='ok'?' disabled':'')+'>';
+  }else{
+    inner+='<div class="opts">';
+    t.opts.forEach((o,i)=>{
+      let cls='optbtn';
+      if(t.kind==='mc'){
+        if(t.st==='ok'&&i===t.correct)cls+=' right';
+        else if(i===t.sel)cls+=(t.st==='bad'?' wrong':' sel');
+      }else{
+        if(t.msel&&t.msel.has(i))cls+=' sel';
+        if(t.st==='ok'&&t.correct.indexOf(i)>=0)cls+=' right';
+      }
+      inner+='<button type="button" class="'+cls+'" data-i="'+i+'"'+(t.st==='ok'?' disabled':'')+'>'+o+'</button>';
+    });
+    inner+='</div>';
+  }
+  inner+='</div><div class="tbtns">';
+  if(t.st!=='ok')inner+='<button type="button" class="check">✔ Проверить</button>';
+  inner+='<button type="button" class="hintb">💡 Подсказка</button></div>';
+  if(t.hintShown)inner+='<div class="hintbox">💡 '+t.hint+'</div>';
+  if(t.feed)inner+='<div class="feed '+(t.st==='ok'?'ok':t.st==='bad'?'bad':'fmt')+'">'+t.feed+'</div>';
+  card.innerHTML=inner;
+  card.querySelectorAll('.optbtn').forEach(b=>b.addEventListener('click',()=>{
+    if(t.st==='ok')return;
+    const i=+b.getAttribute('data-i');
+    if(t.kind==='mc'){t.sel=i;}
+    else{
+      if(!t.msel)t.msel=new Set();
+      if(t.msel.has(i))t.msel.delete(i);else t.msel.add(i);
+    }
+    if(t.kind==='mc'){
+      card.querySelectorAll('.optbtn').forEach(x=>x.classList.remove('sel'));
+      b.classList.add('sel');
+    }else{
+      card.querySelectorAll('.optbtn').forEach(x=>x.classList.toggle('sel',t.msel.has(+x.getAttribute('data-i'))));
+    }
+  }));
+  card.querySelector('.hintb').addEventListener('click',()=>{
+    t.hintShown=true;
+    let h=card.querySelector('.hintbox');
+    if(!h){h=document.createElement('div');h.className='hintbox';card.querySelector('.tbtns').after(h);}
+    h.innerHTML='💡 '+t.hint;
+  });
+  const cb=card.querySelector('.check');
+  if(cb)cb.addEventListener('click',()=>{
+    let ok=false;
+    if(t.kind==='input'){
+      const p=parseAns(card.querySelector('.ans').value);
+      if(!p){t.feed='⚠️ Запишите ответ числом, дробью (например 2/3) или отношением через двоеточие (3:4).';t.st=t.st||'new';redraw(card,t,idx,st);return;}
+      t.val=card.querySelector('.ans').value;
+      ok=sameVal(p,t.ans);
+    }else if(t.kind==='mc'){
+      if(t.sel==null){t.feed='⚠️ Сначала выберите вариант.';t.st=t.st||'new';redraw(card,t,idx,st);return;}
+      ok=t.sel===t.correct;
+    }else{
+      if(!t.msel||t.msel.size===0){t.feed='⚠️ Отметьте хотя бы один вариант.';t.st=t.st||'new';redraw(card,t,idx,st);return;}
+      const a=[...t.msel].sort().join(',');
+      const b2=[...t.correct].sort().join(',');
+      ok=a===b2;
+    }
+    t.st=ok?'ok':'bad';
+    if(!t.tried){t.tried=true;if(ok)st.ok++;}
+    t.feed=ok?('✅ Верно! '+t.expl):('❌ Неверно. '+t.expl);
+    updStats();
+    redraw(card,t,idx,st);
+  });
+  return card;
+}
+function redraw(card,t,idx,st){card.replaceWith(buildCard(t,idx,st));}
+
+/* Вкладки разделов */
+const secTabs=document.getElementById('secTabs');
+SECTIONS.forEach((s,i)=>{
+  const b=document.createElement('button');
+  b.className='tab'+(i===0?' active':'');
+  b.textContent=s.icon+' '+s.name;
+  b.addEventListener('click',()=>{
+    if(cur.sec===i)return;
+    cur.sec=i;
+    secTabs.querySelectorAll('.tab').forEach(x=>x.classList.remove('active'));
+    b.classList.add('active');
+    if(!store[key()])newBatch();else renderAll();
+  });
+  secTabs.appendChild(b);
+});
+document.querySelectorAll('.lvl').forEach(b=>b.addEventListener('click',()=>{
+  if(cur.lvl===b.dataset.l)return;
+  cur.lvl=b.dataset.l;
+  document.querySelectorAll('.lvl').forEach(x=>x.classList.remove('active'));
+  b.classList.add('active');
+  if(!store[key()])newBatch();else renderAll();
+}));
+document.getElementById('moreBtn').addEventListener('click',showMore);
+newBatch();
+</script>
+</body>
+</html>
