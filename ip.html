@@ -1,0 +1,1028 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>IP-адреса — интерактивный тренажёр</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600&display=swap');
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --bg: #0f172a;
+      --bg-soft: #1e293b;
+      --card: #ffffff;
+      --ink: #0f172a;
+      --muted: #64748b;
+      --brand: #6366f1;
+      --brand-2: #8b5cf6;
+      --accent: #06b6d4;
+      --ok: #10b981;
+      --ok-soft: #d1fae5;
+      --err: #ef4444;
+      --err-soft: #fee2e2;
+      --warn: #f59e0b;
+      --warn-soft: #fef3c7;
+      --line: #e2e8f0;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Manrope', system-ui, sans-serif;
+      color: var(--ink);
+      background: #f8fafc;
+      background-image:
+        radial-gradient(circle at 15% 0%, rgba(99,102,241,0.12), transparent 45%),
+        radial-gradient(circle at 85% 10%, rgba(6,182,212,0.12), transparent 45%),
+        radial-gradient(circle at 50% 100%, rgba(139,92,246,0.08), transparent 50%);
+      background-attachment: fixed;
+      line-height: 1.6;
+      padding: 32px 20px 80px;
+    }
+
+    /* ===== РАСКЛАДКА С БОКОВОЙ ПАНЕЛЬЮ ===== */
+    .layout {
+      max-width: 1440px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 1fr 340px;
+      gap: 32px;
+      align-items: start;
+    }
+    .main-col { min-width: 0; }
+
+    /* ===== ЛИПКАЯ БОКОВАЯ ПАНЕЛЬ ===== */
+    .sidebar {
+      position: sticky;
+      top: 24px;
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+      align-self: start;
+    }
+
+    .conv-card {
+      background: #fff;
+      border-radius: 24px;
+      padding: 22px 22px 24px;
+      border: 1px solid var(--line);
+      box-shadow: 0 4px 6px -1px rgba(15,23,42,0.04), 0 20px 40px -20px rgba(15,23,42,0.18);
+      position: relative;
+      overflow: hidden;
+    }
+    .conv-card::before {
+      content: '';
+      position: absolute;
+      left: 0; right: 0; top: 0;
+      height: 5px;
+    }
+    .conv-card.from-dec::before { background: linear-gradient(90deg, #6366f1, #8b5cf6); }
+    .conv-card.from-bin::before { background: linear-gradient(90deg, #06b6d4, #10b981); }
+
+    .conv-title {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 800;
+      font-size: 1rem;
+      color: #1e1b4b;
+      margin-bottom: 4px;
+    }
+    .conv-title .icon {
+      width: 34px; height: 34px;
+      border-radius: 10px;
+      display: grid; place-items: center;
+      font-size: 1rem;
+      color: #fff;
+      flex-shrink: 0;
+    }
+    .from-dec .conv-title .icon { background: linear-gradient(135deg, #6366f1, #8b5cf6); }
+    .from-bin .conv-title .icon { background: linear-gradient(135deg, #06b6d4, #10b981); }
+
+    .conv-desc {
+      font-size: 0.8rem;
+      color: var(--muted);
+      margin-bottom: 14px;
+    }
+
+    .conv-field { margin-bottom: 12px; }
+    .conv-field label {
+      display: block;
+      font-size: 0.75rem;
+      font-weight: 700;
+      color: #475569;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      margin-bottom: 5px;
+    }
+    .conv-field input {
+      width: 100%;
+      padding: 11px 14px;
+      border-radius: 12px;
+      border: 2px solid #cbd5e1;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.95rem;
+      font-weight: 600;
+      color: #0f172a;
+      background: #f8fafc;
+      transition: 0.15s;
+    }
+    .conv-field input:focus {
+      outline: none;
+      border-color: var(--brand);
+      background: #fff;
+      box-shadow: 0 0 0 4px rgba(99,102,241,0.15);
+    }
+    .conv-field input.error-input {
+      border-color: var(--err);
+      background: #fef2f2;
+    }
+
+    .conv-arrow {
+      text-align: center;
+      font-size: 1.1rem;
+      color: var(--muted);
+      margin: 2px 0 8px;
+      font-weight: 700;
+    }
+
+    .conv-result {
+      background: #0f172a;
+      border-radius: 14px;
+      padding: 14px 16px;
+      font-family: 'JetBrains Mono', monospace;
+      color: #67e8f9;
+      font-size: 1rem;
+      font-weight: 600;
+      text-align: center;
+      min-height: 52px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 6px;
+      word-break: break-all;
+      transition: background 0.2s;
+    }
+    .conv-result.ok-result { background: #064e3b; color: #6ee7b7; }
+    .conv-result.err-result { background: #450a0a; color: #fca5a5; font-size: 0.8rem; }
+    .conv-result .placeholder { color: #475569; font-weight: 400; font-size: 0.85rem; }
+
+    .conv-result .bit-group {
+      display: inline-flex;
+      gap: 2px;
+    }
+    .conv-result .bit-group .b {
+      padding: 1px 4px;
+      border-radius: 4px;
+      background: rgba(255,255,255,0.08);
+    }
+    .conv-result .bit-group .b.one { color: #67e8f9; }
+
+    .conv-hint {
+      font-size: 0.75rem;
+      color: var(--muted);
+      margin-top: 10px;
+      line-height: 1.5;
+    }
+    .conv-hint b { color: #4338ca; }
+
+    /* ===== ШАПКА ===== */
+    .hero {
+      text-align: center;
+      padding: 48px 24px 40px;
+      background: linear-gradient(135deg, #1e1b4b 0%, #312e81 45%, #0e7490 100%);
+      border-radius: 32px;
+      color: #fff;
+      position: relative;
+      overflow: hidden;
+      box-shadow: 0 24px 60px -20px rgba(30,27,75,0.6);
+      margin-bottom: 40px;
+    }
+    .hero::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background:
+        radial-gradient(circle at 20% 20%, rgba(255,255,255,0.12), transparent 30%),
+        radial-gradient(circle at 80% 80%, rgba(6,182,212,0.25), transparent 35%);
+      pointer-events: none;
+    }
+    .hero h1 {
+      font-size: clamp(2rem, 4vw, 3.2rem);
+      font-weight: 800;
+      letter-spacing: -1px;
+      position: relative;
+      background: linear-gradient(90deg, #fff, #a5b4fc, #67e8f9, #fff);
+      background-size: 300% 100%;
+      -webkit-background-clip: text;
+      background-clip: text;
+      -webkit-text-fill-color: transparent;
+      animation: shine 6s linear infinite;
+    }
+    @keyframes shine { to { background-position: 300% 0; } }
+    .hero p {
+      margin-top: 12px;
+      font-size: 1.05rem;
+      color: #c7d2fe;
+      position: relative;
+    }
+    .hero .chips {
+      display: flex; flex-wrap: wrap; gap: 10px; justify-content: center;
+      margin-top: 24px; position: relative;
+    }
+    .hero .chip {
+      background: rgba(255,255,255,0.12);
+      border: 1px solid rgba(255,255,255,0.22);
+      padding: 6px 16px;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      backdrop-filter: blur(6px);
+    }
+
+    /* ===== КАРТОЧКИ ===== */
+    .card {
+      background: var(--card);
+      border-radius: 28px;
+      padding: 32px 34px;
+      box-shadow: 0 4px 6px -1px rgba(15,23,42,0.04), 0 20px 40px -20px rgba(15,23,42,0.15);
+      border: 1px solid rgba(226,232,240,0.8);
+      margin: 28px 0;
+      position: relative;
+    }
+
+    /* ===== ТЕОРИЯ ===== */
+    .theory {
+      background: linear-gradient(180deg, #ffffff 0%, #f5f3ff 100%);
+      border: 1px solid #ddd6fe;
+    }
+    .theory::before {
+      content: '';
+      position: absolute;
+      left: 0; top: 32px; bottom: 32px; width: 5px;
+      background: linear-gradient(180deg, var(--brand), var(--accent));
+      border-radius: 0 4px 4px 0;
+    }
+    .theory h2 {
+      font-size: 1.7rem;
+      font-weight: 800;
+      margin-bottom: 16px;
+      display: flex; align-items: center; gap: 12px;
+      color: #312e81;
+    }
+    .theory h3 {
+      font-size: 1.15rem;
+      margin: 24px 0 10px;
+      color: #4338ca;
+      font-weight: 700;
+    }
+    .theory p { color: #334155; margin-bottom: 10px; }
+
+    /* ===== БЛОК ПРИМЕРА ===== */
+    .example {
+      background: linear-gradient(135deg, #fffbeb, #fef3c7);
+      border-radius: 22px;
+      padding: 24px 26px;
+      margin: 20px 0;
+      border: 1px solid #fcd34d;
+      box-shadow: inset 0 1px 0 rgba(255,255,255,0.6);
+    }
+    .example-title {
+      font-weight: 800;
+      color: #92400e;
+      margin-bottom: 14px;
+      font-size: 1.05rem;
+      display: flex; align-items: center; gap: 8px;
+    }
+
+    /* ===== БИТ-ВИЗУАЛИЗАЦИЯ ===== */
+    .bitviz {
+      background: #0f172a;
+      border-radius: 18px;
+      padding: 20px 22px;
+      margin: 16px 0;
+      font-family: 'JetBrains Mono', monospace;
+      overflow-x: auto;
+      box-shadow: 0 10px 30px -10px rgba(15,23,42,0.5);
+    }
+    .bitviz-row {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin: 6px 0;
+      white-space: nowrap;
+    }
+    .bitviz-label {
+      color: #94a3b8;
+      font-size: 0.78rem;
+      min-width: 110px;
+      text-align: right;
+      font-weight: 600;
+      letter-spacing: 0.3px;
+    }
+    .bits { display: flex; gap: 3px; }
+    .bit {
+      width: 26px; height: 32px;
+      display: flex; align-items: center; justify-content: center;
+      border-radius: 7px;
+      font-size: 0.85rem;
+      font-weight: 700;
+      color: #fff;
+      transition: transform 0.15s;
+    }
+    .bit.one { background: linear-gradient(135deg, #6366f1, #8b5cf6); }
+    .bit.zero { background: #334155; color: #94a3b8; }
+    .bit.hl { box-shadow: 0 0 0 2px #fbbf24, 0 0 16px rgba(251,191,36,0.6); transform: translateY(-2px); }
+    .bitviz-op { color: #fbbf24; font-weight: 800; font-size: 1.1rem; padding: 0 4px; }
+    .bitviz-result .bit {
+      background: linear-gradient(135deg, #10b981, #06b6d4) !important;
+      color: #fff !important;
+      animation: pop 0.4s ease;
+    }
+    .bitviz-result .bit.zero { background: #134e4a !important; color: #6ee7b7 !important; }
+    @keyframes pop {
+      0% { transform: scale(0.6); opacity: 0; }
+      70% { transform: scale(1.12); }
+      100% { transform: scale(1); opacity: 1; }
+    }
+
+    /* ===== «УМНОЖЕНИЕ» В СТОЛБИК ===== */
+    .column-mult {
+      display: inline-block;
+      background: #0f172a;
+      color: #e2e8f0;
+      padding: 18px 24px;
+      border-radius: 16px;
+      font-family: 'JetBrains Mono', monospace;
+      line-height: 1.7;
+      margin: 10px 0;
+      font-size: 0.92rem;
+    }
+    .column-mult .num { color: #67e8f9; }
+    .column-mult .pow { color: #fbbf24; font-weight: 700; }
+    .column-mult .sum { color: #6ee7b7; font-weight: 700; border-top: 2px solid #475569; padding-top: 4px; margin-top: 4px; display: inline-block; }
+    .column-mult .lab { color: #94a3b8; }
+
+    code {
+      background: #e0e7ff;
+      padding: 3px 9px;
+      border-radius: 8px;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.9rem;
+      color: #3730a3;
+      font-weight: 600;
+    }
+
+    /* ===== ЗАГОЛОВКИ ТИПОВ ===== */
+    .task-type-title {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      margin: 56px 0 18px;
+      font-size: 1.6rem;
+      font-weight: 800;
+      color: #1e1b4b;
+      letter-spacing: -0.5px;
+    }
+    .task-type-title .ico {
+      width: 52px; height: 52px;
+      border-radius: 16px;
+      display: grid; place-items: center;
+      font-size: 1.5rem;
+      color: #fff;
+      box-shadow: 0 8px 20px -6px rgba(0,0,0,0.3);
+      flex-shrink: 0;
+    }
+    .t1 .ico { background: linear-gradient(135deg, #6366f1, #a855f7); }
+    .t2 .ico { background: linear-gradient(135deg, #06b6d4, #3b82f6); }
+    .t3 .ico { background: linear-gradient(135deg, #f59e0b, #ef4444); }
+    .task-type-title .badge {
+      margin-left: auto;
+      font-size: 0.8rem;
+      background: #e0e7ff;
+      color: #4338ca;
+      padding: 6px 16px;
+      border-radius: 999px;
+      font-weight: 700;
+    }
+
+    /* ===== ЗАДАНИЯ ===== */
+    .task-grid { display: flex; flex-direction: column; gap: 14px; margin-top: 18px; }
+
+    .task-item {
+      background: #fff;
+      border: 2px solid #e2e8f0;
+      border-radius: 20px;
+      padding: 18px 20px;
+      transition: border-color 0.25s, box-shadow 0.25s, transform 0.15s;
+    }
+    .task-item:hover { border-color: #c7d2fe; box-shadow: 0 6px 20px -8px rgba(99,102,241,0.25); }
+    .task-item.correct {
+      border-color: var(--ok);
+      background: linear-gradient(135deg, #f0fdf4, #ecfdf5);
+      box-shadow: 0 6px 20px -8px rgba(16,185,129,0.35);
+    }
+    .task-item.incorrect {
+      border-color: var(--err);
+      background: linear-gradient(135deg, #fef2f2, #fff1f2);
+      box-shadow: 0 6px 20px -8px rgba(239,68,68,0.3);
+    }
+
+    .task-row { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; }
+    .task-num {
+      width: 34px; height: 34px;
+      flex-shrink: 0;
+      border-radius: 10px;
+      display: grid; place-items: center;
+      background: #eef2ff;
+      color: #4338ca;
+      font-weight: 800;
+      font-size: 0.9rem;
+      transition: 0.2s;
+    }
+    .task-item.correct .task-num { background: var(--ok); color: #fff; }
+    .task-item.incorrect .task-num { background: var(--err); color: #fff; }
+
+    .task-question { flex: 1 1 300px; font-size: 1rem; color: #1e293b; }
+    .task-question code { font-size: 0.85rem; background: #f1f5f9; color: #0f172a; padding: 2px 8px; }
+
+    input[type="text"] {
+      padding: 11px 18px;
+      border-radius: 14px;
+      border: 2px solid #cbd5e1;
+      font-size: 0.95rem;
+      font-family: 'JetBrains Mono', monospace;
+      width: 200px;
+      background: #fff;
+      color: #0f172a;
+      transition: 0.15s;
+      font-weight: 600;
+    }
+    input[type="text"]:focus {
+      outline: none;
+      border-color: var(--brand);
+      box-shadow: 0 0 0 4px rgba(99,102,241,0.15);
+    }
+
+    button.check {
+      background: linear-gradient(135deg, var(--brand), var(--brand-2));
+      color: #fff;
+      border: none;
+      padding: 11px 24px;
+      border-radius: 14px;
+      font-weight: 700;
+      font-size: 0.9rem;
+      font-family: inherit;
+      cursor: pointer;
+      transition: 0.2s;
+      box-shadow: 0 6px 16px -6px rgba(99,102,241,0.6);
+      white-space: nowrap;
+    }
+    button.check:hover { transform: translateY(-1px); box-shadow: 0 10px 22px -6px rgba(99,102,241,0.7); }
+    button.check:active { transform: scale(0.97); }
+
+    .feedback { margin-top: 0; max-height: 0; overflow: hidden; transition: max-height 0.35s ease; }
+    .task-item.correct .feedback,
+    .task-item.incorrect .feedback { max-height: 900px; padding-top: 14px; }
+
+    .feedback .ok-badge {
+      display: inline-flex; align-items: center; gap: 8px;
+      background: var(--ok-soft); color: #047857;
+      font-weight: 800; padding: 8px 18px;
+      border-radius: 12px; font-size: 0.95rem;
+    }
+    .feedback .err-badge {
+      display: inline-flex; align-items: center; gap: 8px;
+      background: var(--err-soft); color: #b91c1c;
+      font-weight: 800; padding: 8px 18px;
+      border-radius: 12px; font-size: 0.95rem;
+      margin-bottom: 10px;
+    }
+
+    .solution-detail {
+      background: #fffbeb;
+      border: 1px solid #fde68a;
+      border-left: 4px solid var(--warn);
+      border-radius: 12px;
+      padding: 16px 18px;
+      font-size: 0.9rem;
+      color: #422006;
+      line-height: 1.65;
+      animation: slideDown 0.3s ease;
+    }
+    @keyframes slideDown { from { opacity: 0; transform: translateY(-6px); } to { opacity: 1; transform: none; } }
+
+    .solution-detail .step { display: flex; gap: 10px; margin: 6px 0; }
+    .solution-detail .step-n {
+      flex-shrink: 0;
+      width: 22px; height: 22px;
+      background: var(--warn); color: #fff;
+      border-radius: 6px; font-size: 0.75rem; font-weight: 800;
+      display: grid; place-items: center; margin-top: 2px;
+    }
+
+    .divider {
+      height: 2px;
+      background: linear-gradient(90deg, transparent, #c7d2fe, transparent);
+      margin: 48px 0;
+      border: none;
+    }
+
+    .bitviz::-webkit-scrollbar { height: 6px; }
+    .bitviz::-webkit-scrollbar-thumb { background: #475569; border-radius: 3px; }
+
+    /* ===== АДАПТИВ ===== */
+    @media (max-width: 1100px) {
+      .layout { grid-template-columns: 1fr; }
+      .sidebar {
+        position: static;
+        flex-direction: row;
+        flex-wrap: wrap;
+      }
+      .conv-card { flex: 1 1 300px; }
+    }
+    @media (max-width: 640px) {
+      .card { padding: 22px 18px; }
+      .theory { padding-left: 22px; }
+      .bitviz { padding: 14px; }
+      .bitviz-label { min-width: 70px; font-size: 0.7rem; }
+      .bit { width: 20px; height: 26px; font-size: 0.7rem; }
+      input[type="text"] { width: 100%; }
+      .task-row { gap: 8px; }
+      .sidebar { flex-direction: column; }
+    }
+  </style>
+</head>
+<body>
+
+<div class="layout">
+
+  <!-- ================= ОСНОВНАЯ КОЛОНКА ================= -->
+  <div class="main-col">
+    <div class="container">
+
+      <!-- ШАПКА -->
+      <div class="hero">
+        <h1>IP-адреса: разберём по битам</h1>
+        <p>Теория с наглядными решениями и 30 интерактивных заданий</p>
+        <div class="chips">
+          <span class="chip">🔢 Количество адресов</span>
+          <span class="chip">🌐 Адрес сети</span>
+          <span class="chip">🎭 Маска подсети</span>
+        </div>
+      </div>
+
+      <!-- ТЕОРИЯ -->
+      <div class="card theory">
+        <h2>📘 Немного теории</h2>
+        <p><strong>IP-адрес (IPv4)</strong> — это 32-битное число, записываемое как четыре октета (числа от 0 до 255), разделённые точками. Например: <code>192.168.10.45</code>.</p>
+        <p><strong>Маска подсети</strong> тоже 32 бита, но в ней сначала идут единицы, затем нули. Записывается так же, как IP. Например: <code>255.255.255.0</code> (24 единицы, потом 8 нулей).</p>
+        <p><strong>Адрес сети</strong> — это IP-адрес, в котором все биты хоста равны 0 (то есть IP и маска соединены побитовым И).</p>
+
+        <h3>🔢 Как найти количество IP-адресов в сети?</h3>
+        <p>Считаем количество <em>нулевых</em> бит в двоичной записи маски — пусть это <em>n</em>. Тогда общее количество адресов в подсети = <strong>2<sup>n</sup></strong>.</p>
+
+        <h3>🌐 Как найти адрес сети? (побитовое И)</h3>
+        <p>Переводим IP и маску в двоичный вид и выполняем побитовое <strong>И (AND)</strong> для каждого бита: результат равен 1 только если оба бита равны 1.</p>
+        <p>Пример: IP <code>192.168.1.45</code>, маска <code>255.255.255.192</code>. Работаем только с последним октетом:</p>
+
+        <div class="bitviz">
+          <div class="bitviz-row">
+            <span class="bitviz-label">IP .45</span>
+            <div class="bits">
+              <span class="bit zero">0</span><span class="bit zero">0</span><span class="bit one">1</span><span class="bit zero">0</span><span class="bit one">1</span><span class="bit one">1</span><span class="bit zero">0</span><span class="bit one">1</span>
+            </div>
+          </div>
+          <div class="bitviz-row">
+            <span class="bitviz-label">Маска .192</span>
+            <div class="bits">
+              <span class="bit one">1</span><span class="bit one">1</span><span class="bit zero">0</span><span class="bit zero">0</span><span class="bit zero">0</span><span class="bit zero">0</span><span class="bit zero">0</span><span class="bit zero">0</span>
+            </div>
+          </div>
+          <div class="bitviz-row" style="margin-top:10px;padding-top:10px;border-top:1px dashed #475569;">
+            <span class="bitviz-label" style="color:#fbbf24;">AND =</span>
+            <div class="bits bitviz-result">
+              <span class="bit zero">0</span><span class="bit zero">0</span><span class="bit zero">0</span><span class="bit zero">0</span><span class="bit zero">0</span><span class="bit zero">0</span><span class="bit zero">0</span><span class="bit zero">0</span>
+            </div>
+            <span style="color:#6ee7b7;font-weight:700;margin-left:10px;">= 0</span>
+          </div>
+        </div>
+        <p>Получаем адрес сети: <strong>192.168.1.0</strong>. Каждый бит умножается «в столбик»: <code>1·1=1</code>, <code>1·0=0</code>, <code>0·1=0</code>, <code>0·0=0</code>.</p>
+
+        <h3>🎭 Как найти маску, если известны IP и адрес сети?</h3>
+        <p>Там, где биты IP и адреса сети <strong>различаются</strong>, в маске обязательно 0. Там, где <strong>совпадают</strong> — может быть 1 (маска должна состоять из непрерывных единиц, затем нулей).</p>
+        <p>Пример: IP <code>192.168.1.100</code>, адрес сети <code>192.168.1.64</code>. Последний октет:</p>
+
+        <div class="bitviz">
+          <div class="bitviz-row">
+            <span class="bitviz-label">IP .100</span>
+            <div class="bits">
+              <span class="bit zero">0</span><span class="bit one hl">1</span><span class="bit one hl">1</span><span class="bit zero">0</span><span class="bit zero">0</span><span class="bit one">1</span><span class="bit zero">0</span><span class="bit zero">0</span>
+            </div>
+          </div>
+          <div class="bitviz-row">
+            <span class="bitviz-label">Сеть .64</span>
+            <div class="bits">
+              <span class="bit zero">0</span><span class="bit one hl">1</span><span class="bit zero hl">0</span><span class="bit zero">0</span><span class="bit zero">0</span><span class="bit zero">0</span><span class="bit zero">0</span><span class="bit zero">0</span>
+            </div>
+          </div>
+          <div class="bitviz-row" style="margin-top:10px;padding-top:10px;border-top:1px dashed #475569;">
+            <span class="bitviz-label" style="color:#fbbf24;">Маска =</span>
+            <div class="bits bitviz-result">
+              <span class="bit one">1</span><span class="bit one">1</span><span class="bit zero">0</span><span class="bit zero">0</span><span class="bit zero">0</span><span class="bit zero">0</span><span class="bit zero">0</span><span class="bit zero">0</span>
+            </div>
+            <span style="color:#6ee7b7;font-weight:700;margin-left:10px;">= 192</span>
+          </div>
+        </div>
+        <p>Первые два бита совпали → в маске 1. Третий бит различается → в маске 0. Дальше — нули. Итого маска: <strong>255.255.255.192</strong>.</p>
+      </div>
+
+      <!-- ===== ТИП 1 ===== -->
+      <div class="task-type-title t1">
+        <div class="ico">🔢</div>
+        Сколько IP-адресов в сети?
+        <span class="badge">10 заданий</span>
+      </div>
+      <div class="card">
+        <div class="example">
+          <div class="example-title">📌 Пример: маска <code>255.255.255.224</code></div>
+          <p>Переводим последний октет 224 в двоичный вид:</p>
+          <div class="bitviz">
+            <div class="bitviz-row">
+              <span class="bitviz-label">224 =</span>
+              <div class="bits">
+                <span class="bit one">1</span><span class="bit one">1</span><span class="bit one">1</span><span class="bit zero">0</span><span class="bit zero">0</span><span class="bit zero">0</span><span class="bit zero">0</span><span class="bit zero">0</span>
+              </div>
+            </div>
+          </div>
+          <p>Нулевых бит: <strong>5</strong>. Количество адресов = <strong>2<sup>5</sup> = 32</strong>.</p>
+          <div class="column-mult">
+            <span class="lab">Как считаем:</span><br>
+            2<sup>5</sup> = 2·2·2·2·2 =<br>
+            <span class="num">2·2</span> = 4<br>
+            <span class="num">4·2</span> = 8<br>
+            <span class="num">8·2</span> = 16<br>
+            <span class="num">16·2</span> = <span class="sum">32 адреса</span>
+          </div>
+        </div>
+        <div id="type1-tasks" class="task-grid"></div>
+      </div>
+
+      <hr class="divider">
+
+      <!-- ===== ТИП 2 ===== -->
+      <div class="task-type-title t2">
+        <div class="ico">🌐</div>
+        Найдите адрес сети
+        <span class="badge">10 заданий</span>
+      </div>
+      <div class="card">
+        <div class="example">
+          <div class="example-title">📌 Пример: IP <code>192.168.1.45</code>, маска <code>255.255.255.192</code></div>
+          <p>Первые три октета одинаковы — их не трогаем. Работаем с последним октетом: 45 и 192.</p>
+          <div class="bitviz">
+            <div class="bitviz-row">
+              <span class="bitviz-label">IP .45</span>
+              <div class="bits">
+                <span class="bit zero">0</span><span class="bit zero">0</span><span class="bit one">1</span><span class="bit zero">0</span><span class="bit one">1</span><span class="bit one">1</span><span class="bit zero">0</span><span class="bit one">1</span>
+              </div>
+            </div>
+            <div class="bitviz-row">
+              <span class="bitviz-label">Маска .192</span>
+              <div class="bits">
+                <span class="bit one">1</span><span class="bit one">1</span><span class="bit zero">0</span><span class="bit zero">0</span><span class="bit zero">0</span><span class="bit zero">0</span><span class="bit zero">0</span><span class="bit zero">0</span>
+              </div>
+            </div>
+            <div class="bitviz-row" style="margin-top:10px;padding-top:10px;border-top:1px dashed #475569;">
+              <span class="bitviz-label" style="color:#fbbf24;">AND =</span>
+              <div class="bits bitviz-result">
+                <span class="bit zero">0</span><span class="bit zero">0</span><span class="bit zero">0</span><span class="bit zero">0</span><span class="bit zero">0</span><span class="bit zero">0</span><span class="bit zero">0</span><span class="bit zero">0</span>
+              </div>
+              <span style="color:#6ee7b7;font-weight:700;margin-left:10px;">= 0</span>
+            </div>
+          </div>
+          <p>Побитовое И «в столбик» — каждый бит умножается:</p>
+          <div class="column-mult">
+            <span class="lab">поразрядно:</span><br>
+            <span class="num">0·1</span> = 0 &nbsp; <span class="num">0·1</span> = 0 &nbsp; <span class="num">1·0</span> = 0 &nbsp; <span class="num">0·0</span> = 0<br>
+            <span class="num">1·0</span> = 0 &nbsp; <span class="num">1·0</span> = 0 &nbsp; <span class="num">0·0</span> = 0 &nbsp; <span class="num">1·0</span> = 0<br>
+            <span class="sum">00000000₂ = 0</span>
+          </div>
+          <p>Адрес сети: <strong>192.168.1.0</strong>.</p>
+        </div>
+        <div id="type2-tasks" class="task-grid"></div>
+      </div>
+
+      <hr class="divider">
+
+      <!-- ===== ТИП 3 ===== -->
+      <div class="task-type-title t3">
+        <div class="ico">🎭</div>
+        Найдите маску подсети
+        <span class="badge">10 заданий</span>
+      </div>
+      <div class="card">
+        <div class="example">
+          <div class="example-title">📌 Пример: IP <code>192.168.1.100</code>, адрес сети <code>192.168.1.64</code></div>
+          <p>Первые три октета совпадают, значит маска там <code>255.255.255</code>. Разбираем последний октет:</p>
+          <div class="bitviz">
+            <div class="bitviz-row">
+              <span class="bitviz-label">IP .100</span>
+              <div class="bits">
+                <span class="bit zero">0</span><span class="bit one hl">1</span><span class="bit one hl">1</span><span class="bit zero">0</span><span class="bit zero">0</span><span class="bit one">1</span><span class="bit zero">0</span><span class="bit zero">0</span>
+              </div>
+            </div>
+            <div class="bitviz-row">
+              <span class="bitviz-label">Сеть .64</span>
+              <div class="bits">
+                <span class="bit zero">0</span><span class="bit one hl">1</span><span class="bit zero hl">0</span><span class="bit zero">0</span><span class="bit zero">0</span><span class="bit zero">0</span><span class="bit zero">0</span><span class="bit zero">0</span>
+              </div>
+            </div>
+            <div class="bitviz-row" style="margin-top:10px;padding-top:10px;border-top:1px dashed #475569;">
+              <span class="bitviz-label" style="color:#fbbf24;">Маска =</span>
+              <div class="bits bitviz-result">
+                <span class="bit one">1</span><span class="bit one">1</span><span class="bit zero">0</span><span class="bit zero">0</span><span class="bit zero">0</span><span class="bit zero">0</span><span class="bit zero">0</span><span class="bit zero">0</span>
+              </div>
+              <span style="color:#6ee7b7;font-weight:700;margin-left:10px;">= 192</span>
+            </div>
+          </div>
+          <p>Сравниваем биты «в столбик»:</p>
+          <div class="column-mult">
+            <span class="lab">бит 1:</span> 0 = 0 → <span class="pow">1</span><br>
+            <span class="lab">бит 2:</span> 1 = 1 → <span class="pow">1</span><br>
+            <span class="lab">бит 3:</span> 1 ≠ 0 → <span class="num">0</span> (дальше только нули)<br>
+            <span class="lab">биты 4–8:</span> → <span class="num">0 0 0 0 0</span><br>
+            <span class="sum">11000000₂ = 192</span>
+          </div>
+          <p>Итоговая маска: <strong>255.255.255.192</strong>.</p>
+        </div>
+        <div id="type3-tasks" class="task-grid"></div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- ================= БОКОВАЯ ПАНЕЛЬ ================= -->
+  <aside class="sidebar">
+
+    <!-- Конвертер: десятичное → двоичное -->
+    <div class="conv-card from-dec">
+      <div class="conv-title">
+        <span class="icon">10→2</span>
+        Из десятичной в двоичную
+      </div>
+      <div class="conv-desc">Введите число от 0 до 255 — получите его 8-битное представление.</div>
+
+      <div class="conv-field">
+        <label>Десятичное число</label>
+        <input type="text" id="decInput" inputmode="numeric" placeholder="например, 192" autocomplete="off">
+      </div>
+      <div class="conv-arrow">↓</div>
+      <div class="conv-result" id="binResult">
+        <span class="placeholder">здесь появится двоичный код</span>
+      </div>
+      <div class="conv-hint">Совет: <b>192 = 128 + 64</b> → <b>11000000₂</b>. Каждый бит — степень двойки: 128, 64, 32, 16, 8, 4, 2, 1.</div>
+    </div>
+
+    <!-- Конвертер: двоичное → десятичное -->
+    <div class="conv-card from-bin">
+      <div class="conv-title">
+        <span class="icon">2→10</span>
+        Из двоичной в десятичную
+      </div>
+      <div class="conv-desc">Введите 8-битный код — получите десятичное значение.</div>
+
+      <div class="conv-field">
+        <label>Двоичный код (8 бит)</label>
+        <input type="text" id="binInput" inputmode="numeric" placeholder="например, 11000000" autocomplete="off" maxlength="8">
+      </div>
+      <div class="conv-arrow">↓</div>
+      <div class="conv-result" id="decResult">
+        <span class="placeholder">здесь появится десятичное число</span>
+      </div>
+      <div class="conv-hint">Совет: <b>11000000₂ = 1·128 + 1·64 = 192</b>. Складываем только те степени двойки, где стоит единица.</div>
+    </div>
+
+  </aside>
+
+</div>
+
+<script>
+  // ---------- УТИЛИТЫ ----------
+  const toBin = (n, bits = 8) => n.toString(2).padStart(bits, '0');
+
+  function renderBits(binStr, { highlight = [], result = false } = {}) {
+    return binStr.split('').map((b, i) => {
+      const cls = b === '1' ? 'one' : 'zero';
+      const hl = highlight.includes(i) ? 'hl' : '';
+      return `<span class="bit ${cls} ${hl}">${b}</span>`;
+    }).join('');
+  }
+
+  // ---------- ПРОВЕРКА ЗАДАНИЙ ----------
+  function normalize(s) {
+    return s.toLowerCase().replace(/\s+/g, '').replace(/[^0-9a-zа-я.]/g, '');
+  }
+
+  function checkTask(div, input, task) {
+    const userAnswer = normalize(input.value);
+    const correct = normalize(task.answer);
+    const feedback = div.querySelector('.feedback');
+
+    div.classList.remove('correct', 'incorrect');
+    feedback.innerHTML = '';
+
+    if (userAnswer === correct && userAnswer !== '') {
+      div.classList.add('correct');
+      feedback.innerHTML = '<span class="ok-badge">✅ Верно!</span>';
+    } else {
+      div.classList.add('incorrect');
+      feedback.innerHTML =
+        `<span class="err-badge">❌ Неправильно. Правильный ответ: <strong>${task.answer}</strong></span>` +
+        `<div class="solution-detail">${task.solution}</div>`;
+    }
+  }
+
+  // ---------- ГЕНЕРАЦИЯ ЗАДАНИЙ ----------
+  function createTasks(containerId, tasks) {
+    const container = document.getElementById(containerId);
+    container.innerHTML = '';
+    tasks.forEach((task, idx) => {
+      const div = document.createElement('div');
+      div.className = 'task-item';
+      div.innerHTML = `
+        <div class="task-row">
+          <span class="task-num">${idx + 1}</span>
+          <span class="task-question">${task.question}</span>
+          <input type="text" placeholder="Ответ" aria-label="Ответ ${idx + 1}">
+          <button class="check">Проверить</button>
+        </div>
+        <div class="feedback"></div>
+      `;
+      const input = div.querySelector('input');
+      const btn = div.querySelector('button');
+      btn.addEventListener('click', () => checkTask(div, input, task));
+      input.addEventListener('keydown', e => { if (e.key === 'Enter') checkTask(div, input, task); });
+      container.appendChild(div);
+    });
+  }
+
+  // ===== ТИП 1 =====
+  const type1Tasks = [
+    { question: 'Маска: <code>255.255.255.0</code>', answer: '256',
+      solution: '<div class="step"><span class="step-n">1</span><span>Маска .0 = 00000000₂ → <b>8 нулей</b>.</span></div><div class="step"><span class="step-n">2</span><span>2⁸ = 2·2·2·2·2·2·2·2 = <b>256</b>.</span></div>' },
+    { question: 'Маска: <code>255.255.0.0</code>', answer: '65536',
+      solution: '<div class="step"><span class="step-n">1</span><span>Два последних октета — нули → <b>16 нулей</b>.</span></div><div class="step"><span class="step-n">2</span><span>2¹⁶ = 65536.</span></div>' },
+    { question: 'Маска: <code>255.255.255.128</code>', answer: '128',
+      solution: '<div class="step"><span class="step-n">1</span><span>128 = 10000000₂ → <b>7 нулей</b>.</span></div><div class="step"><span class="step-n">2</span><span>2⁷ = 128.</span></div>' },
+    { question: 'Маска: <code>255.255.255.192</code>', answer: '64',
+      solution: '<div class="step"><span class="step-n">1</span><span>192 = 11000000₂ → <b>6 нулей</b>.</span></div><div class="step"><span class="step-n">2</span><span>2⁶ = 64.</span></div>' },
+    { question: 'Маска: <code>255.255.255.224</code>', answer: '32',
+      solution: '<div class="step"><span class="step-n">1</span><span>224 = 11100000₂ → <b>5 нулей</b>.</span></div><div class="step"><span class="step-n">2</span><span>2⁵ = 32.</span></div>' },
+    { question: 'Маска: <code>255.255.255.240</code>', answer: '16',
+      solution: '<div class="step"><span class="step-n">1</span><span>240 = 11110000₂ → <b>4 нуля</b>.</span></div><div class="step"><span class="step-n">2</span><span>2⁴ = 16.</span></div>' },
+    { question: 'Маска: <code>255.255.255.248</code>', answer: '8',
+      solution: '<div class="step"><span class="step-n">1</span><span>248 = 11111000₂ → <b>3 нуля</b>.</span></div><div class="step"><span class="step-n">2</span><span>2³ = 8.</span></div>' },
+    { question: 'Маска: <code>255.255.255.252</code>', answer: '4',
+      solution: '<div class="step"><span class="step-n">1</span><span>252 = 11111100₂ → <b>2 нуля</b>.</span></div><div class="step"><span class="step-n">2</span><span>2² = 4.</span></div>' },
+    { question: 'Маска: <code>255.255.255.254</code>', answer: '2',
+      solution: '<div class="step"><span class="step-n">1</span><span>254 = 11111110₂ → <b>1 ноль</b>.</span></div><div class="step"><span class="step-n">2</span><span>2¹ = 2.</span></div>' },
+    { question: 'Маска: <code>255.255.255.255</code>', answer: '1',
+      solution: '<div class="step"><span class="step-n">1</span><span>Все биты единицы → <b>0 нулей</b>.</span></div><div class="step"><span class="step-n">2</span><span>2⁰ = 1.</span></div>' },
+  ];
+
+  // ===== ТИП 2 =====
+  const type2Tasks = [
+    { ip: '192.168.1.45', mask: '255.255.255.0', a: '192.168.1.0', s: 'Последний октет: 45 AND 0 = 0 → <b>192.168.1.0</b>.' },
+    { ip: '192.168.1.45', mask: '255.255.255.192', a: '192.168.1.0', s: '45 = 00101101₂, 192 = 11000000₂. AND = 00000000₂ = 0 → <b>192.168.1.0</b>.' },
+    { ip: '192.168.1.100', mask: '255.255.255.128', a: '192.168.1.0', s: '100 = 01100100₂, 128 = 10000000₂. AND = 00000000₂ = 0 → <b>192.168.1.0</b>.' },
+    { ip: '192.168.1.100', mask: '255.255.255.192', a: '192.168.1.64', s: '100 = 01100100₂, 192 = 11000000₂. AND = 01000000₂ = 64 → <b>192.168.1.64</b>.' },
+    { ip: '10.5.7.23', mask: '255.255.0.0', a: '10.5.0.0', s: '7 AND 0 = 0, 23 AND 0 = 0 → <b>10.5.0.0</b>.' },
+    { ip: '172.16.45.200', mask: '255.255.240.0', a: '172.16.32.0', s: '45 = 00101101₂, 240 = 11110000₂. AND = 00100000₂ = 32. 200 AND 0 = 0 → <b>172.16.32.0</b>.' },
+    { ip: '10.10.10.10', mask: '255.255.255.248', a: '10.10.10.8', s: '10 = 00001010₂, 248 = 11111000₂. AND = 00001000₂ = 8 → <b>10.10.10.8</b>.' },
+    { ip: '192.168.100.55', mask: '255.255.255.224', a: '192.168.100.32', s: '55 = 00110111₂, 224 = 11100000₂. AND = 00100000₂ = 32 → <b>192.168.100.32</b>.' },
+    { ip: '10.20.30.40', mask: '255.255.255.252', a: '10.20.30.40', s: '40 = 00101000₂, 252 = 11111100₂. AND = 00101000₂ = 40 → <b>10.20.30.40</b>.' },
+    { ip: '192.168.5.130', mask: '255.255.255.128', a: '192.168.5.128', s: '130 = 10000010₂, 128 = 10000000₂. AND = 10000000₂ = 128 → <b>192.168.5.128</b>.' },
+  ].map(t => {
+    const ipLast = +t.ip.split('.')[3];
+    const maskLast = +t.mask.split('.')[3];
+    const viz = `
+      <div class="bitviz" style="margin-top:12px;">
+        <div class="bitviz-row"><span class="bitviz-label">IP .${ipLast}</span><div class="bits">${renderBits(toBin(ipLast))}</div></div>
+        <div class="bitviz-row"><span class="bitviz-label">Маска .${maskLast}</span><div class="bits">${renderBits(toBin(maskLast))}</div></div>
+        <div class="bitviz-row" style="margin-top:8px;padding-top:8px;border-top:1px dashed #475569;">
+          <span class="bitviz-label" style="color:#fbbf24;">AND =</span>
+          <div class="bits bitviz-result">${renderBits(toBin(ipLast & maskLast))}</div>
+          <span style="color:#6ee7b7;font-weight:700;margin-left:8px;">= ${ipLast & maskLast}</span>
+        </div>
+      </div>`;
+    return { question: `IP: <code>${t.ip}</code>, маска: <code>${t.mask}</code>`, answer: t.a,
+      solution: `<div class="step"><span class="step-n">1</span><span>${t.s}</span></div>${viz}` };
+  });
+
+  // ===== ТИП 3 =====
+  const type3Tasks = [
+    { ip: '192.168.1.45', net: '192.168.1.0', a: '255.255.255.0', s: '45 = 00101101₂, 0 = 00000000₂. Различие уже в 3-м бите → маска = 00000000₂ = 0.' },
+    { ip: '192.168.1.100', net: '192.168.1.64', a: '255.255.255.192', s: '100 = 01100100₂, 64 = 01000000₂. Совпадают 2 бита, 3-й различается → маска = 11000000₂ = 192.' },
+    { ip: '192.168.1.200', net: '192.168.1.128', a: '255.255.255.128', s: '200 = 11001000₂, 128 = 10000000₂. Совпадает 1 бит, 2-й различается → маска = 10000000₂ = 128.' },
+    { ip: '192.168.1.55', net: '192.168.1.32', a: '255.255.255.224', s: '55 = 00110111₂, 32 = 00100000₂. Совпадают 3 бита, 4-й различается → маска = 11100000₂ = 224.' },
+    { ip: '10.5.7.23', net: '10.5.4.0', a: '255.255.252.0', s: '3-й октет: 7 = 00000111₂, 4 = 00000100₂ — совпадают 5 бит → 11111100₂ = 252. 4-й октет: 0 → 0.' },
+    { ip: '172.16.45.200', net: '172.16.32.0', a: '255.255.240.0', s: '3-й октет: 45 = 00101101₂, 32 = 00100000₂ — совпадают 3 бита → 11110000₂ = 240. 4-й октет: 0.' },
+    { ip: '10.10.10.10', net: '10.10.10.8', a: '255.255.255.248', s: '10 = 00001010₂, 8 = 00001000₂ — совпадают 4 бита → 11111000₂ = 248.' },
+    { ip: '192.168.100.55', net: '192.168.100.32', a: '255.255.255.224', s: '55 = 00110111₂, 32 = 00100000₂ — совпадают 3 бита → 11100000₂ = 224.' },
+    { ip: '10.20.30.40', net: '10.20.30.40', a: '255.255.255.255', s: 'IP и адрес сети полностью совпадают → маска = 255.255.255.255.' },
+    { ip: '192.168.5.130', net: '192.168.5.128', a: '255.255.255.128', s: '130 = 10000010₂, 128 = 10000000₂ — совпадает 1 бит → 10000000₂ = 128.' },
+  ].map(t => {
+    const ipLast = +t.ip.split('.')[3];
+    const netLast = +t.net.split('.')[3];
+    const binIP = toBin(ipLast);
+    const binNet = toBin(netLast);
+    const diffIdx = [];
+    for (let i = 0; i < 8; i++) if (binIP[i] !== binNet[i]) diffIdx.push(i);
+    const matchIdx = [];
+    for (let i = 0; i < (diffIdx[0] ?? 8); i++) matchIdx.push(i);
+
+    const viz = `
+      <div class="bitviz" style="margin-top:12px;">
+        <div class="bitviz-row"><span class="bitviz-label">IP .${ipLast}</span><div class="bits">${renderBits(binIP, { highlight: matchIdx })}</div></div>
+        <div class="bitviz-row"><span class="bitviz-label">Сеть .${netLast}</span><div class="bits">${renderBits(binNet, { highlight: matchIdx })}</div></div>
+        <div class="bitviz-row" style="margin-top:8px;padding-top:8px;border-top:1px dashed #475569;">
+          <span class="bitviz-label" style="color:#fbbf24;">Маска =</span>
+          <div class="bits bitviz-result">${renderBits(toBin(+t.a.split('.')[3]))}</div>
+          <span style="color:#6ee7b7;font-weight:700;margin-left:8px;">= ${t.a.split('.')[3]}</span>
+        </div>
+      </div>`;
+    return { question: `IP: <code>${t.ip}</code>, адрес сети: <code>${t.net}</code>`, answer: t.a,
+      solution: `<div class="step"><span class="step-n">1</span><span>${t.s}</span></div>${viz}` };
+  });
+
+  // ---------- КОНВЕРТЕРЫ ----------
+
+  // 10 → 2
+  const decInput = document.getElementById('decInput');
+  const binResult = document.getElementById('binResult');
+
+  function updateDecToBin() {
+    const raw = decInput.value.trim();
+    binResult.classList.remove('ok-result', 'err-result');
+    if (raw === '') {
+      binResult.innerHTML = '<span class="placeholder">здесь появится двоичный код</span>';
+      decInput.classList.remove('error-input');
+      return;
+    }
+    const num = Number(raw);
+    if (!/^\d+$/.test(raw) || isNaN(num) || num < 0 || num > 255) {
+      decInput.classList.add('error-input');
+      binResult.classList.add('err-result');
+      binResult.textContent = 'Введите целое число от 0 до 255';
+      return;
+    }
+    decInput.classList.remove('error-input');
+    const bin = toBin(num);
+    // Группируем биты по 4 для читаемости
+    const grouped = bin.slice(0,4) + ' ' + bin.slice(4);
+    binResult.classList.add('ok-result');
+    binResult.innerHTML = `<span style="letter-spacing:2px;">${grouped}</span> <span style="font-size:0.8rem;opacity:0.7;margin-left:6px;">₂</span>`;
+  }
+
+  // 2 → 10
+  const binInput = document.getElementById('binInput');
+  const decResult = document.getElementById('decResult');
+
+  function updateBinToDec() {
+    const raw = binInput.value.trim();
+    decResult.classList.remove('ok-result', 'err-result');
+    if (raw === '') {
+      decResult.innerHTML = '<span class="placeholder">здесь появится десятичное число</span>';
+      binInput.classList.remove('error-input');
+      return;
+    }
+    if (!/^[01]{1,8}$/.test(raw)) {
+      binInput.classList.add('error-input');
+      decResult.classList.add('err-result');
+      decResult.textContent = 'Только 0 и 1, не более 8 цифр';
+      return;
+    }
+    binInput.classList.remove('error-input');
+    const dec = parseInt(raw, 2);
+    decResult.classList.add('ok-result');
+    decResult.innerHTML = `<span style="font-size:1.3rem;">${dec}</span> <span style="font-size:0.8rem;opacity:0.7;margin-left:6px;">₁₀</span>`;
+  }
+
+  decInput.addEventListener('input', updateDecToBin);
+  binInput.addEventListener('input', () => {
+    // Оставляем только 0 и 1
+    binInput.value = binInput.value.replace(/[^01]/g, '').slice(0, 8);
+    updateBinToDec();
+  });
+
+  // ---------- ИНИЦИАЛИЗАЦИЯ ЗАДАНИЙ ----------
+  createTasks('type1-tasks', type1Tasks);
+  createTasks('type2-tasks', type2Tasks);
+  createTasks('type3-tasks', type3Tasks);
+</script>
+</body>
+</html>
