@@ -1,0 +1,822 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Приведение дробей к общему знаменателю</title>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700;800&family=Rubik:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    background: linear-gradient(140deg, #eef4ff 0%, #f9f0ff 50%, #e8fbff 100%);
+    font-family: 'Rubik', sans-serif;
+    color: #1d2b3a;
+    padding: 2rem 1.2rem 6rem;
+    display: flex;
+    justify-content: center;
+    line-height: 1.55;
+  }
+  .wrap { max-width: 920px; width: 100%; }
+
+  /* ===== Шапка ===== */
+  .topbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 0.4rem;
+    flex-wrap: wrap;
+  }
+  .topbar h1 {
+    font-family: 'Montserrat', sans-serif;
+    font-weight: 800;
+    font-size: clamp(1.5rem, 3.4vw, 2.1rem);
+    background: linear-gradient(135deg, #2b3a8c, #1e8f9e);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    line-height: 1.1;
+  }
+  .btn-home {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    background: linear-gradient(135deg, #2fbf71, #1f9e58);
+    color: #fff;
+    padding: 0.65rem 1.3rem;
+    border-radius: 16px;
+    font-size: 0.95rem;
+    font-weight: 700;
+    text-decoration: none;
+    box-shadow: 0 4px 0 #157040;
+    border: 1px solid #6effb0;
+    transition: 0.15s;
+    white-space: nowrap;
+    font-family: 'Rubik', sans-serif;
+  }
+  .btn-home:hover { transform: translateY(-1px); box-shadow: 0 5px 0 #157040; }
+  .btn-home:active { transform: translateY(3px); box-shadow: 0 1px 0 #157040; }
+  .btn-home:focus-visible { outline: 3px solid #be80e6; outline-offset: 2px; }
+  .subtitle {
+    color: #4a5f78;
+    font-size: 1rem;
+    margin-bottom: 1.6rem;
+    font-weight: 500;
+  }
+
+  /* ===== Карточки ===== */
+  .card {
+    background: #ffffffdd;
+    backdrop-filter: blur(10px);
+    border-radius: 26px;
+    padding: 1.7rem 1.9rem;
+    border: 1px solid #cfe2ff;
+    box-shadow: 0 14px 30px -14px rgba(20, 60, 120, 0.25);
+    position: relative;
+    overflow: hidden;
+    margin-bottom: 1.4rem;
+  }
+  .card::before {
+    content: "";
+    position: absolute;
+    top: 0; left: 0;
+    width: 100%; height: 5px;
+    background: linear-gradient(90deg, #a1c4fd, #c2e9fb);
+  }
+  .card.c-theory::before { background: linear-gradient(90deg, #a1c4fd, #c2e9fb); }
+  .card.c-game::before   { background: linear-gradient(90deg, #84fab0, #8fd3f4); }
+
+  .sec-head {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding-bottom: 0.9rem;
+    border-bottom: 2px dashed #cdd9e5;
+    margin-bottom: 1.1rem;
+  }
+  .sec-badge {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 42px; height: 42px;
+    border-radius: 14px;
+    color: #fff;
+    font-family: 'Montserrat', sans-serif;
+    font-weight: 800;
+    font-size: 1.15rem;
+    box-shadow: 0 4px 0 rgba(0, 0, 0, 0.15);
+    flex-shrink: 0;
+  }
+  .b1 { background: linear-gradient(135deg, #4a90e2, #2a5f9e); }
+  .b2 { background: linear-gradient(135deg, #2fbf71, #1e8a4f); }
+  .sec-title {
+    font-family: 'Montserrat', sans-serif;
+    font-weight: 800;
+    font-size: 1.2rem;
+    color: #173a5e;
+    line-height: 1.2;
+  }
+  .sec-title small {
+    display: block;
+    font-family: 'Rubik', sans-serif;
+    font-size: 0.85rem;
+    font-weight: 500;
+    color: #6b7f95;
+    margin-top: 2px;
+  }
+
+  /* ===== Теория ===== */
+  .theory h3 {
+    font-family: 'Montserrat', sans-serif;
+    font-weight: 700;
+    font-size: 1.05rem;
+    color: #173a5e;
+    margin: 1.2rem 0 0.5rem;
+  }
+  .theory p { margin: 0.5rem 0; color: #2c3e50; font-size: 0.98rem; }
+  .theory b { color: #0b4a7a; }
+
+  .rule {
+    background: #eef6ff;
+    border-left: 5px solid #4a90e2;
+    border-radius: 10px;
+    padding: 0.8rem 1.1rem;
+    margin: 0.9rem 0;
+    font-size: 0.96rem;
+    color: #173a5e;
+  }
+  .rule b { color: #0b4a7a; }
+
+  .warning {
+    background: #fff6e5;
+    border-left: 5px solid #f2a03d;
+    border-radius: 10px;
+    padding: 0.8rem 1.1rem;
+    margin: 0.9rem 0;
+    font-size: 0.94rem;
+    color: #6b4408;
+    line-height: 1.7;
+  }
+  .warning b { color: #92400e; }
+
+  .example-box {
+    background: #f9fcff;
+    border: 1px solid #dce8f5;
+    border-radius: 14px;
+    padding: 1rem 1.2rem;
+    margin: 0.9rem 0;
+    text-align: center;
+    font-size: 1.1rem;
+  }
+
+  .frac {
+    display: inline-flex;
+    flex-direction: column;
+    align-items: center;
+    vertical-align: middle;
+    margin: 0 3px;
+    font-size: 1.1em;
+  }
+  .frac .num, .frac .den { padding: 0 4px; line-height: 1.15; }
+  .frac .num { border-bottom: 2px solid currentColor; }
+  .big-frac { font-size: 1.7rem; margin: 0 10px; }
+
+  .crossed { position: relative; color: #d9544d; }
+  .crossed::after {
+    content: ""; position: absolute; left: -3px; right: -3px; top: 50%;
+    height: 2px; background: #d9544d; transform: rotate(-18deg); border-radius: 2px;
+  }
+  .crossed-note { color: #d9544d; font-weight: 600; font-size: 0.9em; }
+  .kept { color: #15623b; font-weight: 600; }
+
+  hr.sep { border: none; border-top: 1px dashed #c5d5e4; margin: 1.2rem 0; }
+
+  .hint-list {
+    margin: 8px 0 0;
+    padding-left: 20px;
+    color: #173a5e;
+    font-size: 0.95rem;
+  }
+  .hint-list li { margin: 4px 0; }
+
+  .steps-box {
+    background: #f9fcff;
+    border: 1px solid #dce8f5;
+    border-radius: 14px;
+    padding: 0.9rem 1.2rem;
+    margin: 0.9rem 0;
+    font-size: 0.95rem;
+    color: #2c3e50;
+  }
+  .steps-box b { color: #0b4a7a; }
+  .steps-box ol { margin: 0.4rem 0 0; padding-left: 22px; }
+  .steps-box li { margin: 0.35rem 0; }
+
+  /* ===== Уровни ===== */
+  .progress-info {
+    text-align: center;
+    color: #4a5f78;
+    font-size: 0.95rem;
+    margin-bottom: 0.4rem;
+    font-weight: 600;
+  }
+  .section-info {
+    text-align: center;
+    color: #4a90e2;
+    font-size: 0.88rem;
+    margin-bottom: 1rem;
+    font-weight: 500;
+  }
+
+  .task-box {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    flex-wrap: wrap;
+    margin: 1.4rem 0;
+    font-size: 1.7rem;
+    line-height: 2.2;
+  }
+  .task-fraction {
+    display: inline-flex;
+    flex-direction: column;
+    align-items: center;
+    font-size: 1.4rem;
+  }
+  .task-fraction .num, .task-fraction .den { padding: 2px 10px; line-height: 1.1; }
+  .task-fraction .num { border-bottom: 3px solid #1d2b3a; }
+
+  .input-fraction {
+    display: inline-flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 4px;
+  }
+  .input-fraction .num-input-box {
+    border-bottom: 3px solid #1d2b3a;
+    padding-bottom: 2px;
+  }
+  .input-fraction input {
+    width: 90px;
+    height: 44px;
+    font-size: 1.15rem;
+    text-align: center;
+    border: 2px solid #bcd4f0;
+    border-radius: 12px;
+    outline: none;
+    font-family: 'Rubik', sans-serif;
+    font-weight: 600;
+    color: #1d2b3a;
+    background: #fff;
+    transition: 0.15s;
+  }
+  .input-fraction input:focus {
+    border-color: #4a90e2;
+    box-shadow: 0 0 0 3px #4a90e233;
+  }
+  .input-fraction input.correct { border-color: #86efac; background: #f0fdf4; }
+  .input-fraction input.wrong   { border-color: #fca5a5; background: #fff5f3; }
+
+  .sep-word {
+    font-size: 1.3rem;
+    color: #6b7f95;
+    font-weight: 500;
+    padding: 0 4px;
+    user-select: none;
+  }
+
+  /* ===== Кнопка проверки ===== */
+  button.check-btn {
+    background: linear-gradient(135deg, #2fbf71, #1f9e58);
+    color: #fff;
+    border: none;
+    padding: 0.85rem 2rem;
+    font-size: 1.05rem;
+    border-radius: 16px;
+    cursor: pointer;
+    transition: 0.1s;
+    font-weight: 700;
+    font-family: 'Rubik', sans-serif;
+    box-shadow: 0 5px 0 #157040;
+    display: block;
+    width: 100%;
+    margin-top: 1rem;
+  }
+  button.check-btn:hover:not(:disabled) { transform: translateY(-1px); box-shadow: 0 6px 0 #157040; }
+  button.check-btn:active:not(:disabled) { transform: translateY(3px); box-shadow: 0 2px 0 #157040; }
+  button.check-btn:disabled { background: #b8c4d0; box-shadow: 0 5px 0 #8a98a6; cursor: default; transform: none; }
+
+  .actions { text-align: center; margin-top: 10px; }
+
+  /* ===== Feedback ===== */
+  .feedback {
+    margin-top: 1rem;
+    padding: 0.9rem 1.1rem;
+    border-radius: 14px;
+    font-weight: 500;
+    display: none;
+    line-height: 1.55;
+    font-size: 0.96rem;
+  }
+  .feedback.show { display: block; animation: fadeIn 0.25s ease-out; }
+  .feedback.success {
+    background: #e3f9ec;
+    color: #15623b;
+    border-left: 5px solid #2fbf71;
+  }
+  .feedback.error {
+    background: #ffefec;
+    color: #8a2c1c;
+    border-left: 5px solid #e0644d;
+  }
+  .feedback.hint {
+    background: #fff6e5;
+    color: #6b4408;
+    border-left: 5px solid #f2a03d;
+  }
+  @keyframes fadeIn { from { opacity: 0; transform: translateY(-4px); } to { opacity: 1; transform: none; } }
+
+  .badge-done {
+    display: none;
+    text-align: center;
+    font-size: 1.05rem;
+    color: #15623b;
+    background: #e3f9ec;
+    border: 1px solid #86efac;
+    border-radius: 16px;
+    padding: 1.1rem;
+    margin-top: 1rem;
+    font-weight: 600;
+  }
+  .badge-done.show { display: block; animation: fadeIn 0.3s ease-out; }
+
+  .answer-inline {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: #e3f9ec;
+    border-radius: 8px;
+    padding: 6px 12px;
+    color: #15623b;
+    font-weight: 600;
+  }
+
+  /* ===== Адаптив ===== */
+  @media (max-width: 700px) {
+    body { padding: 1.2rem 0.7rem 5rem; }
+    .card { padding: 1.3rem 1.15rem; }
+    .task-box { font-size: 1.4rem; }
+    .big-frac { font-size: 1.3rem; margin: 0 6px; }
+    .input-fraction input { width: 76px; height: 40px; font-size: 1rem; }
+    .btn-home .btn-home-txt { display: none; }
+    .btn-home { padding: 0.6rem 0.9rem; }
+    .btn-home::before { content: '🏠'; font-size: 1.1rem; }
+    .sec-title { font-size: 1.05rem; }
+    .theory h3 { font-size: 1rem; }
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <!-- ===== Шапка ===== -->
+  <div class="topbar">
+    <h1>🔄 Приведение дробей</h1>
+    <a href="index.html" class="btn-home" title="На главную">
+      <span class="btn-home-txt">На главную</span>
+      <span aria-hidden="true">🏠</span>
+    </a>
+  </div>
+  <p class="subtitle">Подробная теория + тренажёр на 50 заданий: от простых до сотен и тысяч</p>
+
+  <!-- ================= ТЕОРИЯ ================= -->
+  <div class="card c-theory">
+    <div class="sec-head">
+      <div class="sec-badge b1">📖</div>
+      <div class="sec-title">
+        Теория
+        <small>Как привести дроби к общему знаменателю</small>
+      </div>
+    </div>
+
+    <div class="theory">
+      <p><b>Привести дроби к общему знаменателю</b> — значит заменить их равными дробями с одинаковым (общим) знаменателем. Обычно выбирают <b>наименьший общий знаменатель (НОЗ)</b> — это НОК знаменателей.</p>
+
+      <div class="rule">
+        <b>Основное свойство дроби:</b> если числитель и знаменатель умножить на одно и то же число (не равное 0), получится равная дробь.
+        <div style="text-align:center;font-size:1.15em;margin-top:8px">
+          <span class="frac"><span class="num">a</span><span class="den">b</span></span>
+          =
+          <span class="frac"><span class="num">a · k</span><span class="den">b · k</span></span>
+        </div>
+      </div>
+
+      <h3>Шаг 1. Найти НОЗ — наименьший общий знаменатель</h3>
+      <p>НОЗ = НОК знаменателей. Его можно найти двумя способами.</p>
+
+      <div class="steps-box">
+        <b>Способ А. Через НОД (быстро для двух чисел):</b>
+        <ol>
+          <li>Найди НОД знаменателей.</li>
+          <li>НОК = (a · b) : НОД(a, b).</li>
+        </ol>
+        <b>Пример:</b> НОК(12, 18). НОД(12, 18) = 6 → НОК = (12 · 18) : 6 = 216 : 6 = 36.
+      </div>
+
+      <div class="steps-box">
+        <b>Способ Б. Разложением на простые множители (надёжно для 3–4 чисел):</b>
+        <ol>
+          <li>Разложи каждое число на простые множители.</li>
+          <li>Возьми каждый простой множитель в <b>наибольшей</b> степени, с которой он встречается.</li>
+          <li>Перемножь их — это НОК.</li>
+        </ol>
+        <b>Пример:</b> НОК(12, 18, 15).<br>
+        12 = 2² · 3, 18 = 2 · 3², 15 = 3 · 5.<br>
+        НОЗ = 2² · 3² · 5 = 4 · 9 · 5 = <b>180</b>.
+      </div>
+
+      <div class="warning">
+        <b>⚠️ Частая ошибка:</b> НОЗ — это не всегда произведение знаменателей!<br>
+        Для 4 и 6 произведение даёт 24, но НОЗ = 12 (НОК(4, 6) = 12). Всегда ищи наименьший.
+      </div>
+
+      <hr class="sep">
+
+      <h3>Шаг 2. Найти дополнительные множители</h3>
+      <p>Для каждой дроби дополнительный множитель = <b>НОЗ : старый знаменатель</b>.</p>
+
+      <hr class="sep">
+
+      <h3>Шаг 3. Умножить числитель и знаменатель на дополнительный множитель</h3>
+
+      <div class="example-box">
+        <b>Пример: привести 5/12 и 7/18 к общему знаменателю.</b>
+        <div style="margin-top:12px;font-size:1.1em">
+          НОЗ(12, 18) = 36<br>
+          5/12 → доп. множитель 36:12 = <b>3</b> → 5·3 / 12·3 = <b>15/36</b><br>
+          7/18 → доп. множитель 36:18 = <b>2</b> → 7·2 / 18·2 = <b>14/36</b>
+        </div>
+        <div style="margin-top:10px">
+          <span class="frac big-frac"><span class="num">5</span><span class="den">12</span></span>
+          =
+          <span class="frac big-frac"><span class="num">15</span><span class="den">36</span></span>
+          ,&nbsp;&nbsp;
+          <span class="frac big-frac"><span class="num">7</span><span class="den">18</span></span>
+          =
+          <span class="frac big-frac"><span class="num">14</span><span class="den">36</span></span>
+        </div>
+      </div>
+
+      <hr class="sep">
+
+      <h3>Пример для трёх дробей</h3>
+      <div class="example-box">
+        <b>Привести 1/6, 3/8 и 5/12 к общему знаменателю.</b>
+        <div style="margin-top:12px;text-align:left;font-size:1.05em;display:inline-block">
+          6 = 2 · 3, 8 = 2³, 12 = 2² · 3<br>
+          НОЗ = 2³ · 3 = 24<br><br>
+          1/6 → доп. 24:6 = 4 → 4/24<br>
+          3/8 → доп. 24:8 = 3 → 9/24<br>
+          5/12 → доп. 24:12 = 2 → 10/24
+        </div>
+      </div>
+
+      <div class="rule">
+        <b>Проверка:</b> после приведения у всех дробей должен получиться <b>одинаковый знаменатель</b>, а числители — целыми числами. Если числитель не целый — доп. множитель найден неверно.
+      </div>
+
+      <hr class="sep">
+
+      <h3>Что делать с большими числами (сотни, тысячи)?</h3>
+      <p>Алгоритм тот же — меняется только арифметика. Полезно:</p>
+      <ul class="hint-list">
+        <li>Сначала <b>сократить</b> дроби — знаменатели станут меньше.</li>
+        <li>Раскладывать на простые множители, а не перемножать «в лоб».</li>
+        <li>Если одно число делится на другое — НОЗ равен большему.</li>
+        <li>Проверять НОЗ делением на каждый знаменатель.</li>
+      </ul>
+
+      <div class="example-box">
+        <b>Пример: 3/120 и 7/180.</b>
+        <div style="margin-top:10px;font-size:1.05em">
+          120 = 2³ · 3 · 5, 180 = 2² · 3² · 5<br>
+          НОЗ = 2³ · 3² · 5 = 8 · 9 · 5 = 360<br>
+          3/120 → доп. 3 → 9/360 &nbsp;&nbsp;|&nbsp;&nbsp; 7/180 → доп. 2 → 14/360
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ================= ТРЕНАЖЁР ================= -->
+  <div class="card c-game" id="game">
+    <div class="sec-head">
+      <div class="sec-badge b2">🎯</div>
+      <div class="sec-title">
+        Тренажёр: приведи дроби к общему знаменателю
+        <small>50 заданий · от простых до сотен и тысяч</small>
+      </div>
+    </div>
+
+    <p class="progress-info" id="progressInfo"></p>
+    <p class="section-info" id="sectionInfo"></p>
+
+    <div id="taskArea"></div>
+
+    <div class="actions">
+      <button class="check-btn" id="checkBtn" onclick="checkAnswer()">Проверить</button>
+    </div>
+
+    <div class="feedback" id="feedback"></div>
+    <div class="badge-done" id="badgeDone"></div>
+  </div>
+
+</div>
+
+<script>
+/* ================================================================
+   50 ЗАДАНИЙ
+   ================================================================ */
+function gcd(a, b) { a = Math.abs(a); b = Math.abs(b); while (b) { [a, b] = [b, a % b]; } return a; }
+function lcm(a, b) { return a * b / gcd(a, b); }
+
+function makeAnswer(nums, dens) {
+  let L = dens[0];
+  for (let i = 1; i < dens.length; i++) L = lcm(L, dens[i]);
+  return {
+    commonDen: L,
+    fractions: nums.map((n, i) => {
+      const mult = L / dens[i];
+      return { num: n * mult, den: L, mult };
+    })
+  };
+}
+
+const rawTasks = [
+  /* ============ 2 ЗНАМЕНАТЕЛЯ — ПРОСТЫЕ (1–10) ============ */
+  { nums: [1, 1], dens: [2, 3] },
+  { nums: [1, 2], dens: [3, 4] },
+  { nums: [3, 1], dens: [4, 6] },
+  { nums: [1, 3], dens: [5, 10] },
+  { nums: [2, 1], dens: [3, 6] },
+  { nums: [1, 1], dens: [4, 8] },
+  { nums: [2, 3], dens: [5, 15] },
+  { nums: [3, 1], dens: [8, 12] },
+  { nums: [5, 2], dens: [9, 6] },
+  { nums: [7, 3], dens: [10, 15] },
+
+  /* ============ 2 ЗНАМЕНАТЕЛЯ — СРЕДНИЕ (11–20) ============ */
+  { nums: [5, 7], dens: [12, 18] },
+  { nums: [3, 5], dens: [16, 24] },
+  { nums: [7, 4], dens: [20, 25] },
+  { nums: [11, 7], dens: [15, 12] },
+  { nums: [9, 5], dens: [14, 21] },
+  { nums: [13, 5], dens: [18, 24] },
+  { nums: [7, 11], dens: [25, 30] },
+  { nums: [15, 7], dens: [28, 35] },
+  { nums: [17, 9], dens: [24, 36] },
+  { nums: [19, 11], dens: [30, 45] },
+
+  /* ============ 2 ЗНАМЕНАТЕЛЯ — КРУПНЫЕ (21–30) ============ */
+  { nums: [3, 7], dens: [120, 180] },
+  { nums: [5, 11], dens: [144, 180] },
+  { nums: [7, 13], dens: [150, 225] },
+  { nums: [9, 5], dens: [96, 128] },
+  { nums: [11, 17], dens: [210, 280] },
+  { nums: [13, 7], dens: [240, 360] },
+  { nums: [15, 23], dens: [125, 175] },
+  { nums: [19, 29], dens: [270, 405] },
+  { nums: [17, 31], dens: [256, 384] },
+  { nums: [23, 37], dens: [320, 480] },
+
+  /* ============ 3 ЗНАМЕНАТЕЛЯ — СРЕДНИЕ (31–37) ============ */
+  { nums: [1, 3, 5], dens: [6, 8, 12] },
+  { nums: [2, 5, 7], dens: [9, 12, 18] },
+  { nums: [3, 7, 11], dens: [10, 15, 20] },
+  { nums: [5, 8, 13], dens: [14, 21, 28] },
+  { nums: [7, 11, 17], dens: [16, 24, 32] },
+  { nums: [9, 13, 19], dens: [18, 27, 36] },
+  { nums: [4, 9, 15], dens: [25, 30, 45] },
+
+  /* ============ 3 ЗНАМЕНАТЕЛЯ — КРУПНЫЕ (38–42) ============ */
+  { nums: [5, 7, 11], dens: [120, 180, 240] },
+  { nums: [13, 17, 23], dens: [150, 225, 300] },
+  { nums: [7, 19, 31], dens: [210, 280, 420] },
+  { nums: [11, 13, 17], dens: [240, 360, 480] },
+  { nums: [23, 29, 37], dens: [270, 405, 540] },
+
+  /* ============ 4 ЗНАМЕНАТЕЛЯ — СРЕДНИЕ (43–47) ============ */
+  { nums: [1, 1, 1, 1], dens: [2, 3, 4, 6] },
+  { nums: [2, 3, 5, 7], dens: [3, 4, 6, 8] },
+  { nums: [3, 5, 7, 11], dens: [4, 6, 8, 12] },
+  { nums: [4, 9, 11, 13], dens: [10, 15, 20, 30] },
+  { nums: [5, 7, 11, 13], dens: [12, 18, 24, 36] },
+
+  /* ============ 4 ЗНАМЕНАТЕЛЯ — КРУПНЫЕ (48–50) ============ */
+  { nums: [7, 11, 13, 17], dens: [120, 180, 240, 360] },
+  { nums: [13, 17, 19, 23], dens: [150, 225, 300, 450] },
+  { nums: [19, 23, 29, 31], dens: [240, 360, 480, 720] }
+];
+
+const levels = rawTasks.map(t => {
+  const a = makeAnswer(t.nums, t.dens);
+  return {
+    nums: t.nums,
+    dens: t.dens,
+    answer: a.fractions,
+    commonDen: a.commonDen
+  };
+});
+
+/* ================================================================
+   ЛОГИКА
+   ================================================================ */
+let current = 0;
+let mistakes = 0;
+let solved = false;
+let hintShown = false;
+
+const taskArea   = document.getElementById('taskArea');
+const feedbackEl = document.getElementById('feedback');
+const checkBtn   = document.getElementById('checkBtn');
+const badgeDone  = document.getElementById('badgeDone');
+const progressEl = document.getElementById('progressInfo');
+const sectionEl  = document.getElementById('sectionInfo');
+
+function getSectionLabel(L) {
+  const k = L.dens.length;
+  const maxDen = Math.max(...L.dens);
+  if (maxDen >= 100) return k === 2 ? '2 знаменателя · крупные числа' : `${k} знаменателя · крупные числа`;
+  if (k === 2) return '2 знаменателя';
+  if (k === 3) return '3 знаменателя';
+  return '4 знаменателя';
+}
+
+function renderPair(num, den, idx) {
+  return `
+    <span class="task-fraction"><span class="num">${num}</span><span class="den">${den}</span></span>
+    <span style="font-size:1.5rem">=</span>
+    <span class="input-fraction">
+      <span class="num-input-box">
+        <input type="number" id="inpNum${idx}" placeholder="?" min="1">
+      </span>
+      <input type="number" id="inpDen${idx}" placeholder="НОЗ" min="1">
+    </span>
+  `;
+}
+
+function renderLevel() {
+  if (current >= levels.length) {
+    taskArea.innerHTML = "<p style='text-align:center;font-size:1.05rem;color:#15623b;font-weight:600'>🎉 Все 50 заданий пройдены! Отличная работа!</p>";
+    checkBtn.style.display = 'none';
+    progressEl.textContent = "";
+    sectionEl.textContent = "";
+    badgeDone.className = 'badge-done show';
+    badgeDone.textContent = '🏆 Поздравляем! Ты отлично приводишь дроби к общему знаменателю!';
+    return;
+  }
+
+  const L = levels[current];
+  mistakes = 0;
+  solved = false;
+  hintShown = false;
+  feedbackEl.className = 'feedback';
+  feedbackEl.textContent = '';
+  badgeDone.className = 'badge-done';
+  checkBtn.disabled = false;
+  checkBtn.textContent = 'Проверить';
+  checkBtn.style.display = '';
+
+  progressEl.textContent = `Задание ${current + 1} из ${levels.length}`;
+  sectionEl.textContent = `Блок: ${getSectionLabel(L)}`;
+
+  let html = '<div class="task-box">';
+  L.nums.forEach((n, i) => {
+    if (i > 0) {
+      if (i < L.nums.length - 1) {
+        html += '<span class="sep-word">,</span>';
+      } else {
+        html += '<span class="sep-word">и</span>';
+      }
+    }
+    html += renderPair(n, L.dens[i], i);
+  });
+  html += '</div>';
+
+  html += `<p style="text-align:center;color:#6b7f95;font-size:.9em;margin-top:6px">
+    Введи для каждой дроби новый числитель и <b>общий знаменатель</b>.
+  </p>`;
+
+  taskArea.innerHTML = html;
+  setTimeout(() => document.getElementById('inpNum0')?.focus(), 50);
+}
+
+function checkAnswer() {
+  if (solved) return;
+  const L = levels[current];
+
+  let allOk = true;
+  let anyValueOk = false;
+  let empty = false;
+
+  for (let i = 0; i < L.nums.length; i++) {
+    const numInp = document.getElementById('inpNum' + i);
+    const denInp = document.getElementById('inpDen' + i);
+    const uNum = parseInt(numInp.value, 10);
+    const uDen = parseInt(denInp.value, 10);
+
+    if (isNaN(uNum) || isNaN(uDen) || uNum <= 0 || uDen <= 0) {
+      empty = true;
+      allOk = false;
+      continue;
+    }
+
+    const correct = L.answer[i];
+    const numOk = uNum === correct.num;
+    const denOk = uDen === correct.den;
+
+    numInp.classList.toggle('correct', numOk);
+    numInp.classList.toggle('wrong', !numOk);
+    denInp.classList.toggle('correct', denOk);
+    denInp.classList.toggle('wrong', !denOk);
+
+    const valueOk = uNum * L.dens[i] === uDen * L.nums[i];
+    if (valueOk) anyValueOk = true;
+
+    if (!(numOk && denOk)) allOk = false;
+  }
+
+  let commonDenOk = true;
+  const dens = [];
+  for (let i = 0; i < L.nums.length; i++) {
+    const d = parseInt(document.getElementById('inpDen' + i).value, 10);
+    if (isNaN(d)) { commonDenOk = false; break; }
+    dens.push(d);
+  }
+  if (commonDenOk) {
+    commonDenOk = dens.every(d => d === dens[0]);
+  }
+
+  if (empty) {
+    showFeedback('error', 'Заполни все поля: числитель и знаменатель для каждой дроби.');
+    return;
+  }
+
+  if (allOk && commonDenOk) {
+    solved = true;
+    checkBtn.disabled = true;
+    showFeedback('success', `✅ Верно! Все дроби приведены к знаменателю ${L.commonDen}.`);
+    setTimeout(() => { current++; renderLevel(); }, 1500);
+    return;
+  }
+
+  mistakes++;
+
+  if (!commonDenOk) {
+    showFeedback('error', '❌ У дробей получились <b>разные</b> знаменатели. Общий знаменатель должен быть одним и тем же для всех дробей.');
+  } else if (!anyValueOk) {
+    showFeedback('error', '❌ Дроби изменили своё значение. Числитель и знаменатель нужно умножать на <b>одно и то же</b> число.');
+  } else {
+    showFeedback('error', '❌ Значения местами верные, но не все дроби приведены к наименьшему общему знаменателю (или есть ошибки в числителях).');
+  }
+
+  if (mistakes >= 1 && !hintShown) {
+    setTimeout(() => {
+      if (!solved) {
+        hintShown = true;
+        showFeedback('hint', '💡 Подсказка: сначала найди НОК знаменателей ' + L.dens.join(', ') + '.', true);
+      }
+    }, 900);
+  }
+  if (mistakes >= 2) {
+    setTimeout(() => {
+      if (!solved) {
+        showFeedback('hint', `💡 НОЗ = ${L.commonDen}. Теперь для каждой дроби дополнительный множитель = ${L.commonDen} : старый знаменатель.`, true);
+      }
+    }, 1400);
+  }
+  if (mistakes >= 4) {
+    setTimeout(() => {
+      if (!solved) {
+        const parts = L.answer.map(a => `${a.num}/${a.den}`).join(', ');
+        showFeedback('hint', `💡 Ответ: ${parts}.`, true);
+      }
+    }, 1800);
+  }
+}
+
+function showFeedback(type, text, append) {
+  feedbackEl.className = 'feedback show ' + type;
+  if (append) feedbackEl.innerHTML += '<br>' + text;
+  else feedbackEl.innerHTML = text;
+}
+
+document.addEventListener('keydown', e => {
+  if (e.key === 'Enter') checkAnswer();
+});
+
+renderLevel();
+</script>
+</body>
+</html>
