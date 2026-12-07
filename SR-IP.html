@@ -1,0 +1,1220 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Самостоятельная работа: IP-адреса</title>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700;800&family=Rubik:wght@400;500;700&family=JetBrains+Mono:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    background: linear-gradient(140deg, #eef4ff 0%, #f9f0ff 50%, #e8fbff 100%);
+    font-family: 'Rubik', sans-serif;
+    color: #1d2b3a;
+    padding: 2rem 1.2rem 6rem;
+    display: flex;
+    justify-content: center;
+    line-height: 1.5;
+  }
+  .wrap { max-width: 920px; width: 100%; }
+  .hidden { display: none !important; }
+
+  /* ===== Шапка ===== */
+  .topbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 0.4rem;
+    flex-wrap: wrap;
+  }
+  .topbar h1 {
+    font-family: 'Montserrat', sans-serif;
+    font-weight: 800;
+    font-size: clamp(1.6rem, 3.6vw, 2.2rem);
+    background: linear-gradient(135deg, #2b3a8c, #1e8f9e);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    line-height: 1.1;
+  }
+  .btn-home {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    background: linear-gradient(135deg, #2fbf71, #1f9e58);
+    color: #fff;
+    padding: 0.65rem 1.3rem;
+    border-radius: 16px;
+    font-size: 0.95rem;
+    font-weight: 700;
+    text-decoration: none;
+    box-shadow: 0 4px 0 #157040;
+    border: 1px solid #6effb0;
+    transition: 0.15s;
+    white-space: nowrap;
+    font-family: 'Rubik', sans-serif;
+  }
+  .btn-home:hover { transform: translateY(-1px); box-shadow: 0 5px 0 #157040; }
+  .btn-home:active { transform: translateY(3px); box-shadow: 0 1px 0 #157040; }
+  .subtitle {
+    color: #4a5f78;
+    font-size: 1rem;
+    margin-bottom: 1.4rem;
+    font-weight: 500;
+  }
+
+  /* ===== Авторизация ===== */
+  .auth-box {
+    background: #ffffffdd;
+    backdrop-filter: blur(8px);
+    border-radius: 28px;
+    padding: 2.5rem 2rem;
+    border: 1px solid #cfe2ff;
+    box-shadow: 0 20px 40px -16px rgba(20, 60, 120, 0.3);
+    max-width: 500px;
+    margin: 0 auto;
+  }
+  .auth-box h2 {
+    color: #173a5e;
+    margin-bottom: 1rem;
+    font-family: 'Montserrat', sans-serif;
+    text-align: center;
+  }
+  .auth-box > p {
+    color: #4a5f78;
+    margin-bottom: 1.5rem;
+    text-align: center;
+  }
+  .auth-hint {
+    background: #f0f6ff;
+    padding: 10px;
+    border-radius: 12px;
+    margin-bottom: 20px;
+    font-size: 0.9rem;
+    color: #3a5f8a;
+    text-align: center;
+  }
+  .auth-row { margin-bottom: 1.2rem; text-align: left; }
+  .auth-row label {
+    display: block;
+    font-weight: 600;
+    margin-bottom: 0.3rem;
+    color: #173a5e;
+  }
+  .auth-row input {
+    width: 100%;
+    padding: 0.8rem 1rem;
+    border-radius: 14px;
+    border: 2px solid #bcd4f0;
+    font-size: 1.05rem;
+    font-family: 'Rubik', sans-serif;
+    background: #fff;
+  }
+  .auth-row input:focus {
+    outline: none;
+    border-color: #4a90e2;
+    box-shadow: 0 0 0 3px #4a90e233;
+  }
+  .auth-error {
+    color: #d9544d;
+    font-weight: 600;
+    margin-bottom: 1rem;
+    min-height: 1.2rem;
+    display: none;
+    text-align: center;
+  }
+  .auth-error.show { display: block; }
+  .btn-start {
+    width: 100%;
+    padding: 1rem;
+    border-radius: 16px;
+    font-size: 1.15rem;
+    background: linear-gradient(135deg, #2fbf71, #1f9e58);
+    color: #fff;
+    border: none;
+    font-weight: 700;
+    font-family: 'Rubik', sans-serif;
+    cursor: pointer;
+    box-shadow: 0 6px 0 #157040;
+    transition: 0.1s;
+    margin-bottom: 1rem;
+  }
+  .btn-start:hover { transform: translateY(-1px); box-shadow: 0 7px 0 #157040; }
+  .btn-start:active { transform: translateY(3px); box-shadow: 0 3px 0 #157040; }
+  .btn-start:disabled { background: #b8c4d0; box-shadow: 0 6px 0 #8a98a6; cursor: not-allowed; }
+  .btn-home-btm {
+    display: block;
+    width: 100%;
+    text-align: center;
+    text-decoration: none;
+    padding: 0.8rem;
+    border-radius: 16px;
+    font-size: 1rem;
+    background: linear-gradient(135deg, #8899aa, #667788);
+    color: #fff;
+    font-weight: 600;
+    box-shadow: 0 5px 0 #445566;
+    transition: 0.1s;
+  }
+  .btn-home-btm:active { transform: translateY(3px); box-shadow: 0 2px 0 #445566; }
+
+  /* ===== Правила ===== */
+  .rules {
+    background: #ffffffdd;
+    backdrop-filter: blur(8px);
+    border-radius: 20px;
+    padding: 1.1rem 1.4rem;
+    margin-bottom: 1.2rem;
+    border: 1px solid #cfe2ff;
+    box-shadow: 0 10px 24px -12px rgba(20, 60, 120, 0.2);
+    display: flex;
+    gap: 14px;
+    align-items: flex-start;
+  }
+  .rules-icon { font-size: 1.6rem; flex-shrink: 0; }
+  .rules h3 {
+    font-family: 'Montserrat', sans-serif;
+    font-size: 1rem;
+    color: #173a5e;
+    margin-bottom: 0.5rem;
+    font-weight: 700;
+  }
+  .rules ul {
+    padding-left: 18px;
+    color: #2c3e50;
+    font-size: 0.92rem;
+  }
+  .rules li { margin: 3px 0; }
+  .rules strong { color: #0b4a7a; }
+
+  /* ===== Критерии ===== */
+  .criteria {
+    background: #ffffffdd;
+    backdrop-filter: blur(8px);
+    border-radius: 20px;
+    padding: 1.1rem 1.5rem;
+    margin-bottom: 1.4rem;
+    border: 1px solid #cfe2ff;
+    box-shadow: 0 10px 24px -12px rgba(20, 60, 120, 0.2);
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px 26px;
+    align-items: center;
+  }
+  .criteria .crit-title {
+    font-weight: 700;
+    color: #173a5e;
+    font-size: 1rem;
+    width: 100%;
+    margin-bottom: 0.2rem;
+  }
+  .crit-item {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-weight: 500;
+    font-size: 0.95rem;
+  }
+  .crit-mark {
+    font-weight: 800;
+    font-size: 1.05rem;
+    color: #fff;
+    padding: 0.15rem 0.7rem;
+    border-radius: 30px;
+  }
+  .mark5 { background: #2fbf71; }
+  .mark4 { background: #4a90e2; }
+  .mark3 { background: #f2a03d; }
+  .mark2 { background: #d9544d; }
+
+  /* ===== Таймер ===== */
+  .timer-bar {
+    position: sticky;
+    top: 10px;
+    z-index: 50;
+    background: #ffffffec;
+    backdrop-filter: blur(8px);
+    border-radius: 20px;
+    padding: 0.8rem 1.4rem;
+    margin-bottom: 1.4rem;
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    border: 1px solid #cfe2ff;
+    box-shadow: 0 8px 20px -10px rgba(20, 60, 120, 0.3);
+    flex-wrap: wrap;
+  }
+  .timer-label {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-weight: 600;
+    color: #173a5e;
+    font-size: 0.95rem;
+  }
+  .timer-dot {
+    width: 10px; height: 10px;
+    border-radius: 50%;
+    background: #2fbf71;
+    animation: pulse 1.5s infinite;
+  }
+  @keyframes pulse {
+    0%,100% { box-shadow: 0 0 0 0 rgba(47,191,113,0.6); }
+    50% { box-shadow: 0 0 0 8px rgba(47,191,113,0); }
+  }
+  .timer-value {
+    font-family: 'JetBrains Mono', monospace;
+    font-weight: 800;
+    font-size: 1.4rem;
+    color: #1d4e7a;
+    min-width: 76px;
+    text-align: center;
+    transition: color 0.3s;
+  }
+  .timer-value.warn { color: #f2a03d; }
+  .timer-value.danger { color: #d9544d; animation: blink 0.8s infinite; }
+  @keyframes blink { 50% { opacity: 0.4; } }
+  .progress-wrap {
+    flex: 1;
+    min-width: 120px;
+    height: 8px;
+    background: #e3dfed;
+    border-radius: 999px;
+    overflow: hidden;
+  }
+  .progress-bar {
+    height: 100%;
+    width: 100%;
+    background: linear-gradient(90deg, #2fbf71, #4a90e2);
+    border-radius: 999px;
+    transition: width 1s linear, background 0.3s;
+  }
+  .progress-bar.warn { background: linear-gradient(90deg, #f2a03d, #f97316); }
+  .progress-bar.danger { background: linear-gradient(90deg, #d9544d, #dc2626); }
+
+  /* ===== Задания ===== */
+  .q-card {
+    background: #ffffffdd;
+    backdrop-filter: blur(8px);
+    border-radius: 22px;
+    padding: 1.5rem 1.7rem;
+    margin-bottom: 1.2rem;
+    border: 1px solid #cfe2ff;
+    box-shadow: 0 12px 26px -14px rgba(20, 60, 120, 0.25);
+    position: relative;
+    overflow: hidden;
+  }
+  .q-card::before {
+    content: "";
+    position: absolute;
+    top: 0; left: 0;
+    width: 100%; height: 4px;
+    background: linear-gradient(90deg, #a1c4fd, #c2e9fb);
+  }
+  .q-card.q-count::before { background: linear-gradient(90deg, #b06ab3, #8b5cf6); }
+  .q-card.q-network::before { background: linear-gradient(90deg, #0ea5e9, #22c1a4); }
+  .q-card.q-mask::before { background: linear-gradient(90deg, #fccb90, #f2a03d); }
+
+  .q-head {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    margin-bottom: 0.9rem;
+  }
+  .q-num {
+    width: 38px; height: 38px;
+    flex-shrink: 0;
+    border-radius: 12px;
+    display: flex; align-items: center; justify-content: center;
+    background: linear-gradient(135deg, #4a90e2, #3a6fd8);
+    color: #fff;
+    font-family: 'Montserrat', sans-serif;
+    font-weight: 800;
+    font-size: 1rem;
+    box-shadow: 0 4px 0 #2a4f9e;
+  }
+  .q-num.ok { background: linear-gradient(135deg, #2fbf71, #1f9e58); box-shadow: 0 4px 0 #157040; }
+  .q-num.err { background: linear-gradient(135deg, #e0644d, #b53f30); box-shadow: 0 4px 0 #8a2c1c; }
+  .q-text {
+    flex: 1;
+    font-size: 1rem;
+    color: #173a5e;
+    padding-top: 6px;
+    line-height: 1.55;
+  }
+  .q-text code {
+    background: #eef6ff;
+    padding: 0.15rem 0.55rem;
+    border-radius: 8px;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.92rem;
+    color: #0b4a7a;
+    font-weight: 600;
+  }
+  .q-type-tag {
+    display: inline-block;
+    font-size: 0.7rem;
+    font-weight: 700;
+    padding: 3px 10px;
+    border-radius: 999px;
+    margin-left: 8px;
+    vertical-align: middle;
+    text-transform: uppercase;
+    letter-spacing: 0.4px;
+  }
+  .tag-count { background: #ede9fe; color: #6d28d9; }
+  .tag-network { background: #cffafe; color: #0e7490; }
+  .tag-mask { background: #fef3c7; color: #b45309; }
+
+  .q-answer {
+    display: flex;
+    gap: 10px;
+    align-items: center;
+    flex-wrap: wrap;
+    margin-left: 50px;
+  }
+  .q-answer input {
+    flex: 1;
+    min-width: 200px;
+    padding: 0.75rem 1.1rem;
+    border-radius: 14px;
+    border: 2px solid #bcd4f0;
+    font-size: 1rem;
+    font-family: 'JetBrains Mono', monospace;
+    font-weight: 600;
+    color: #1d2b3a;
+    background: #fff;
+    outline: none;
+    transition: 0.15s;
+  }
+  .q-answer input:focus {
+    border-color: #4a90e2;
+    box-shadow: 0 0 0 3px #4a90e233;
+  }
+  .q-answer input.correct-input { border-color: #86efac; background: #f0fdf4; }
+  .q-answer input.wrong-input { border-color: #fca5a5; background: #fff5f3; }
+  .q-answer input:disabled { opacity: 0.95; }
+
+  /* ===== Разбор ===== */
+  .q-review {
+    margin-left: 50px;
+    margin-top: 12px;
+    border-radius: 14px;
+    padding: 14px 18px;
+    font-size: 0.9rem;
+    display: none;
+    line-height: 1.6;
+  }
+  .q-review.show { display: block; animation: slideDown 0.3s ease; }
+  @keyframes slideDown { from { opacity: 0; transform: translateY(-6px); } to { opacity: 1; transform: none; } }
+
+  .q-review.ok-review {
+    background: #e3f9ec;
+    border: 1px solid #86efac;
+    color: #15623b;
+  }
+  .q-review.err-review {
+    background: #ffefec;
+    border: 1px solid #fca5a5;
+    color: #8a2c1c;
+  }
+  .q-review .verdict {
+    font-weight: 800;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 8px;
+  }
+  .q-review .correct-answer-line {
+    font-family: 'JetBrains Mono', monospace;
+    font-weight: 700;
+    color: #8a2c1c;
+    margin-bottom: 8px;
+  }
+  .q-review .correct-answer-line b {
+    background: #ffe4d9;
+    padding: 2px 8px;
+    border-radius: 6px;
+  }
+  .q-review .explain { line-height: 1.6; }
+  .q-review .explain .step {
+    display: flex;
+    gap: 10px;
+    margin: 6px 0;
+  }
+  .q-review .explain .step-n {
+    flex-shrink: 0;
+    width: 22px; height: 22px;
+    background: #f2a03d;
+    color: #fff;
+    border-radius: 6px;
+    font-size: 0.75rem;
+    font-weight: 800;
+    display: flex; align-items: center; justify-content: center;
+    margin-top: 2px;
+  }
+  .q-review .explain .step-n.ok-n { background: #2fbf71; }
+
+  /* Битовая визуализация */
+  .bitviz {
+    background: #1e293b;
+    border-radius: 12px;
+    padding: 12px 14px;
+    margin: 10px 0;
+    font-family: 'JetBrains Mono', monospace;
+    overflow-x: auto;
+  }
+  .bitviz-row {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin: 4px 0;
+    white-space: nowrap;
+  }
+  .bitviz-label {
+    color: #94a3b8;
+    font-size: 0.72rem;
+    min-width: 72px;
+    text-align: right;
+    font-weight: 600;
+  }
+  .bits { display: flex; gap: 2px; }
+  .bit {
+    width: 20px; height: 26px;
+    display: flex; align-items: center; justify-content: center;
+    border-radius: 5px; font-size: 0.72rem; font-weight: 700; color: #fff;
+  }
+  .bit.one { background: linear-gradient(135deg, #6366f1, #8b5cf6); }
+  .bit.zero { background: #334155; color: #94a3b8; }
+  .bitviz-result .bit { background: linear-gradient(135deg, #2fbf71, #0ea5e9) !important; color: #fff !important; }
+  .bitviz-result .bit.zero { background: #134e4a !important; color: #6ee7b7 !important; }
+
+  /* ===== Кнопка завершения ===== */
+  .btn-check {
+    font-family: 'Rubik', sans-serif;
+    font-weight: 700;
+    font-size: 1.15rem;
+    padding: 0.9rem 2rem;
+    border: none;
+    border-radius: 18px;
+    background: linear-gradient(135deg, #2fbf71, #1f9e58);
+    color: #fff;
+    cursor: pointer;
+    box-shadow: 0 6px 0 #157040;
+    transition: 0.1s;
+    display: block;
+    width: 100%;
+    margin-top: 1.4rem;
+  }
+  .btn-check:hover:not(:disabled) { transform: translateY(-1px); box-shadow: 0 7px 0 #157040; }
+  .btn-check:active:not(:disabled) { transform: translateY(3px); box-shadow: 0 3px 0 #157040; }
+  .btn-check:disabled { background: #b8c4d0; box-shadow: 0 6px 0 #8a98a6; cursor: not-allowed; }
+
+  /* ===== Результат ===== */
+  .result-box {
+    margin-top: 1.6rem;
+    background: #ffffffdd;
+    backdrop-filter: blur(8px);
+    border-radius: 28px;
+    padding: 2rem 2rem;
+    border: 2px solid #cfe2ff;
+    box-shadow: 0 20px 40px -16px rgba(20, 60, 120, 0.3);
+    display: none;
+    text-align: center;
+  }
+  .result-box.show { display: block; animation: fadeIn 0.4s ease; }
+  @keyframes fadeIn {
+    from { opacity: 0; transform: translateY(10px); }
+    to { opacity: 1; transform: none; }
+  }
+  .result-title {
+    font-family: 'Montserrat', sans-serif;
+    font-weight: 800;
+    font-size: 1.5rem;
+    margin-bottom: 0.6rem;
+    color: #173a5e;
+  }
+  .result-emoji { font-size: 3rem; margin: 0.4rem 0; }
+  .result-mark {
+    display: inline-block;
+    font-family: 'Montserrat', sans-serif;
+    font-weight: 800;
+    font-size: 3rem;
+    padding: 0.3rem 1.6rem;
+    border-radius: 28px;
+    color: #fff;
+    margin: 0.6rem 0;
+    box-shadow: 0 10px 0 rgba(0,0,0,0.12);
+  }
+  .result-summary {
+    font-size: 1.05rem;
+    margin: 0.6rem 0;
+    color: #2c3e50;
+  }
+  .result-stats {
+    display: flex;
+    gap: 10px;
+    justify-content: center;
+    flex-wrap: wrap;
+    margin: 1rem 0 1.2rem;
+  }
+  .result-stats span {
+    background: #f5f3fb;
+    padding: 0.55rem 1.1rem;
+    border-radius: 20px;
+    font-weight: 600;
+    font-size: 0.9rem;
+    color: #173a5e;
+  }
+
+  .review-title {
+    font-family: 'Montserrat', sans-serif;
+    font-weight: 700;
+    font-size: 1.15rem;
+    color: #173a5e;
+    margin-bottom: 0.8rem;
+    text-align: left;
+    margin-top: 1.6rem;
+  }
+  .review-subtitle {
+    color: #6b7f95;
+    font-size: 0.88rem;
+    margin-bottom: 1rem;
+    text-align: left;
+  }
+
+  .allgood {
+    background: #e3f9ec;
+    border-left: 5px solid #2fbf71;
+    border-radius: 14px;
+    padding: 1rem 1.2rem;
+    color: #15623b;
+    font-weight: 600;
+    font-size: 1rem;
+    text-align: left;
+  }
+
+  .save-status {
+    margin-top: 1rem;
+    font-size: 0.92rem;
+    color: #4a5f78;
+    padding: 0.6rem 1rem;
+    border-radius: 12px;
+    background: #f5f3fb;
+    text-align: center;
+  }
+  .save-status.ok { background: #e3f9ec; color: #15623b; }
+  .save-status.err { background: #ffefec; color: #8a2c1c; }
+
+  .result-actions {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+    justify-content: center;
+    margin-top: 1.2rem;
+  }
+  .result-actions .btn-home { display: inline-flex; }
+  .result-actions .btn-restart {
+    display: inline-block;
+    padding: 0.9rem 1.8rem;
+    border-radius: 18px;
+    font-family: 'Rubik', sans-serif;
+    font-weight: 700;
+    font-size: 1rem;
+    background: linear-gradient(135deg, #8899aa, #667788);
+    color: #fff;
+    border: none;
+    cursor: pointer;
+    box-shadow: 0 5px 0 #445566;
+    transition: 0.1s;
+    text-decoration: none;
+  }
+  .result-actions .btn-restart:active { transform: translateY(3px); box-shadow: 0 2px 0 #445566; }
+
+  @media (max-width: 700px) {
+    body { padding: 1.2rem 0.7rem 5rem; }
+    .q-card { padding: 1.15rem 1.1rem; }
+    .criteria { padding: 1rem 1.1rem; }
+    .result-box { padding: 1.3rem 1.1rem; }
+    .q-answer, .q-review { margin-left: 0; }
+    .timer-value { font-size: 1.2rem; }
+    .btn-home .btn-home-txt { display: none; }
+    .btn-home { padding: 0.6rem 0.9rem; }
+    .btn-home::before { content: '🏠'; font-size: 1.1rem; }
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <!-- ===== Шапка ===== -->
+  <div class="topbar">
+    <h1>🌐 Самостоятельная работа · IP-адреса</h1>
+    <a href="index.html" class="btn-home" title="На главную">
+      <span class="btn-home-txt">На главную</span>
+      <span aria-hidden="true">🏠</span>
+    </a>
+  </div>
+  <p class="subtitle">IP-адреса, маски и адреса сети · 5 заданий · 10 минут</p>
+
+  <!-- ===== ЭКРАН АВТОРИЗАЦИИ ===== -->
+  <div id="authScreen" class="auth-box">
+    <h2>📝 Вход в работу</h2>
+    <p>Введите ФИО и класс, как в журнале.<br>Работа доступна только зарегистрированным ученикам.</p>
+    <div class="auth-hint">
+      Пример: <b>Иванов Иван</b> и класс <b>9А</b>
+    </div>
+    <div class="auth-row">
+      <label>ФИО (как в журнале)</label>
+      <input type="text" id="inpFIO" placeholder="Иванов Иван" autocomplete="off">
+    </div>
+    <div class="auth-row">
+      <label>Класс</label>
+      <input type="text" id="inpKlass" placeholder="9А" autocomplete="off">
+    </div>
+    <div class="auth-error" id="authError"></div>
+    <button class="btn-start" id="btnStart" onclick="checkStudent()">Проверить и начать</button>
+    <a href="index.html" class="btn-home-btm">🏠 Вернуться на главную</a>
+  </div>
+
+  <!-- ===== ЭКРАН РАБОТЫ ===== -->
+  <div id="workScreen" class="hidden">
+
+    <div class="rules" id="rulesBlock">
+      <div class="rules-icon">📋</div>
+      <div>
+        <h3>Как проходит работа</h3>
+        <ul>
+          <li>Достанется <strong>5 случайных заданий</strong> трёх типов: количество адресов, адрес сети, маска.</li>
+          <li>На выполнение — <strong>10 минут</strong>. По истечении времени работа сдаётся автоматически.</li>
+          <li>В конце — <strong>оценка</strong> и подробный <strong>разбор ошибок</strong>.</li>
+          <li>Записывайте вычисления на черновике — так меньше ошибок.</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="criteria">
+      <div class="crit-title">📊 Критерии оценивания (из 5 заданий):</div>
+      <div class="crit-item"><span class="crit-mark mark5">5</span> 5 верных</div>
+      <div class="crit-item"><span class="crit-mark mark4">4</span> 4 верных</div>
+      <div class="crit-item"><span class="crit-mark mark3">3</span> 3 верных</div>
+      <div class="crit-item"><span class="crit-mark mark2">2</span> 0–2 верных</div>
+    </div>
+
+    <div class="timer-bar" id="timerBar">
+      <div class="timer-label">
+        <span class="timer-dot" id="timerDot"></span>
+        <span>Осталось времени</span>
+      </div>
+      <div class="timer-value" id="timerDisplay">10:00</div>
+      <div class="progress-wrap">
+        <div class="progress-bar" id="progressBar"></div>
+      </div>
+    </div>
+
+    <div id="questionsContainer"></div>
+
+    <button class="btn-check" id="submitBtn">Завершить работу и узнать оценку</button>
+
+    <div class="result-box" id="resultBox">
+      <div class="result-title">📋 Результат</div>
+      <div class="result-emoji" id="scoreEmoji">🎯</div>
+      <div class="result-mark" id="resultMark">«—»</div>
+      <div class="result-summary" id="resultSummary"></div>
+      <div class="result-stats">
+        <span id="statCorrect">✅ Верно: 0</span>
+        <span id="statWrong">❌ Ошибок: 0</span>
+        <span id="statTime">⏱️ Время: —</span>
+      </div>
+      <div id="reviewContainer"></div>
+      <div class="save-status" id="saveStatus">⏳ Сохраняем результат…</div>
+      <div class="result-actions">
+        <button class="btn-restart" onclick="restartWork()">🔄 Пройти заново</button>
+        <a href="index.html" class="btn-home">
+          <span class="btn-home-txt">На главную</span>
+          <span aria-hidden="true">🏠</span>
+        </a>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<script>
+const BACKEND_URL = 'https://script.google.com/macros/s/AKfycbxR6Q33g8B7s6O5FZzqB23AcfXQIw9gmo2S2tiDd7wpyyG2tp9-OtiyU6w0MhXz6NQJww/exec';
+const $ = id => document.getElementById(id);
+
+let studentName = '';
+let studentClass = '';
+let currentQuestions = [];
+let totalSeconds = 600;
+let remainingSeconds = 600;
+let timerId = null;
+let finished = false;
+let startTime = null;
+let quizStarted = false;
+
+/* ============================================================
+   УТИЛИТЫ
+============================================================ */
+const toBin = (n, bits = 8) => n.toString(2).padStart(bits, '0');
+function renderBits(binStr, { result = false } = {}) {
+  return binStr.split('').map(b =>
+    `<span class="bit ${b === '1' ? 'one' : 'zero'}">${b}</span>`
+  ).join('');
+}
+function shuffle(arr) {
+  const a = arr.slice();
+  for (let i = a.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [a[i], a[j]] = [a[j], a[i]];
+  }
+  return a;
+}
+function formatTime(sec) {
+  const m = Math.floor(sec / 60).toString().padStart(2, '0');
+  const s = (sec % 60).toString().padStart(2, '0');
+  return m + ':' + s;
+}
+function normalize(s) {
+  return (s || '').toLowerCase().replace(/\s+/g, '').replace(/[^0-9a-zа-я.]/g, '');
+}
+
+/* ============================================================
+   АВТОРИЗАЦИЯ
+============================================================ */
+async function checkStudent() {
+  const fio = $('inpFIO').value.trim();
+  const klass = $('inpKlass').value.trim().toUpperCase();
+  const err = $('authError');
+  err.classList.remove('show');
+
+  if (fio.length < 5) {
+    err.textContent = 'Введите имя и фамилию полностью.';
+    err.classList.add('show');
+    return;
+  }
+  if (klass.length < 1) {
+    err.textContent = 'Введите ваш класс (например, 9А).';
+    err.classList.add('show');
+    return;
+  }
+
+  const btn = $('btnStart');
+  btn.disabled = true;
+  btn.textContent = 'Проверяем...';
+
+  let data;
+  try {
+    const resp = await fetch(
+      `${BACKEND_URL}?action=checkStudent&fio=${encodeURIComponent(fio)}&klass=${encodeURIComponent(klass)}`
+    );
+    data = await resp.json();
+  } catch (e) {
+    err.textContent = 'Ошибка сети. Попробуйте позже.';
+    err.classList.add('show');
+    btn.disabled = false;
+    btn.textContent = 'Проверить и начать';
+    return;
+  }
+
+  if (!data || !data.found) {
+    err.textContent = 'Ученик не найден в списке этого класса. Обратитесь к учителю.';
+    err.classList.add('show');
+    btn.disabled = false;
+    btn.textContent = 'Проверить и начать';
+    return;
+  }
+
+  studentName = fio;
+  studentClass = klass;
+  quizStarted = true;
+  $('authScreen').classList.add('hidden');
+  $('workScreen').classList.remove('hidden');
+  startWork();
+}
+
+/* ============================================================
+   БАНКИ ЗАДАНИЙ
+============================================================ */
+const bankCount = [
+  { mask: '255.255.255.0', answer: '256', zeros: 8, explain: 'Маска .0 = 00000000₂ → 8 нулей. 2⁸ = 256.' },
+  { mask: '255.255.0.0', answer: '65536', zeros: 16, explain: 'Два последних октета — нули → 16 нулей. 2¹⁶ = 65536.' },
+  { mask: '255.255.255.128', answer: '128', zeros: 7, explain: '128 = 10000000₂ → 7 нулей. 2⁷ = 128.' },
+  { mask: '255.255.255.192', answer: '64', zeros: 6, explain: '192 = 11000000₂ → 6 нулей. 2⁶ = 64.' },
+  { mask: '255.255.255.224', answer: '32', zeros: 5, explain: '224 = 11100000₂ → 5 нулей. 2⁵ = 32.' },
+  { mask: '255.255.255.240', answer: '16', zeros: 4, explain: '240 = 11110000₂ → 4 нуля. 2⁴ = 16.' },
+  { mask: '255.255.255.248', answer: '8', zeros: 3, explain: '248 = 11111000₂ → 3 нуля. 2³ = 8.' },
+  { mask: '255.255.255.252', answer: '4', zeros: 2, explain: '252 = 11111100₂ → 2 нуля. 2² = 4.' },
+  { mask: '255.255.255.254', answer: '2', zeros: 1, explain: '254 = 11111110₂ → 1 ноль. 2¹ = 2.' },
+  { mask: '255.255.255.255', answer: '1', zeros: 0, explain: 'Все биты — единицы → 0 нулей. 2⁰ = 1.' },
+  { mask: '255.255.128.0', answer: '32768', zeros: 15, explain: 'Последние 15 бит — нули. 2¹⁵ = 32768.' },
+  { mask: '255.255.192.0', answer: '16384', zeros: 14, explain: 'Последние 14 бит — нули. 2¹⁴ = 16384.' }
+];
+const bankNetwork = [
+  { ip: '192.168.1.45', mask: '255.255.255.0', answer: '192.168.1.0' },
+  { ip: '192.168.1.45', mask: '255.255.255.192', answer: '192.168.1.0' },
+  { ip: '192.168.1.100', mask: '255.255.255.128', answer: '192.168.1.0' },
+  { ip: '192.168.1.100', mask: '255.255.255.192', answer: '192.168.1.64' },
+  { ip: '10.5.7.23', mask: '255.255.0.0', answer: '10.5.0.0' },
+  { ip: '172.16.45.200', mask: '255.255.240.0', answer: '172.16.32.0' },
+  { ip: '10.10.10.10', mask: '255.255.255.248', answer: '10.10.10.8' },
+  { ip: '192.168.100.55', mask: '255.255.255.224', answer: '192.168.100.32' },
+  { ip: '10.20.30.40', mask: '255.255.255.252', answer: '10.20.30.40' },
+  { ip: '192.168.5.130', mask: '255.255.255.128', answer: '192.168.5.128' },
+  { ip: '10.0.0.77', mask: '255.255.255.192', answer: '10.0.0.64' },
+  { ip: '172.20.10.150', mask: '255.255.255.224', answer: '172.20.10.128' }
+];
+const bankMask = [
+  { ip: '192.168.1.45', net: '192.168.1.0', answer: '255.255.255.0' },
+  { ip: '192.168.1.100', net: '192.168.1.64', answer: '255.255.255.192' },
+  { ip: '192.168.1.200', net: '192.168.1.128', answer: '255.255.255.128' },
+  { ip: '192.168.1.55', net: '192.168.1.32', answer: '255.255.255.224' },
+  { ip: '10.5.7.23', net: '10.5.4.0', answer: '255.255.252.0' },
+  { ip: '172.16.45.200', net: '172.16.32.0', answer: '255.255.240.0' },
+  { ip: '10.10.10.10', net: '10.10.10.8', answer: '255.255.255.248' },
+  { ip: '192.168.100.55', net: '192.168.100.32', answer: '255.255.255.224' },
+  { ip: '10.20.30.40', net: '10.20.30.40', answer: '255.255.255.255' },
+  { ip: '192.168.5.130', net: '192.168.5.128', answer: '255.255.255.128' },
+  { ip: '10.0.0.200', net: '10.0.0.192', answer: '255.255.255.192' },
+  { ip: '172.20.10.150', net: '172.20.10.128', answer: '255.255.255.128' }
+];
+
+/* ============================================================
+   ПОСТРОЕНИЕ ВОПРОСОВ
+============================================================ */
+function buildCountQuestion(item) {
+  return {
+    type: 'count',
+    tagLabel: 'Количество адресов',
+    tagClass: 'tag-count',
+    question: `Сколько IP-адресов в сети с маской <code>${item.mask}</code>?`,
+    answer: item.answer,
+    explain: `
+      <div class="step"><span class="step-n">1</span><span>Маска <code>${item.mask}</code> в двоичном виде содержит <b>${item.zeros} нулей</b> на конце.</span></div>
+      <div class="step"><span class="step-n">2</span><span>Количество адресов = 2<sup>${item.zeros}</sup> = <b>${item.answer}</b>.</span></div>
+      <div class="step"><span class="step-n">3</span><span>${item.explain}</span></div>
+    `
+  };
+}
+function buildNetworkQuestion(item) {
+  const ipLast = +item.ip.split('.')[3];
+  const maskLast = +item.mask.split('.')[3];
+  const resLast = ipLast & maskLast;
+  return {
+    type: 'network',
+    tagLabel: 'Адрес сети',
+    tagClass: 'tag-network',
+    question: `Найдите адрес сети для IP <code>${item.ip}</code> и маски <code>${item.mask}</code>.`,
+    answer: item.answer,
+    explain: `
+      <div class="step"><span class="step-n">1</span><span>Первые октеты не меняются. Работаем с последним октетом.</span></div>
+      <div class="step"><span class="step-n">2</span><span>Переводим в двоичный вид и выполняем побитовое И (AND):</span></div>
+      <div class="bitviz">
+        <div class="bitviz-row"><span class="bitviz-label">IP .${ipLast}</span><div class="bits">${renderBits(toBin(ipLast))}</div></div>
+        <div class="bitviz-row"><span class="bitviz-label">Маска .${maskLast}</span><div class="bits">${renderBits(toBin(maskLast))}</div></div>
+        <div class="bitviz-row" style="margin-top:6px;padding-top:6px;border-top:1px dashed #475569;">
+          <span class="bitviz-label" style="color:#fbbf24;">AND =</span>
+          <div class="bits bitviz-result">${renderBits(toBin(resLast))}</div>
+          <span style="color:#6ee7b7;font-weight:700;margin-left:8px;">= ${resLast}</span>
+        </div>
+      </div>
+      <div class="step"><span class="step-n">3</span><span>Получаем адрес сети: <b>${item.answer}</b>.</span></div>
+    `
+  };
+}
+function buildMaskQuestion(item) {
+  const ipLast = +item.ip.split('.')[3];
+  const netLast = +item.net.split('.')[3];
+  const maskLast = +item.answer.split('.')[3];
+  const binIP = toBin(ipLast);
+  const binNet = toBin(netLast);
+  let diffIdx = -1;
+  for (let i = 0; i < 8; i++) if (binIP[i] !== binNet[i]) { diffIdx = i; break; }
+  let matchCount = diffIdx === -1 ? 8 : diffIdx;
+  return {
+    type: 'mask',
+    tagLabel: 'Маска подсети',
+    tagClass: 'tag-mask',
+    question: `Найдите маску, если IP <code>${item.ip}</code>, а адрес сети <code>${item.net}</code>.`,
+    answer: item.answer,
+    explain: `
+      <div class="step"><span class="step-n">1</span><span>Сравниваем двоичные записи последнего октета IP и адреса сети:</span></div>
+      <div class="bitviz">
+        <div class="bitviz-row"><span class="bitviz-label">IP .${ipLast}</span><div class="bits">${renderBits(binIP)}</div></div>
+        <div class="bitviz-row"><span class="bitviz-label">Сеть .${netLast}</span><div class="bits">${renderBits(binNet)}</div></div>
+        <div class="bitviz-row" style="margin-top:6px;padding-top:6px;border-top:1px dashed #475569;">
+          <span class="bitviz-label" style="color:#fbbf24;">Маска =</span>
+          <div class="bits bitviz-result">${renderBits(toBin(maskLast))}</div>
+          <span style="color:#6ee7b7;font-weight:700;margin-left:8px;">= ${maskLast}</span>
+        </div>
+      </div>
+      <div class="step"><span class="step-n">2</span><span>Первые <b>${matchCount}</b> бит(а) совпадают → в маске там единицы. Дальше — нули.</span></div>
+      <div class="step"><span class="step-n">3</span><span>Получаем маску: <b>${item.answer}</b>.</span></div>
+    `
+  };
+}
+
+/* ============================================================
+   ГЕНЕРАЦИЯ 5 ВОПРОСОВ
+============================================================ */
+function generateQuestions() {
+  const pickCount = shuffle(bankCount)[0];
+  const pickNetwork = shuffle(bankNetwork)[0];
+  const pickMask = shuffle(bankMask)[0];
+  const restCount = bankCount.filter(x => x !== pickCount);
+  const restNetwork = bankNetwork.filter(x => x !== pickNetwork);
+  const restMask = bankMask.filter(x => x !== pickMask);
+  const pool = [
+    ...restCount.map(x => ({ kind: 'count', item: x })),
+    ...restNetwork.map(x => ({ kind: 'network', item: x })),
+    ...restMask.map(x => ({ kind: 'mask', item: x }))
+  ];
+  const extra = shuffle(pool).slice(0, 2);
+  const allPicks = [
+    { kind: 'count', item: pickCount },
+    { kind: 'network', item: pickNetwork },
+    { kind: 'mask', item: pickMask },
+    ...extra
+  ];
+  return shuffle(allPicks).map(({ kind, item }) => {
+    if (kind === 'count') return buildCountQuestion(item);
+    if (kind === 'network') return buildNetworkQuestion(item);
+    return buildMaskQuestion(item);
+  });
+}
+
+/* ============================================================
+   РЕНДЕР
+============================================================ */
+function renderQuestions(questions) {
+  const container = $('questionsContainer');
+  container.innerHTML = '';
+  questions.forEach((q, idx) => {
+    const div = document.createElement('div');
+    div.className = 'q-card q-' + q.type;
+    div.dataset.idx = idx;
+    div.innerHTML = `
+      <div class="q-head">
+        <span class="q-num">${idx + 1}</span>
+        <span class="q-text">
+          ${q.question}
+          <span class="q-type-tag ${q.tagClass}">${q.tagLabel}</span>
+        </span>
+      </div>
+      <div class="q-answer">
+        <input type="text" placeholder="Введите ответ" data-idx="${idx}" autocomplete="off">
+      </div>
+      <div class="q-review" data-idx="${idx}"></div>
+    `;
+    container.appendChild(div);
+  });
+}
+
+/* ============================================================
+   ТАЙМЕР
+============================================================ */
+function updateTimerUI() {
+  $('timerDisplay').textContent = formatTime(remainingSeconds);
+  const pct = (remainingSeconds / totalSeconds) * 100;
+  $('progressBar').style.width = pct + '%';
+
+  $('timerDisplay').classList.remove('warn', 'danger');
+  $('progressBar').classList.remove('warn', 'danger');
+  $('timerDot').style.background = '#2fbf71';
+
+  if (remainingSeconds <= 60) {
+    $('timerDisplay').classList.add('danger');
+    $('progressBar').classList.add('danger');
+    $('timerDot').style.background = '#d9544d';
+  } else if (remainingSeconds <= 180) {
+    $('timerDisplay').classList.add('warn');
+    $('progressBar').classList.add('warn');
+    $('timerDot').style.background = '#f2a03d';
+  }
+}
+function startTimer() {
+  if (timerId) clearInterval(timerId);
+  startTime = Date.now();
+  updateTimerUI();
+  timerId = setInterval(() => {
+    remainingSeconds--;
+    if (remainingSeconds <= 0) {
+      remainingSeconds = 0;
+      updateTimerUI();
+      clearInterval(timerId);
+      timerId = null;
+      finishWork(true);
+      return;
+    }
+    updateTimerUI();
+  }, 1000);
+}
+
+/* ============================================================
+   СТАРТ / ПЕРЕЗАПУСК
+============================================================ */
+function startWork() {
+  finished = false;
+  remainingSeconds = totalSeconds;
+  $('submitBtn').disabled = false;
+  $('submitBtn').textContent = 'Завершить работу и узнать оценку';
+  $('resultBox').classList.remove('show');
+  $('rulesBlock').style.display = '';
+  $('timerBar').style.display = '';
+
+  currentQuestions = generateQuestions();
+  renderQuestions(currentQuestions);
+
+  const firstInput = $('questionsContainer').querySelector('input');
+  if (firstInput) firstInput.focus();
+
+  startTimer();
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+function restartWork() {
+  if (!confirm('Пройти работу заново? Текущий результат останется в таблице, вы создадите новую попытку.')) return;
+  startWork();
+}
+
+/* ============================================================
+   ЗАВЕРШЕНИЕ
+============================================================ */
+$('submitBtn').addEventListener('click', () => {
+  if (finished) return;
+  const inputs = $('questionsContainer').querySelectorAll('input');
+  let emptyCount = 0;
+  inputs.forEach(i => { if (!i.value.trim()) emptyCount++; });
+  if (emptyCount > 0) {
+    if (!confirm(`Вы не ответили на ${emptyCount} вопрос(ов). Завершить работу?`)) return;
+  }
+  finishWork(false);
+});
+
+async function finishWork(autoSubmit = false) {
+  if (finished) return;
+  finished = true;
+  if (timerId) { clearInterval(timerId); timerId = null; }
+
+  $('submitBtn').disabled = true;
+  $('submitBtn').textContent = autoSubmit ? '⏰ Время вышло — работа сдана' : '✅ Работа завершена';
+
+  const inputs = $('questionsContainer').querySelectorAll('input');
+  const questionDivs = $('questionsContainer').querySelectorAll('.q-card');
+  let correctCount = 0;
+
+  currentQuestions.forEach((q, idx) => {
+    const div = questionDivs[idx];
+    const input = div.querySelector('input');
+    const reviewDiv = div.querySelector('.q-review');
+    const qNum = div.querySelector('.q-num');
+    const userAnswer = normalize(input.value);
+    const correctAnswer = normalize(q.answer);
+    const isCorrect = userAnswer !== '' && userAnswer === correctAnswer;
+    input.disabled = true;
+
+    if (isCorrect) {
+      correctCount++;
+      input.classList.add('correct-input');
+      qNum.classList.add('ok');
+      qNum.textContent = '✓';
+      reviewDiv.className = 'q-review ok-review show';
+      reviewDiv.innerHTML = `
+        <div class="verdict">✅ Верно!</div>
+        <div class="explain">
+          <div class="step"><span class="step-n ok-n">i</span><span>Ваш ответ: <b>${input.value}</b>. Всё правильно.</span></div>
+          ${q.explain}
+        </div>
+      `;
+    } else {
+      input.classList.add('wrong-input');
+      qNum.classList.add('err');
+      qNum.textContent = '✗';
+      reviewDiv.className = 'q-review err-review show';
+      reviewDiv.innerHTML = `
+        <div class="verdict">❌ Ошибка</div>
+        <div class="correct-answer-line">Правильный ответ: <b>${q.answer}</b></div>
+        <div style="font-size:0.85rem;margin-bottom:8px;color:#8a2c1c;">
+          ${userAnswer === '' ? 'Вы не ввели ответ.' : 'Вы ввели: <b>' + input.value + '</b>.'}
+        </div>
+        <div class="explain">
+          <div style="font-weight:700;margin-bottom:6px;">Как решать:</div>
+          ${q.explain}
+        </div>
+      `;
+    }
+  });
+
+  /* ===== Оценка ===== */
+  let markText = '2', markClass = 'mark2', emoji = '🔁', msg = '';
+  if (correctCount === 5) { markText = '5'; markClass = 'mark5'; emoji = '🏆'; msg = 'Отлично! Вы полностью разобрались в теме.'; }
+  else if (correctCount === 4) { markText = '4'; markClass = 'mark4'; emoji = '🎉'; msg = 'Хорошо! Совсем чуть-чуть до идеала.'; }
+  else if (correctCount === 3) { markText = '3'; markClass = 'mark3'; emoji = '👍'; msg = 'Неплохо, но стоит повторить теорию и потренироваться.'; }
+  else { emoji = correctCount === 2 ? '📖' : '🔁'; msg = correctCount === 2 ? 'Слабо. Рекомендую вернуться к теории и разобрать примеры.' : 'Нужно серьёзно повторить тему. Не сдавайтесь!'; }
+
+  const elapsed = startTime ? Math.round((Date.now() - startTime) / 1000) : 0;
+
+  $('scoreEmoji').textContent = emoji;
+  $('resultMark').textContent = '«' + markText + '»';
+  $('resultMark').className = 'result-mark ' + markClass;
+  $('resultSummary').innerHTML =
+    'Правильных ответов: <b>' + correctCount + ' из 5</b>' +
+    (autoSubmit ? '<br><span style="color:#d9544d;font-weight:600;">⏰ Время вышло — работа сдана автоматически.</span>' : '') +
+    '<br><span style="color:#6b7f95;font-size:0.92rem;">' + msg + '</span>';
+  $('statCorrect').textContent = '✅ Верно: ' + correctCount;
+  $('statWrong').textContent = '❌ Ошибок: ' + (5 - correctCount);
+  $('statTime').textContent = '⏱️ Время: ' + formatTime(elapsed);
+
+  $('reviewContainer').innerHTML = '';
+  $('resultBox').classList.add('show');
+  $('resultBox').scrollIntoView({ behavior: 'smooth', block: 'start' });
+
+  /* ===== Сохранение в Google-таблицу ===== */
+  const statusEl = $('saveStatus');
+  const date = new Date().toLocaleString('ru-RU');
+  try {
+    const resp = await fetch(BACKEND_URL, {
+      method: 'POST',
+      headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+      body: JSON.stringify({
+        action: 'addResult',
+        fio: studentName,
+        klass: studentClass,
+        topic: 'Самостоятельная работа: IP-адреса',
+        grade: markText,
+        datetime: date,
+        correct: correctCount,
+        total: 5
+      })
+    });
+    const data = await resp.json();
+    if (data && data.ok) {
+      statusEl.className = 'save-status ok';
+      statusEl.textContent = '✅ Результат сохранён в бортжурнал.';
+    } else {
+      statusEl.className = 'save-status err';
+      statusEl.textContent = '⚠️ Результат не сохранён на сервере. Сообщите учителю.';
+    }
+  } catch (e) {
+    statusEl.className = 'save-status err';
+    statusEl.textContent = '⚠️ Ошибка сети — результат не сохранён. Сообщите учителю.';
+  }
+}
+
+/* ============================================================
+   ENTER НА АВТОРИЗАЦИИ + ПРЕДУПРЕЖДЕНИЕ
+============================================================ */
+$('inpKlass').addEventListener('keydown', e => {
+  if (e.key === 'Enter') checkStudent();
+});
+window.addEventListener('beforeunload', e => {
+  if (quizStarted && !finished) {
+    e.preventDefault();
+    e.returnValue = '';
+  }
+});
+</script>
+</body>
+</html>
