@@ -1,0 +1,1265 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Прямая и обратная пропорциональность · 6 класс</title>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700;800&family=Rubik:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    background: linear-gradient(140deg, #eef4ff 0%, #f9f0ff 50%, #e8fbff 100%);
+    font-family: 'Rubik', sans-serif;
+    color: #1d2b3a;
+    padding: 2rem 1.2rem 6rem;
+    display: flex;
+    justify-content: center;
+    line-height: 1.55;
+    min-height: 100vh;
+  }
+  .wrap { max-width: 960px; width: 100%; }
+  .hidden { display: none !important; }
+
+  /* ===== Шапка ===== */
+  .topbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 0.4rem;
+    flex-wrap: wrap;
+  }
+  .topbar h1 {
+    font-family: 'Montserrat', sans-serif;
+    font-weight: 800;
+    font-size: clamp(1.6rem, 3.4vw, 2.1rem);
+    background: linear-gradient(135deg, #2b3a8c, #1e8f9e);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    line-height: 1.1;
+  }
+  .btn-home {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    background: linear-gradient(135deg, #2fbf71, #1f9e58);
+    color: #fff;
+    padding: 0.65rem 1.3rem;
+    border-radius: 16px;
+    font-size: 0.95rem;
+    font-weight: 700;
+    text-decoration: none;
+    box-shadow: 0 4px 0 #157040;
+    border: 1px solid #6effb0;
+    transition: 0.15s;
+    white-space: nowrap;
+    font-family: 'Rubik', sans-serif;
+  }
+  .btn-home:hover { transform: translateY(-1px); box-shadow: 0 5px 0 #157040; }
+  .btn-home:active { transform: translateY(3px); box-shadow: 0 1px 0 #157040; }
+  .btn-home:focus-visible { outline: 3px solid #be80e6; outline-offset: 2px; }
+  .subtitle {
+    color: #4a5f78;
+    font-size: 1rem;
+    margin-bottom: 1.6rem;
+    font-weight: 500;
+    max-width: 720px;
+  }
+
+  /* ===== Карточки-секции ===== */
+  .card {
+    background: #ffffffdd;
+    backdrop-filter: blur(10px);
+    border-radius: 26px;
+    padding: 1.7rem 1.9rem;
+    border: 1px solid #cfe2ff;
+    box-shadow: 0 14px 30px -14px rgba(20, 60, 120, 0.25);
+    position: relative;
+    overflow: hidden;
+    margin-bottom: 1.4rem;
+  }
+  .card::before {
+    content: "";
+    position: absolute;
+    top: 0; left: 0;
+    width: 100%; height: 5px;
+    background: linear-gradient(90deg, #a1c4fd, #c2e9fb);
+  }
+  .card.s-purple::before { background: linear-gradient(90deg, #b06ab3, #8b5cf6); }
+  .card.s-green::before  { background: linear-gradient(90deg, #84fab0, #2fbf71); }
+  .card.s-coral::before  { background: linear-gradient(90deg, #fccb90, #e0644d); }
+  .card.s-gold::before   { background: linear-gradient(90deg, #fccb90, #f2a03d); }
+  .card.s-blue::before   { background: linear-gradient(90deg, #a1c4fd, #4a90e2); }
+
+  .sec-head {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding-bottom: 0.9rem;
+    border-bottom: 2px dashed #cdd9e5;
+    margin-bottom: 1.1rem;
+  }
+  .sec-badge {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 42px; height: 42px;
+    border-radius: 14px;
+    color: #fff;
+    font-family: 'Montserrat', sans-serif;
+    font-weight: 800;
+    font-size: 1.15rem;
+    box-shadow: 0 4px 0 rgba(0, 0, 0, 0.15);
+    flex-shrink: 0;
+  }
+  .b-purple { background: linear-gradient(135deg, #8b5cf6, #6d28d9); }
+  .b-green  { background: linear-gradient(135deg, #2fbf71, #1e8a4f); }
+  .b-coral  { background: linear-gradient(135deg, #e0644d, #b53f30); }
+  .b-gold   { background: linear-gradient(135deg, #f2a03d, #d97a12); }
+  .b-blue   { background: linear-gradient(135deg, #4a90e2, #2a5f9e); }
+
+  .sec-title {
+    font-family: 'Montserrat', sans-serif;
+    font-weight: 800;
+    font-size: 1.2rem;
+    color: #173a5e;
+    line-height: 1.2;
+  }
+  .sec-title small {
+    display: block;
+    font-family: 'Rubik', sans-serif;
+    font-size: 0.85rem;
+    font-weight: 500;
+    color: #6b7f95;
+    margin-top: 2px;
+  }
+
+  .card p { margin: 0.5rem 0; color: #2c3e50; font-size: 0.98rem; }
+  .card b { color: #0b4a7a; }
+  .card h3 {
+    font-family: 'Montserrat', sans-serif;
+    font-weight: 700;
+    font-size: 1.05rem;
+    color: #173a5e;
+    margin: 1.2rem 0 0.5rem;
+  }
+
+  /* ===== Дроби ===== */
+  .frac {
+    display: inline-block;
+    vertical-align: middle;
+    text-align: center;
+    margin: 0 6px;
+    line-height: 1.15;
+    font-size: 1.1em;
+    color: #0b4a7a;
+  }
+  .frac .top { display: block; padding: 0 8px 2px; border-bottom: 2px solid currentColor; }
+  .frac .bot { display: block; padding: 2px 8px 0; }
+
+  .center { text-align: center; }
+  .big { font-size: 1.15rem; }
+
+  .eqlines {
+    font-family: 'Montserrat', monospace;
+    font-size: 1.05rem;
+    font-weight: 600;
+    line-height: 1.8;
+    background: #f9fcff;
+    border: 1px solid #dce8f5;
+    border-radius: 12px;
+    padding: 0.7rem 1rem;
+    display: inline-block;
+    color: #0b4a7a;
+  }
+
+  /* ===== Таблицы ===== */
+  table.t {
+    border-collapse: collapse;
+    margin: 0.8rem auto;
+    width: auto;
+    min-width: 60%;
+    font-size: 0.94rem;
+  }
+  table.t th {
+    background: linear-gradient(135deg, #4a90e2, #2a5f9e);
+    color: #fff;
+    padding: 0.55rem 0.9rem;
+    font-family: 'Montserrat', sans-serif;
+    font-weight: 700;
+  }
+  table.t td {
+    border: 1px solid #dce8f5;
+    padding: 0.55rem 0.9rem;
+    text-align: center;
+    background: #fff;
+  }
+  table.t tr td:first-child {
+    font-weight: 700;
+    background: #f4f0e8;
+  }
+
+  /* ===== Дефиниции ===== */
+  .defbox {
+    border-radius: 14px;
+    padding: 1rem 1.3rem;
+    margin: 0.9rem 0;
+    font-size: 0.98rem;
+  }
+  .def-green  { background: #e3f9ec; border-left: 5px solid #2fbf71; color: #15623b; }
+  .def-coral  { background: #ffefec; border-left: 5px solid #e0644d; color: #8a2c1c; }
+  .def-purple { background: #f1ecfd; border-left: 5px solid #8b5cf6; color: #4c1d95; }
+  .def-blue   { background: #eef6ff; border-left: 5px solid #4a90e2; color: #173a5e; }
+  .defbox b { color: inherit; }
+  .defbox p { color: inherit; }
+
+  /* ===== Чипы (карточки примеров) ===== */
+  .chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin: 0.9rem 0 0;
+  }
+  .chip {
+    border-radius: 12px;
+    padding: 0.7rem 1rem;
+    font-size: 0.94rem;
+    flex: 1 1 240px;
+    color: #2c3e50;
+  }
+  .chip b { display: block; font-size: 0.98rem; margin-bottom: 2px; color: #0b4a7a; }
+  .chip-g { background: #e3f9ec; border: 1px solid #86efac; }
+  .chip-c { background: #ffefec; border: 1px solid #fca5a5; }
+  .chip-g b { color: #15623b; }
+  .chip-c b { color: #8a2c1c; }
+
+  /* ===== Стрелки (столбики) ===== */
+  .prob-row {
+    display: flex;
+    align-items: stretch;
+    justify-content: center;
+    gap: 16px;
+    margin: 1rem 0 0.3rem;
+  }
+  .vcol { display: flex; flex-direction: column; gap: 6px; min-width: 110px; }
+  .vlabel { font-weight: 700; text-align: center; font-size: 0.85rem; color: #6b7f95; padding-bottom: 2px; }
+  .vbox {
+    border: 1.5px solid #dce8f5;
+    border-radius: 12px;
+    background: #fff;
+    text-align: center;
+    font-family: 'Montserrat', sans-serif;
+    font-size: 1.15rem;
+    font-weight: 700;
+    padding: 0.5rem 0.4rem;
+    color: #173a5e;
+  }
+  .vbox-x { border-color: #8b5cf6; color: #6d28d9; background: #f1ecfd; }
+
+  .varrow { width: 20px; position: relative; align-self: stretch; }
+  .varrow .stem { position: absolute; left: 8px; top: 13px; bottom: 13px; width: 5px; border-radius: 3px; background: currentColor; }
+  .varrow .head { position: absolute; left: 2px; width: 0; height: 0; border: 9px solid transparent; }
+  .varrow.up .head { top: 0; border-bottom: 15px solid currentColor; border-top: 0; }
+  .varrow.down .head { bottom: 0; border-top: 15px solid currentColor; border-bottom: 0; }
+
+  .arrow-cap {
+    display: flex;
+    justify-content: center;
+    margin: 0.4rem 0 0;
+  }
+  .tag {
+    display: inline-block;
+    padding: 3px 12px;
+    border-radius: 999px;
+    font-weight: 700;
+    font-size: 0.8rem;
+    white-space: nowrap;
+  }
+  .tag-g { background: #e3f9ec; color: #15623b; border: 1px solid #86efac; }
+  .tag-c { background: #ffefec; color: #8a2c1c; border: 1px solid #fca5a5; }
+
+  /* ===== Шпаргалка ===== */
+  table.cheat td, table.cheat th { padding: 0.55rem 0.8rem; }
+  .pair { white-space: nowrap; font-size: 1.3rem; letter-spacing: 4px; }
+  .pair-g { color: #15623b; }
+  .pair-c { color: #8a2c1c; }
+
+  /* ===== Алгоритм ===== */
+  .steps {
+    counter-reset: st;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    margin-top: 0.9rem;
+  }
+  .step {
+    display: flex;
+    gap: 14px;
+    align-items: flex-start;
+    background: #f9fcff;
+    border: 1.5px solid #dce8f5;
+    border-radius: 14px;
+    padding: 0.7rem 1rem;
+    font-size: 0.96rem;
+    color: #2c3e50;
+  }
+  .step::before {
+    counter-increment: st;
+    content: counter(st);
+    flex: 0 0 32px;
+    height: 32px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, #4a90e2, #2a5f9e);
+    color: #fff;
+    font-family: 'Montserrat', sans-serif;
+    font-weight: 800;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.95rem;
+    box-shadow: 0 3px 0 #1e4578;
+  }
+
+  /* ===== Задачи с решениями ===== */
+  .task-card {
+    border: 1.5px solid #dce8f5;
+    border-radius: 14px;
+    padding: 1rem 1.3rem;
+    margin: 0.9rem 0;
+    background: #fff;
+    color: #2c3e50;
+    font-size: 0.96rem;
+  }
+  .task-card .num {
+    font-family: 'Montserrat', sans-serif;
+    font-weight: 800;
+    color: #4a90e2;
+  }
+
+  details.sol {
+    margin-top: 0.8rem;
+    border: 1.5px solid #dce8f5;
+    border-radius: 12px;
+    background: #f9fcff;
+  }
+  details.sol summary {
+    cursor: pointer;
+    padding: 0.7rem 1rem;
+    font-weight: 700;
+    color: #4a90e2;
+    font-size: 0.94rem;
+    user-select: none;
+  }
+  details.sol summary:hover { background: #eef6ff; border-radius: 12px; }
+  details.sol .body { padding: 0.2rem 1.2rem 1rem; }
+
+  /* ===== Тренажёр ===== */
+  .tr-tabs {
+    display: flex;
+    gap: 10px;
+    margin: 0.9rem 0 0.4rem;
+    flex-wrap: wrap;
+  }
+  .tr-tab {
+    flex: 1 1 180px;
+    text-align: center;
+    border-radius: 14px;
+    padding: 0.7rem 0.6rem;
+    font-weight: 700;
+    cursor: pointer;
+    border: 2px solid #dce8f5;
+    background: #fff;
+    transition: 0.15s;
+    color: #173a5e;
+    font-size: 0.98rem;
+    font-family: 'Rubik', sans-serif;
+  }
+  .tr-tab:hover { border-color: #8b5cf6; background: #f1ecfd; }
+  .tr-tab small {
+    display: block;
+    font-weight: 400;
+    font-size: 0.75rem;
+    color: #6b7f95;
+    margin-top: 2px;
+  }
+  .tr-tab.act-a { border-color: #2fbf71; background: #e3f9ec; color: #15623b; }
+  .tr-tab.act-b { border-color: #e0644d; background: #ffefec; color: #8a2c1c; }
+  .tr-tab.act-c { border-color: #8b5cf6; background: #f1ecfd; color: #4c1d95; }
+
+  .tr-board {
+    border: 2px solid #dce8f5;
+    border-radius: 18px;
+    padding: 1.2rem 1.4rem;
+    background: #fff;
+    margin-top: 0.8rem;
+  }
+  .tr-head {
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 8px;
+    color: #4a5f78;
+    font-size: 0.88rem;
+    font-weight: 700;
+  }
+  .tr-bar {
+    height: 10px;
+    background: #e3dfed;
+    border-radius: 99px;
+    margin: 0.6rem 0 1rem;
+    overflow: hidden;
+  }
+  .tr-bar i {
+    display: block;
+    height: 100%;
+    background: linear-gradient(90deg, #2fbf71, #4a90e2);
+    border-radius: 99px;
+    transition: width 0.3s;
+  }
+  .tr-q {
+    font-size: 1.02rem;
+    color: #173a5e;
+    line-height: 1.55;
+  }
+  .tr-ans {
+    display: flex;
+    gap: 10px;
+    align-items: center;
+    margin-top: 0.8rem;
+    flex-wrap: wrap;
+  }
+  .tr-ans .eq {
+    font-size: 1rem;
+    font-weight: 700;
+    color: #173a5e;
+  }
+  .tr-ans input {
+    font-family: 'Rubik', sans-serif;
+    font-size: 1rem;
+    width: 140px;
+    padding: 0.6rem 0.8rem;
+    border: 2px solid #bcd4f0;
+    border-radius: 12px;
+    outline: none;
+    background: #fff;
+    transition: 0.15s;
+  }
+  .tr-ans input:focus {
+    border-color: #4a90e2;
+    box-shadow: 0 0 0 3px #4a90e233;
+  }
+  .tr-ans input:disabled { background: #f4f2fa; color: #555; }
+  .tr-msg {
+    font-weight: 600;
+    margin-top: 0.7rem;
+    min-height: 1.5em;
+    font-size: 0.96rem;
+  }
+  .tr-msg.ok { color: #15623b; }
+  .tr-msg.no { color: #8a2c1c; }
+
+  .hintbox {
+    margin-top: 0.8rem;
+    border: 1.5px dashed #f2a03d;
+    background: #fff6e5;
+    border-radius: 14px;
+    padding: 0.9rem 1.1rem;
+    font-size: 0.94rem;
+    color: #6b4408;
+  }
+  .hintbox .tag { margin-bottom: 0.5rem; }
+  .hintbox p { margin: 0.4rem 0; color: #6b4408; }
+  .hintbox .eqlines { display: block; font-size: 1rem; margin-top: 0.5rem; color: #6b4408; background: #fff; }
+
+  .tr-final {
+    text-align: center;
+    padding: 1.2rem 0.6rem;
+  }
+  .tr-final .big-num {
+    font-family: 'Montserrat', sans-serif;
+    font-size: 2.6rem;
+    font-weight: 800;
+    color: #8b5cf6;
+    margin: 0.5rem 0;
+  }
+
+  /* ===== Кнопки ===== */
+  button.btn {
+    font-family: 'Rubik', sans-serif;
+    font-size: 0.96rem;
+    font-weight: 700;
+    padding: 0.6rem 1.2rem;
+    border-radius: 12px;
+    border: none;
+    cursor: pointer;
+    transition: 0.1s;
+  }
+  .btn-primary {
+    background: linear-gradient(135deg, #2fbf71, #1f9e58);
+    color: #fff;
+    box-shadow: 0 4px 0 #157040;
+  }
+  .btn-primary:hover:not(:disabled) { transform: translateY(-1px); box-shadow: 0 5px 0 #157040; }
+  .btn-primary:active:not(:disabled) { transform: translateY(2px); box-shadow: 0 2px 0 #157040; }
+  .btn-primary:disabled { opacity: 0.5; cursor: default; }
+  .btn-g {
+    background: #e3f9ec;
+    color: #15623b;
+    border: 2px solid #86efac;
+  }
+  .btn-g:hover:not(:disabled) { background: #c8f0d5; }
+  .btn-c {
+    background: #ffefec;
+    color: #8a2c1c;
+    border: 2px solid #fca5a5;
+  }
+  .btn-c:hover:not(:disabled) { background: #ffdbd5; }
+  .btn-blue {
+    background: linear-gradient(135deg, #4a90e2, #2a5f9e);
+    color: #fff;
+    box-shadow: 0 4px 0 #1e4578;
+  }
+  .btn-blue:hover:not(:disabled) { transform: translateY(-1px); box-shadow: 0 5px 0 #1e4578; }
+  .btn-blue:active:not(:disabled) { transform: translateY(2px); box-shadow: 0 2px 0 #1e4578; }
+  .btn-blue:disabled { opacity: 0.5; cursor: default; }
+
+  /* ===== Мини-тест ===== */
+  .mt-item {
+    border: 1.5px solid #dce8f5;
+    border-radius: 14px;
+    padding: 0.9rem 1.1rem;
+    margin: 0.8rem 0;
+    background: #fff;
+    font-size: 0.96rem;
+    color: #2c3e50;
+  }
+  .mt-btns { display: flex; gap: 10px; margin-top: 0.7rem; }
+  .mt-res {
+    font-weight: 600;
+    margin-top: 0.6rem;
+    min-height: 1.4em;
+    font-size: 0.9rem;
+  }
+  .mt-ok { color: #15623b; }
+  .mt-no { color: #8a2c1c; }
+  #mtScore {
+    font-family: 'Montserrat', sans-serif;
+    font-size: 1.2rem;
+    font-weight: 800;
+    color: #8b5cf6;
+    margin-top: 1rem;
+    text-align: center;
+  }
+
+  /* ===== Плавное появление ===== */
+  .rv {
+    opacity: 0;
+    transform: translateY(18px);
+    transition: opacity 0.5s, transform 0.5s;
+  }
+  .rv.vis { opacity: 1; transform: none; }
+  @media (prefers-reduced-motion: reduce) {
+    .rv { opacity: 1; transform: none; transition: none; }
+  }
+
+  /* ===== Адаптив ===== */
+  @media (max-width: 600px) {
+    body { padding: 1.2rem 0.7rem 5rem; }
+    .card { padding: 1.3rem 1.15rem; }
+    .prob-row { gap: 8px; }
+    .vcol { min-width: 80px; }
+    .vbox { font-size: 1rem; padding: 0.4rem 0.3rem; }
+    .btn-home .btn-home-txt { display: none; }
+    .btn-home { padding: 0.6rem 0.9rem; }
+    .btn-home::before { content: '🏠'; font-size: 1.1rem; }
+    .tr-tab { flex: 1 1 100%; }
+    .tr-ans input { width: 100px; }
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <!-- ===== Шапка ===== -->
+  <div class="topbar">
+    <h1>📐 Прямая и обратная пропорциональность</h1>
+    <a href="index.html" class="btn-home" title="На главную">
+      <span class="btn-home-txt">На главную</span>
+      <span aria-hidden="true">🏠</span>
+    </a>
+  </div>
+  <p class="subtitle">Математика · 6 класс · теория со стрелочками, разобранные задачи и тренажёр на 150 заданий</p>
+
+  <!-- ================= 1. ЧТО ТАКОЕ ПРОПОРЦИЯ ================= -->
+  <section class="card s-purple rv">
+    <div class="sec-head">
+      <div class="sec-badge b-purple">📖</div>
+      <div class="sec-title">
+        Что такое пропорция
+        <small>Равенство двух отношений</small>
+      </div>
+    </div>
+
+    <div class="defbox def-purple">
+      <p><b>Пропорция</b> — это равенство двух отношений:
+        <span class="big"><span class="frac"><span class="top">a</span><span class="bot">b</span></span> = <span class="frac"><span class="top">c</span><span class="bot">d</span></span></span>
+        или запись <b>a : b = c : d</b>.
+      </p>
+    </div>
+
+    <p>Например, <span class="frac"><span class="top">6</span><span class="bot">2</span></span> = <span class="frac"><span class="top">9</span><span class="bot">3</span></span> — это пропорция, потому что оба отношения равны трём.</p>
+
+    <div class="center">
+      <svg width="380" height="180" viewBox="0 0 380 180" role="img" aria-label="Схема крайних и средних членов пропорции">
+        <text x="60" y="60" font-size="34" font-weight="bold" fill="#173a5e" text-anchor="middle" font-family="Montserrat, Arial">a</text>
+        <text x="60" y="104" font-size="16" fill="#6b7f95" text-anchor="middle" font-family="Rubik, Arial">—</text>
+        <text x="60" y="150" font-size="34" font-weight="bold" fill="#173a5e" text-anchor="middle" font-family="Montserrat, Arial">b</text>
+        <text x="150" y="105" font-size="34" font-weight="bold" fill="#173a5e" text-anchor="middle" font-family="Montserrat, Arial">=</text>
+        <text x="240" y="60" font-size="34" font-weight="bold" fill="#173a5e" text-anchor="middle" font-family="Montserrat, Arial">c</text>
+        <text x="240" y="104" font-size="16" fill="#6b7f95" text-anchor="middle" font-family="Rubik, Arial">—</text>
+        <text x="240" y="150" font-size="34" font-weight="bold" fill="#173a5e" text-anchor="middle" font-family="Montserrat, Arial">d</text>
+        <line x1="78" y1="46" x2="222" y2="160" stroke="#2fbf71" stroke-width="4"/>
+        <polygon points="222,160 206,156 214,144" fill="#2fbf71"/>
+        <line x1="258" y1="46" x2="114" y2="160" stroke="#e0644d" stroke-width="4"/>
+        <polygon points="114,160 130,156 122,144" fill="#e0644d"/>
+        <text x="150" y="20" font-size="15" font-weight="bold" fill="#15623b" text-anchor="middle" font-family="Rubik, Arial">a и d — крайние</text>
+        <text x="300" y="20" font-size="15" font-weight="bold" fill="#8a2c1c" text-anchor="middle" font-family="Rubik, Arial">b и c — средние</text>
+      </svg>
+    </div>
+
+    <div class="defbox def-blue">
+      <p><b>Главное правило.</b> Произведение крайних членов пропорции равно произведению её средних членов: <b>a · d = b · c</b>. Отсюда и «правило креста»: перемножаем числа крест-накрест и делим на оставшееся.</p>
+    </div>
+  </section>
+
+  <!-- ================= 2. ПРЯМАЯ ================= -->
+  <section class="card s-green rv">
+    <div class="sec-head">
+      <div class="sec-badge b-green">↑</div>
+      <div class="sec-title">
+        Прямая пропорциональность
+        <small>Обе величины растут вместе</small>
+      </div>
+    </div>
+
+    <div class="defbox def-green">
+      <p>Две величины называются <b>прямо пропорциональными</b>, если при увеличении одной из них в несколько раз другая увеличивается во столько же раз (а при уменьшении — уменьшается во столько же раз).</p>
+      <p class="center big"><span class="frac"><span class="top">y</span><span class="bot">x</span></span> = k, где k — одно и то же число</p>
+    </div>
+
+    <p><b>Пример:</b> конфеты стоят 90 руб. за килограмм:</p>
+    <table class="t">
+      <tr><th>Масса, кг</th><td>1</td><td>2</td><td>3</td><td>4</td></tr>
+      <tr><th>Стоимость, руб.</th><td>90</td><td>180</td><td>270</td><td>360</td></tr>
+    </table>
+    <p class="center">Масса ↑↑ — и стоимость ↑↑. При этом <span class="frac"><span class="top">стоимость</span><span class="bot">масса</span></span> всегда равна <b>90</b>.</p>
+
+    <h3>Где встречается</h3>
+    <div class="chips">
+      <div class="chip chip-g"><b>Покупки</b>Больше килограммов — больше денег в кассе ↑↑</div>
+      <div class="chip chip-g"><b>Путь и время</b>С той же скоростью: больше часов — больше километров ↑↑</div>
+      <div class="chip chip-g"><b>Рецепты</b>Хотим вдвое больше пирога — берём вдвое больше муки ↑↑</div>
+      <div class="chip chip-g"><b>Работа</b>Каждый дополнительный день — дополнительные детали ↑↑</div>
+    </div>
+  </section>
+
+  <!-- ================= 3. ОБРАТНАЯ ================= -->
+  <section class="card s-coral rv">
+    <div class="sec-head">
+      <div class="sec-badge b-coral">↓</div>
+      <div class="sec-title">
+        Обратная пропорциональность
+        <small>Одна растёт — другая падает</small>
+      </div>
+    </div>
+
+    <div class="defbox def-coral">
+      <p>Две величины называются <b>обратно пропорциональными</b>, если при увеличении одной из них в несколько раз другая уменьшается во столько же раз.</p>
+      <p class="center big">x · y = k, где k — одно и то же число</p>
+    </div>
+
+    <p><b>Пример:</b> забор могут красить маляры с одинаковой производительностью:</p>
+    <table class="t">
+      <tr><th>Маляров</th><td>1</td><td>2</td><td>3</td><td>4</td><td>6</td></tr>
+      <tr><th>Дней работы</th><td>12</td><td>6</td><td>4</td><td>3</td><td>2</td></tr>
+    </table>
+    <p class="center">Маляров ↑ — дней ↓. При этом произведение всегда равно <b>12</b>.</p>
+
+    <h3>Где встречается</h3>
+    <div class="chips">
+      <div class="chip chip-c"><b>Скорость и время</b>Едем быстрее ↑ — едем меньше времени ↓</div>
+      <div class="chip chip-c"><b>Работники и срок</b>Больше маляров ↑ — забор покрасят быстрее ↓</div>
+      <div class="chip chip-c"><b>Трубы и бассейн</b>Больше труб ↑ — бассейн наполнится раньше ↓</div>
+      <div class="chip chip-c"><b>Упаковка</b>Кладём больше штук в коробку ↑ — коробок нужно меньше ↓</div>
+    </div>
+  </section>
+
+  <!-- ================= 4. ШПАРГАЛКА ================= -->
+  <section class="card s-gold rv">
+    <div class="sec-head">
+      <div class="sec-badge b-gold">🎯</div>
+      <div class="sec-title">
+        Шпаргалка: как не перепутать
+        <small>Стрелки — главный признак</small>
+      </div>
+    </div>
+
+    <table class="t cheat">
+      <tr><th>Тип</th><th>Стрелки</th><th>Что происходит</th><th>Что делать с дробями</th></tr>
+      <tr>
+        <td><b>Прямая</b></td>
+        <td class="pair pair-g">↑↑ или ↓↓</td>
+        <td>обе величины растут вместе (или падают вместе)</td>
+        <td>составляем дроби <b>как есть</b></td>
+      </tr>
+      <tr>
+        <td><b>Обратная</b></td>
+        <td class="pair pair-c">↑↓ или ↓↑</td>
+        <td>одна растёт — другая падает</td>
+        <td><b>переворачиваем одну дробь</b></td>
+      </tr>
+    </table>
+  </section>
+
+  <!-- ================= 5. АЛГОРИТМ ================= -->
+  <section class="card s-blue rv">
+    <div class="sec-head">
+      <div class="sec-badge b-blue">🔧</div>
+      <div class="sec-title">
+        Алгоритм: из задачи — в уравнение
+        <small>Пять шагов</small>
+      </div>
+    </div>
+
+    <div class="steps">
+      <div class="step">Выписываем обе величины столбиком: их значения «было» и «стало» (неизвестное обозначаем x).</div>
+      <div class="step">Рисуем стрелочки: сравниваем каждую величину с её парой. В одну сторону — прямая пропорция, в разные — обратная.</div>
+      <div class="step">Составляем пропорцию двумя дробями: для прямой — как есть, для обратной — переворачиваем одну дробь.</div>
+      <div class="step">Перемножаем крест-накрест (крайние с крайними, средние со средними) и решаем получившееся уравнение.</div>
+      <div class="step">Проверяем ответ по смыслу задачи и по главному правилу пропорции.</div>
+    </div>
+  </section>
+
+  <!-- ================= 6. РАЗОБРАННЫЕ ЗАДАЧИ ================= -->
+  <section class="card rv">
+    <div class="sec-head">
+      <div class="sec-badge b-blue">📝</div>
+      <div class="sec-title">
+        Разобранные задачи
+        <small>3 подробных примера</small>
+      </div>
+    </div>
+
+    <!-- Задача 1 -->
+    <div class="task-card">
+      <p><span class="num">Задача 1 (прямая).</span> За 3 кг конфет заплатили 270 руб. Сколько рублей стоят 8 кг таких конфет?</p>
+      <div class="prob-row">
+        <div class="varrow up" style="color:#2fbf71"><span class="stem"></span><span class="head"></span></div>
+        <div class="vcol">
+          <div class="vlabel">Масса, кг</div>
+          <div class="vbox">3</div>
+          <div class="vbox">8</div>
+        </div>
+        <div class="vcol">
+          <div class="vlabel">Стоимость, руб.</div>
+          <div class="vbox">270</div>
+          <div class="vbox vbox-x">x</div>
+        </div>
+        <div class="varrow up" style="color:#2fbf71"><span class="stem"></span><span class="head"></span></div>
+      </div>
+      <div class="arrow-cap"><span class="tag tag-g">Стрелки в одну сторону — прямая пропорция</span></div>
+      <details class="sol"><summary>Показать решение</summary>
+        <div class="body">
+          <p class="center big"><span class="frac"><span class="top">270</span><span class="bot">x</span></span> = <span class="frac"><span class="top">3</span><span class="bot">8</span></span></p>
+          <div class="eqlines">3x = 270 · 8 = 2160<br>x = 2160 : 3 = 720</div>
+          <p><b>Проверка:</b> 720 : 8 = 90 руб. за 1 кг — сходится с ценой. <b>Ответ: 720 руб.</b></p>
+        </div>
+      </details>
+    </div>
+
+    <!-- Задача 2 -->
+    <div class="task-card">
+      <p><span class="num">Задача 2 (обратная).</span> Шесть маляров покрасят забор за 5 дней. За сколько дней покрасят этот же забор 10 маляров (с той же производительностью)?</p>
+      <div class="prob-row">
+        <div class="varrow up" style="color:#e0644d"><span class="stem"></span><span class="head"></span></div>
+        <div class="vcol">
+          <div class="vlabel">Маляры</div>
+          <div class="vbox">6</div>
+          <div class="vbox">10</div>
+        </div>
+        <div class="vcol">
+          <div class="vlabel">Дни работы</div>
+          <div class="vbox">5</div>
+          <div class="vbox vbox-x">x</div>
+        </div>
+        <div class="varrow down" style="color:#e0644d"><span class="stem"></span><span class="head"></span></div>
+      </div>
+      <div class="arrow-cap"><span class="tag tag-c">Стрелки в разные стороны — обратная пропорция</span></div>
+      <details class="sol"><summary>Показать решение</summary>
+        <div class="body">
+          <p>Стрелки в разные стороны — переворачиваем вторую дробь:</p>
+          <p class="center big"><span class="frac"><span class="top">5</span><span class="bot">x</span></span> = <span class="frac"><span class="top">10</span><span class="bot">6</span></span></p>
+          <div class="eqlines">10x = 5 · 6 = 30<br>x = 30 : 10 = 3</div>
+          <p><b>Проверка:</b> 10 · 3 = 6 · 5 = 30 — произведение равно. <b>Ответ: 3 дня.</b></p>
+        </div>
+      </details>
+    </div>
+
+    <!-- Задача 3 -->
+    <div class="task-card">
+      <p><span class="num">Задача 3 (прямая).</span> Из 30 кг свежих яблок получается 10 кг сушёных. Сколько килограммов сушёных яблок получится из 21 кг свежих?</p>
+      <div class="prob-row">
+        <div class="varrow up" style="color:#2fbf71"><span class="stem"></span><span class="head"></span></div>
+        <div class="vcol">
+          <div class="vlabel">Свежие, кг</div>
+          <div class="vbox">30</div>
+          <div class="vbox">21</div>
+        </div>
+        <div class="vcol">
+          <div class="vlabel">Сушёные, кг</div>
+          <div class="vbox">10</div>
+          <div class="vbox vbox-x">x</div>
+        </div>
+        <div class="varrow up" style="color:#2fbf71"><span class="stem"></span><span class="head"></span></div>
+      </div>
+      <div class="arrow-cap"><span class="tag tag-g">Стрелки в одну сторону — прямая пропорция</span></div>
+      <details class="sol"><summary>Показать решение</summary>
+        <div class="body">
+          <p class="center big"><span class="frac"><span class="top">10</span><span class="bot">x</span></span> = <span class="frac"><span class="top">30</span><span class="bot">21</span></span></p>
+          <div class="eqlines">30x = 10 · 21 = 210<br>x = 210 : 30 = 7</div>
+          <p><b>Проверка:</b> 30 : 10 = 3 — из 3 кг свежих выходит 1 кг сушёных; 21 : 7 = 3 тоже. <b>Ответ: 7 кг.</b></p>
+        </div>
+      </details>
+    </div>
+  </section>
+
+  <!-- ================= 7. ЗАДАЧИ С РЕШЕНИЯМИ ================= -->
+  <section class="card s-blue rv">
+    <div class="sec-head">
+      <div class="sec-badge b-blue">✏️</div>
+      <div class="sec-title">
+        Задачи с решениями
+        <small>6 задач · решение по клику</small>
+      </div>
+    </div>
+
+    <p>Сначала попробуйте решить сами — решение откроется по щелчку.</p>
+
+    <div class="task-card"><p><span class="num">1.</span> За 5 билетов в кино заплатили 800 руб. Сколько рублей стоят 3 таких билета?</p>
+      <details class="sol"><summary>Показать решение</summary><div class="body">
+        <p>Билеты и деньги растут вместе — стрелки в одну сторону ↑↑ (прямая).</p>
+        <p class="center big"><span class="frac"><span class="top">800</span><span class="bot">x</span></span> = <span class="frac"><span class="top">5</span><span class="bot">3</span></span></p>
+        <div class="eqlines">5x = 800 · 3 = 2400<br>x = 2400 : 5 = 480</div>
+        <p><b>Ответ: 480 руб.</b></p>
+      </div></details></div>
+
+    <div class="task-card"><p><span class="num">2.</span> Два насоса наполняют бассейн за 9 часов. За сколько часов наполнят этот же бассейн 6 таких насосов?</p>
+      <details class="sol"><summary>Показать решение</summary><div class="body">
+        <p>Насосов больше ↑ — время меньше ↓ (обратная).</p>
+        <p class="center big"><span class="frac"><span class="top">9</span><span class="bot">x</span></span> = <span class="frac"><span class="top">6</span><span class="bot">2</span></span></p>
+        <div class="eqlines">6x = 9 · 2 = 18<br>x = 18 : 6 = 3</div>
+        <p><b>Ответ: 3 часа.</b></p>
+      </div></details></div>
+
+    <div class="task-card"><p><span class="num">3.</span> За 3 кг яблок заплатили 150 руб. Сколько рублей стоят 7 кг таких яблок?</p>
+      <details class="sol"><summary>Показать решение</summary><div class="body">
+        <p>Килограммы ↑ — стоимость ↑ (прямая).</p>
+        <p class="center big"><span class="frac"><span class="top">150</span><span class="bot">x</span></span> = <span class="frac"><span class="top">3</span><span class="bot">7</span></span></p>
+        <div class="eqlines">3x = 150 · 7 = 1050<br>x = 1050 : 3 = 350</div>
+        <p><b>Ответ: 350 руб.</b></p>
+      </div></details></div>
+
+    <div class="task-card"><p><span class="num">4.</span> Велосипедист проехал путь между сёлами за 4 ч со скоростью 15 км/ч. За сколько часов он проедет этот же путь со скоростью 20 км/ч?</p>
+      <details class="sol"><summary>Показать решение</summary><div class="body">
+        <p>Скорость ↑ — время ↓ (обратная).</p>
+        <p class="center big"><span class="frac"><span class="top">4</span><span class="bot">x</span></span> = <span class="frac"><span class="top">20</span><span class="bot">15</span></span></p>
+        <div class="eqlines">20x = 4 · 15 = 60<br>x = 60 : 20 = 3</div>
+        <p><b>Ответ: 3 часа.</b></p>
+      </div></details></div>
+
+    <div class="task-card"><p><span class="num">5.</span> На 100 км пути автомобиль тратит 9 л бензина. Сколько литров бензина он потратит на 400 км?</p>
+      <details class="sol"><summary>Показать решение</summary><div class="body">
+        <p>Путь ↑ — бензин ↑ (прямая).</p>
+        <p class="center big"><span class="frac"><span class="top">9</span><span class="bot">x</span></span> = <span class="frac"><span class="top">100</span><span class="bot">400</span></span></p>
+        <div class="eqlines">100x = 9 · 400 = 3600<br>x = 3600 : 100 = 36</div>
+        <p><b>Ответ: 36 л.</b></p>
+      </div></details></div>
+
+    <div class="task-card"><p><span class="num">6.</span> Двенадцать рабочих выполнят заказ за 6 дней. За сколько дней выполнят этот же заказ 9 рабочих (с той же производительностью)?</p>
+      <details class="sol"><summary>Показать решение</summary><div class="body">
+        <p>Рабочих меньше ↓ — дней больше ↑ (обратная).</p>
+        <p class="center big"><span class="frac"><span class="top">6</span><span class="bot">x</span></span> = <span class="frac"><span class="top">9</span><span class="bot">12</span></span></p>
+        <div class="eqlines">9x = 6 · 12 = 72<br>x = 72 : 9 = 8</div>
+        <p><b>Ответ: 8 дней.</b></p>
+      </div></details></div>
+  </section>
+
+  <!-- ================= 8. ТРЕНАЖЁР ================= -->
+  <section class="card s-purple rv">
+    <div class="sec-head">
+      <div class="sec-badge b-purple">🎯</div>
+      <div class="sec-title">
+        Тренажёр · 150 заданий
+        <small>3 уровня · 50 заданий в каждом</small>
+      </div>
+    </div>
+
+    <p>Выберите уровень. Задания появляются по одному: сначала решаете — потом приходит следующее. Ответ вводите числом (без единиц). Если ошибётесь — откроется подробная подсказка, как решать такую задачу.</p>
+
+    <div class="tr-tabs" id="trTabs">
+      <div class="tr-tab" data-level="A">Уровень А<small>прямая пропорция · лёгкие числа</small></div>
+      <div class="tr-tab" data-level="B">Уровень В<small>обратная пропорция · средние числа</small></div>
+      <div class="tr-tab" data-level="C">Уровень С<small>микс обоих типов · числа покрупнее</small></div>
+    </div>
+
+    <div class="tr-board" id="trBoard">
+      <div class="tr-head">
+        <span id="trLevel">Уровень А · прямая пропорция</span>
+        <span id="trProgress">Задание 1 из 50 · верно: 0</span>
+      </div>
+      <div class="tr-bar"><i id="trBar" style="width:0"></i></div>
+      <div id="trBody"></div>
+    </div>
+  </section>
+
+  <!-- ================= 9. МИНИ-ТЕСТ ================= -->
+  <section class="card s-gold rv">
+    <div class="sec-head">
+      <div class="sec-badge b-gold">✅</div>
+      <div class="sec-title">
+        Мини-тест: определи тип пропорции
+        <small>6 ситуаций</small>
+      </div>
+    </div>
+
+    <p>В каждой ситуации выбери, как связаны величины. Оценка появится после всех ответов.</p>
+    <div id="mtBox"></div>
+    <p id="mtScore"></p>
+  </section>
+
+</div>
+
+<script>
+'use strict';
+
+/* ============================================================
+   Плавное появление блоков
+============================================================ */
+(function(){
+  var els = document.querySelectorAll('.rv');
+  if('IntersectionObserver' in window){
+    var io = new IntersectionObserver(function(es){
+      es.forEach(function(e){ if(e.isIntersecting){ e.target.classList.add('vis'); io.unobserve(e.target); } });
+    }, {threshold: 0.08});
+    els.forEach(function(e){ io.observe(e); });
+  } else {
+    els.forEach(function(e){ e.classList.add('vis'); });
+  }
+})();
+
+/* ============================================================
+   Мини-тест
+============================================================ */
+(function(){
+  var mtQ = [
+    {q:'Количество килограммов яблок и их стоимость в кассе', a:'g', e:'Больше килограммов — больше рублей: величины растут вместе.'},
+    {q:'Скорость автомобиля и время, за которое он проедет путь', a:'c', e:'Быстрее едем — времени тратим меньше.'},
+    {q:'Количество рабочих на стройке и срок окончания работы', a:'c', e:'Больше рабочих — срок короче.'},
+    {q:'Количество купленных билетов и их стоимость', a:'g', e:'Больше билетов — больше денег.'},
+    {q:'Количество труб и время наполнения бассейна', a:'c', e:'Больше труб — бассейн наполнится быстрее.'},
+    {q:'Масса муки и масса выпеченного из неё хлеба', a:'g', e:'Больше муки — больше хлеба.'}
+  ];
+  var box = document.getElementById('mtBox');
+  var done = 0, score = 0;
+  mtQ.forEach(function(item, i){
+    var d = document.createElement('div');
+    d.className = 'mt-item';
+    var p = document.createElement('p');
+    p.textContent = (i+1) + '. ' + item.q;
+    d.appendChild(p);
+    var row = document.createElement('div');
+    row.className = 'mt-btns';
+    var bg = document.createElement('button');
+    bg.className = 'btn btn-g';
+    bg.type = 'button';
+    bg.textContent = 'Прямая';
+    var bc = document.createElement('button');
+    bc.className = 'btn btn-c';
+    bc.type = 'button';
+    bc.textContent = 'Обратная';
+    var res = document.createElement('div');
+    res.className = 'mt-res';
+    function pick(val){
+      if(bg.disabled) return;
+      bg.disabled = true; bc.disabled = true; done++;
+      if(val === item.a){ score++; res.textContent = 'Верно! ' + item.e; res.className = 'mt-res mt-ok'; }
+      else { res.textContent = 'Не совсем. ' + item.e; res.className = 'mt-res mt-no'; }
+      if(done === mtQ.length){
+        document.getElementById('mtScore').textContent = 'Итог: ' + score + ' из ' + mtQ.length;
+      }
+    }
+    bg.addEventListener('click', function(){ pick('g'); });
+    bc.addEventListener('click', function(){ pick('c'); });
+    row.appendChild(bg);
+    row.appendChild(bc);
+    d.appendChild(row);
+    d.appendChild(res);
+    box.appendChild(d);
+  });
+})();
+
+/* ============================================================
+   Тренажёр
+============================================================ */
+(function(){
+  function rd(a,b){ return Math.floor(Math.random()*(b-a+1))+a; }
+  function fr(t,b){ return '<span class="frac"><span class="top">'+t+'</span><span class="bot">'+b+'</span></span>'; }
+  function eqs(){ return '<div class="eqlines">' + Array.prototype.join.call(arguments,'<br>') + '</div>'; }
+
+  function hDirect(l1,l2,a1,a2,b1){
+    var x = a2*b1/a1;
+    return '<div class="hintbox"><span class="tag tag-g">Прямая пропорция — стрелки в одну сторону</span>'
+      + '<p>Столбики: <b>' + l1 + '</b>: ' + a1 + ' → ' + b1 + '; <b>' + l2 + '</b>: ' + a2 + ' → x. Стрелки в одну сторону — дроби составляем как есть:</p>'
+      + '<p class="center big">' + fr(a2,'x') + ' = ' + fr(a1,b1) + '</p>'
+      + '<p>Перемножаем крест-накрест:</p>'
+      + eqs(a1 + 'x = ' + a2 + ' · ' + b1 + ' = ' + (a2*b1),
+            'x = ' + (a2*b1) + ' : ' + a1 + ' = ' + x)
+      + '</div>';
+  }
+  function hInverse(l1,l2,a1,a2,b1){
+    var x = a2*a1/b1;
+    return '<div class="hintbox"><span class="tag tag-c">Обратная пропорция — стрелки в разные стороны</span>'
+      + '<p>Столбики: <b>' + l1 + '</b>: ' + a1 + ' → ' + b1 + '; <b>' + l2 + '</b>: ' + a2 + ' → x. Стрелки в разные стороны — переворачиваем вторую дробь:</p>'
+      + '<p class="center big">' + fr(a2,'x') + ' = ' + fr(b1,a1) + '</p>'
+      + '<p>Перемножаем крест-накрест:</p>'
+      + eqs(b1 + 'x = ' + a2 + ' · ' + a1 + ' = ' + (a2*a1),
+            'x = ' + (a2*a1) + ' : ' + b1 + ' = ' + x)
+      + '</div>';
+  }
+
+  /* --- Уровень А: прямая пропорция, лёгкие числа --- */
+  function bA1(){
+    var n = rd(2,6), pr = 10*rd(2,10), p = n*pr, z = rd(2,12);
+    return {q: 'За ' + n + ' тетрадей заплатили ' + p + ' руб. Сколько рублей стоят ' + z + ' таких же тетрадей?', ans: p/n*z,
+      h: hDirect('количество тетрадей','стоимость', n, p, z)};
+  }
+  function bA2(){
+    var n = rd(2,5), k = rd(2,3), m = n*k, z = rd(2,8);
+    return {q: 'Из ' + n + ' кг муки выпекают ' + m + ' кг хлеба. Сколько килограммов хлеба получится из ' + z + ' кг муки?', ans: k*z,
+      h: hDirect('масса муки','масса хлеба', n, m, z)};
+  }
+  function bA3(){
+    var v = rd(10,25), t1 = rd(2,5), s = v*t1, t2 = rd(2,7);
+    return {q: 'Велосипедист с постоянной скоростью за ' + t1 + ' ч проехал ' + s + ' км. Сколько километров он проедет за ' + t2 + ' ч с той же скоростью?', ans: v*t2,
+      h: hDirect('время','путь', t1, s, t2)};
+  }
+  function bA4(){
+    var n = rd(2,6), m = n*rd(3,5), z = rd(3,9);
+    return {q: 'На ' + n + ' одинаковых платьев идёт ' + m + ' м ткани. Сколько метров ткани пойдёт на ' + z + ' таких же платьев?', ans: m/n*z,
+      h: hDirect('количество платьев','расход ткани', n, m, z)};
+  }
+  function bA5(){
+    var n = rd(2,5), pr = 10*rd(4,15), p = n*pr, z = rd(2,12);
+    return {q: 'За ' + n + ' билетов в музей заплатили ' + p + ' руб. Сколько рублей стоят ' + z + ' таких билетов?', ans: p/n*z,
+      h: hDirect('количество билетов','стоимость', n, p, z)};
+  }
+
+  /* --- Уровень В: обратная пропорция --- */
+  function bB1(){
+    var n1, d, m;
+    do { n1 = rd(3,8); d = rd(4,12); m = rd(2,10); } while ((n1*d) % m !== 0 || m === n1);
+    return {q: n1 + ' маляров покрасят забор за ' + d + ' дней. За сколько дней покрасят этот же забор ' + m + ' маляров (с той же производительностью)?', ans: n1*d/m,
+      h: hInverse('количество маляров','дни работы', n1, d, m)};
+  }
+  function bB2(){
+    var v1 = 10*rd(4,9), t1 = rd(2,6), L = v1*t1, v2;
+    do { v2 = 10*rd(3,12); } while (L % v2 !== 0 || v2 === v1);
+    return {q: 'Мотоциклист проехал путь между городами за ' + t1 + ' ч со скоростью ' + v1 + ' км/ч. За сколько часов он проедет этот же путь со скоростью ' + v2 + ' км/ч?', ans: L/v2,
+      h: hInverse('скорость','время пути', v1, t1, v2)};
+  }
+  function bB3(){
+    var n, h, m;
+    do { n = rd(2,8); h = rd(2,10); m = rd(2,12); } while ((n*h) % m !== 0 || m === n);
+    return {q: n + ' одинаковых труб наполняют бассейн за ' + h + ' ч. За сколько часов наполнят этот же бассейн ' + m + ' таких труб?', ans: n*h/m,
+      h: hInverse('количество труб','время наполнения', n, h, m)};
+  }
+  function bB4(){
+    // ⚠️ ИСПРАВЛЕНО: было hInverse('...', c, M, N) — неверный порядок аргументов
+    // ✅ СТАЛО: hInverse('...', c, N, M)
+    var N = rd(3,8), c = rd(4,12), K = N*c, M;
+    do { M = rd(2,10); } while (K % M !== 0 || M === c);
+    return {q: 'В ' + N + ' коробок разложили поровну ' + K + ' порций мороженого (по ' + c + ' порций в коробке). Сколько коробок потребуется, если в каждую класть по ' + M + ' порций?', ans: K/M,
+      h: hInverse('порций в коробке','количество коробок', c, N, M)};
+  }
+  function bB5(){
+    var n, r, m;
+    do { n = rd(3,8); r = rd(4,10); m = rd(2,9); } while ((n*r) % m !== 0 || m === n);
+    return {q: n + ' грузовиков перевезут весь груз за ' + r + ' рейсов. За сколько рейсов перевезут этот же груз ' + m + ' таких грузовиков?', ans: n*r/m,
+      h: hInverse('количество грузовиков','количество рейсов', n, r, m)};
+  }
+
+  /* --- Уровень С: микс, числа покрупнее --- */
+  function bC1(){
+    var p = rd(11,29), n = rd(8,15), z = rd(15,30);
+    return {q: 'За ' + n + ' одинаковых карандашей заплатили ' + (p*n) + ' руб. Сколько рублей стоят ' + z + ' таких карандашей?', ans: p*z,
+      h: hDirect('количество карандашей','стоимость', n, p*n, z)};
+  }
+  function bC2(){
+    var a = rd(1,4), c = rd(2,4), m1 = 50*a, r1 = c*a, m2 = 50*rd(1,6);
+    return {q: 'Для покраски ' + m1 + ' м забора нужно ' + r1 + ' кг краски. Сколько килограммов краски нужно для покраски ' + m2 + ' м такого же забора?', ans: c*(m2/50),
+      h: hDirect('длина забора','расход краски', m1, r1, m2)};
+  }
+  function bC3(){
+    var m1, d1, m2;
+    do { m1 = rd(3,9); d1 = rd(10,20); m2 = rd(2,8); } while ((m1*d1) % m2 !== 0 || m2 === m1);
+    return {q: m1 + ' тракторов вспашут поле за ' + d1 + ' дней. За сколько дней вспашут это же поле ' + m2 + ' тракторов?', ans: m1*d1/m2,
+      h: hInverse('количество тракторов','дни работы', m1, d1, m2)};
+  }
+  function bC4(){
+    var n1, t1, n2;
+    do { n1 = rd(4,10); t1 = 5*rd(2,6); n2 = rd(2,8); } while ((n1*t1) % n2 !== 0 || n2 === n1);
+    return {q: n1 + ' насосов откачивают воду из котлована за ' + t1 + ' мин. За сколько минут откачают эту воду ' + n2 + ' таких насосов?', ans: n1*t1/n2,
+      h: hInverse('количество насосов','время работы', n1, t1, n2)};
+  }
+  function bC5(){
+    var per = rd(7,12), a = rd(1,3), s1 = 100*a, fuel = per*a, b = rd(1,6), s2 = 100*b;
+    return {q: 'На ' + s1 + ' км пути автомобиль тратит ' + fuel + ' л бензина. Сколько литров бензина он потратит на ' + s2 + ' км?', ans: per*b,
+      h: hDirect('путь','расход бензина', s1, fuel, s2)};
+  }
+
+  function genTasks(level){
+    var builders;
+    if(level === 'A') builders = [bA1, bA2, bA3, bA4, bA5];
+    else if(level === 'B') builders = [bB1, bB2, bB3, bB4, bB5];
+    else builders = [bC1, bC2, bC3, bC4, bC5];
+    var list = [];
+    for(var i = 0; i < 50; i++) list.push(builders[i % 5]());
+    return list;
+  }
+
+  var st = { level: null, tasks: [], idx: 0, ok: 0, hints: 0, gen: 0 };
+  var tabs = [].slice.call(document.querySelectorAll('.tr-tab'));
+  var names = {
+    A: 'Уровень А · прямая пропорция',
+    B: 'Уровень В · обратная пропорция',
+    C: 'Уровень С · микс: прямая и обратная'
+  };
+
+  tabs.forEach(function(t){
+    t.addEventListener('click', function(){ startLevel(t.dataset.level); });
+  });
+
+  function startLevel(level){
+    st.level = level;
+    st.tasks = genTasks(level);
+    st.idx = 0;
+    st.ok = 0;
+    st.hints = 0;
+    st.gen++;
+    tabs.forEach(function(t){
+      t.className = 'tr-tab' + (t.dataset.level === level ? ' act-' + level.toLowerCase() : '');
+    });
+    document.getElementById('trLevel').textContent = names[level];
+    render();
+  }
+
+  function render(){
+    var body = document.getElementById('trBody');
+    document.getElementById('trBar').style.width = (st.idx / st.tasks.length * 100) + '%';
+
+    if(st.idx >= st.tasks.length){
+      document.getElementById('trProgress').textContent = 'Готово!';
+      var myGen = st.gen;
+      body.innerHTML = '<div class="tr-final">'
+        + '<p>Уровень пройден!</p>'
+        + '<div class="big-num">' + st.ok + ' из ' + st.tasks.length + '</div>'
+        + '<p>С подсказкой решено заданий: ' + st.hints + '</p>'
+        + '<button class="btn btn-blue" id="trAgain" style="margin-top:0.8rem;">Пройти уровень заново</button>'
+        + '</div>';
+      document.getElementById('trAgain').addEventListener('click', function(){
+        if(myGen === st.gen) startLevel(st.level);
+      });
+      return;
+    }
+
+    var t = st.tasks[st.idx];
+    var hintShown = false;
+    var myGen = st.gen;
+    document.getElementById('trProgress').textContent = 'Задание ' + (st.idx + 1) + ' из ' + st.tasks.length
+      + ' · верно: ' + st.ok + (st.hints ? ' · с подсказкой: ' + st.hints : '');
+
+    body.innerHTML = '';
+    var card = document.createElement('div');
+    card.className = 'task-card';
+
+    var q = document.createElement('p');
+    q.className = 'tr-q';
+    q.textContent = 'Задание ' + (st.idx + 1) + '. ' + t.q;
+
+    var ansRow = document.createElement('div');
+    ansRow.className = 'tr-ans';
+    var lbl = document.createElement('span');
+    lbl.className = 'eq';
+    lbl.textContent = 'Ответ:';
+    var inp = document.createElement('input');
+    inp.type = 'number';
+    inp.id = 'trInp';
+    inp.placeholder = '?';
+    var btn = document.createElement('button');
+    btn.className = 'btn btn-primary';
+    btn.id = 'trBtn';
+    btn.type = 'button';
+    btn.textContent = 'Проверить';
+
+    var msg = document.createElement('div');
+    msg.className = 'tr-msg';
+    var hintBox = document.createElement('div');
+    hintBox.id = 'trHint';
+
+    ansRow.appendChild(lbl);
+    ansRow.appendChild(inp);
+    ansRow.appendChild(btn);
+    card.appendChild(q);
+    card.appendChild(ansRow);
+    card.appendChild(msg);
+    card.appendChild(hintBox);
+    body.appendChild(card);
+
+    function check(){
+      if(myGen !== st.gen) return;
+      var v = parseFloat(inp.value.replace(',','.'));
+      if(isNaN(v)){
+        msg.textContent = 'Введите число.';
+        msg.className = 'tr-msg no';
+        return;
+      }
+      if(Math.abs(v - t.ans) < 1e-9){
+        st.ok++;
+        msg.textContent = 'Верно! Ответ: ' + t.ans + '.';
+        msg.className = 'tr-msg ok';
+        inp.disabled = true;
+        btn.disabled = true;
+        setTimeout(function(){
+          if(myGen === st.gen){ st.idx++; render(); }
+        }, 900);
+      } else {
+        if(!hintShown){ st.hints++; hintShown = true; }
+        msg.textContent = 'Пока не верно. Изучите подсказку ниже и попробуйте ещё раз.';
+        msg.className = 'tr-msg no';
+        hintBox.innerHTML = t.h;
+        inp.focus();
+      }
+    }
+    btn.addEventListener('click', check);
+    inp.addEventListener('keydown', function(e){ if(e.key === 'Enter') check(); });
+    inp.focus();
+  }
+
+  // Автозапуск уровня А
+  startLevel('A');
+})();
+</script>
+</body>
+</html>
