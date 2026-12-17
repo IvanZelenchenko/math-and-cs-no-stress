@@ -356,6 +356,35 @@ let examActive = false;
 let examDone = false;
 
 /* ============================================================
+   НОРМАЛИЗАЦИЯ СИМВОЛОВ (для дружелюбного сравнения)
+   Позволяет вводить "-" вместо "—", прямые кавычки вместо «ёлочек»
+   и т.п. — при сравнении они считаются одинаковыми.
+============================================================ */
+const RE_DASH   = /[\u002D\u2010-\u2015\u2212\uFE58\uFE63\uFF0D]/;         // все виды тире и минуса
+const RE_DQUOTE = /[\u0022\u201C\u201D\u201E\u201F\u2033\u00AB\u00BB]/;    // все виды двойных кавычек
+const RE_SQUOTE = /[\u0027\u2018\u2019\u201A\u201B\u2032\u0060\u00B4]/;    // все виды одиночных / апострофов
+const RE_SPACE  = /[\u0020\u00A0\u2000-\u200A\u202F\u205F\u3000]/;         // пробел, NBSP, узкие пробелы
+
+function normalizeChar(ch) {
+  if (!ch) return ch;
+  if (RE_DASH.test(ch))   return '-';
+  if (RE_DQUOTE.test(ch)) return '"';
+  if (RE_SQUOTE.test(ch)) return "'";
+  if (RE_SPACE.test(ch))  return ' ';
+  return ch;
+}
+
+/* Человеко-понятное описание ожидаемого символа для подсказки об ошибке */
+function describeChar(ch) {
+  if (RE_SPACE.test(ch)) return 'пробел';
+  const n = normalizeChar(ch);
+  if (n === '-' && ch !== '-') return ch + ' (или -)';
+  if (n === '"' && ch !== '"') return ch + ' (или ")';
+  if (n === "'" && ch !== "'") return ch + " (или ')";
+  return ch;
+}
+
+/* ============================================================
    ТЕКСТЫ ПО КЛАССАМ (по 15 шт., 200–300 символов)
 ============================================================ */
 const TEXTS = {
@@ -551,7 +580,8 @@ function startExam() {
   document.getElementById('examScreen').classList.remove('hidden');
   document.getElementById('entry').value = '';
   document.getElementById('entry').disabled = false;
-  document.getElementById('examHint').textContent = 'Таймер начнётся с первого символа. ␣ — пробел.';
+  document.getElementById('examHint').textContent =
+    'Таймер начнётся с первого символа. ␣ — пробел. Тире, кавычки и пробелы принимаются в любой форме.';
   document.getElementById('examHint').className = 'exam-hint';
   document.getElementById('pauseBtn').textContent = 'Пауза';
 
@@ -630,7 +660,8 @@ function renderSample() {
 
   const cursorSpan = document.createElement('span');
   cursorSpan.className = 'cursor';
-  cursorSpan.textContent = ch === ' ' ? '␣' : ch;
+  // NBSP и другие "невидимые" пробелы показываем как ␣
+  cursorSpan.textContent = normalizeChar(ch) === ' ' ? '␣' : ch;
 
   sampleEl.replaceChildren(
     document.createTextNode((a > 0 ? '…' : '') + before),
@@ -675,10 +706,11 @@ function type(ch) {
   const target = exam.text[exam.pos];
   const hint = document.getElementById('examHint');
 
-  if (ch !== target) {
+  // Нормализованное сравнение: "-" == "—", "'" == "’", " " == " " и т.п.
+  if (normalizeChar(ch) !== normalizeChar(target)) {
     exam.errors++;
     exam.miss[target] = (exam.miss[target] || 0) + 1;
-    hint.textContent = 'Ожидается: ' + (target === ' ' ? 'пробел' : target);
+    hint.textContent = 'Ожидается: ' + describeChar(target);
     hint.className = 'exam-hint err';
   } else {
     exam.pos++;
